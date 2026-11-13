@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 const siteUrl = "https://bground.vercel.app";
@@ -80,6 +81,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="min-h-screen bg-[#F7F4EE] text-[#1F1B18] antialiased">
         {children}
+        <SpeedInsights />
       </body>
     </html>
   );
