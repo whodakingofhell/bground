@@ -21,8 +21,28 @@ export default async function HomePage() {
       }
     : null;
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: "BGround",
+    applicationCategory: "DesignApplication",
+    operatingSystem: "Web",
+    url: "https://bground.vercel.app",
+    description:
+      "Zero-credit, browser-local background removal studio and 1-30s social reel editor for freelancers, designers, and online sellers.",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+    },
+  };
+
   return (
     <div className="min-h-screen bg-[#F7F4EE] text-[#1F1B18]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Navbar user={currentUser} />
 
       <main>
