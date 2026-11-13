@@ -1,0 +1,89 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Film, Image as ImageIcon, Upload } from "lucide-react";
+
+export function HeroDropzone() {
+  const [dragging, setDragging] = useState(false);
+  const router = useRouter();
+
+  function handleImageFile(file: File) {
+    if (!file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        try {
+          sessionStorage.setItem(
+            "bground_pending_upload",
+            JSON.stringify({ name: file.name, type: file.type, dataUrl: reader.result })
+          );
+        } catch {
+          // Ignore quota errors; user can upload inside studio
+        }
+        router.push("/studio");
+      }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  return (
+    <div className="mt-6 rounded-2xl border border-[#E2DBD0] bg-white p-4 shadow-xs">
+      <label
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={(e) => {
+          e.preventDefault();
+          setDragging(false);
+          const f = e.dataTransfer.files?.[0];
+          if (f) handleImageFile(f);
+        }}
+        className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-4 py-5 text-center transition ${
+          dragging
+            ? "border-[#B85D3B] bg-[#B85D3B]/8"
+            : "border-[#CFC6B8] bg-[#FAF8F4] hover:border-[#B85D3B] hover:bg-[#F5EFE6]"
+        }`}
+      >
+        <Upload className="h-5 w-5 text-[#B85D3B]" />
+        <p className="mt-2 text-xs font-semibold text-[#1F1B18]">
+          Drop a product photo here, or click to browse
+        </p>
+        <p className="mt-0.5 text-[11px] text-[#6B6259]">
+          PNG, JPG, WEBP · Processed locally (0 AI credits)
+        </p>
+        <input
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          className="hidden"
+          onChange={(e) => {
+            const f = e.target.files?.[0];
+            if (f) handleImageFile(f);
+          }}
+        />
+      </label>
+
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <span className="text-[11px] font-medium text-[#8C8277]">1-click sample:</span>
+        <button
+          type="button"
+          onClick={() => router.push("/studio?sample=shirt")}
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#E2DBD0] bg-[#FAF8F4] px-3 py-1 text-[11px] font-medium text-[#1F1B18] transition hover:border-[#B85D3B] hover:bg-[#EFEAE0]"
+        >
+          <ImageIcon className="h-3 w-3 text-[#B85D3B]" />
+          Studio Shirt Photo
+        </button>
+        <button
+          type="button"
+          onClick={() => router.push("/studio?tab=reel&sample=reel")}
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#E2DBD0] bg-[#FAF8F4] px-3 py-1 text-[11px] font-medium text-[#1F1B18] transition hover:border-[#4A6B5D] hover:bg-[#EFEAE0]"
+        >
+          <Film className="h-3 w-3 text-[#4A6B5D]" />
+          1–30s Unboxing Reel
+        </button>
+      </div>
+    </div>
+  );
+}

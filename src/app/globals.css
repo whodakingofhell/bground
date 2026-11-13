@@ -1,0 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Plus Jakarta Sans";
+  --font-serif: "Instrument Serif";
+  --bg-canvas: #F7F4EE;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFEAE0;
+  --border-warm: #E2DBD0;
+  --ink-primary: #1F1B18;
+  --ink-secondary: #5E564E;
+  --ink-muted: #8C8277;
+  --accent-terracotta: #B85D3B;
+  --accent-terracotta-hover: #9E4C2E;
+  --accent-sage: #4A6B5D;
+  --accent-amber: #C68B3C;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif), Georgia, Cambria, serif;
+}
+
+/* Subtle checkerboard for transparent PNG preview */
+.bg-checkerboard {
+  background-color: #faf8f4;
+  background-image:
+    linear-gradient(45deg, #eae4d9 25%, transparent 25%),
+    linear-gradient(-45deg, #eae4d9 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #eae4d9 75%),
+    linear-gradient(-45deg, transparent 75%, #eae4d9 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f0ebe1;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfc6b8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b5aa99;
+}
