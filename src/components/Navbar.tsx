@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { LogOut, ShieldCheck, Sparkles, MessageSquareHeart } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 
 export interface NavUser {
   id: string;
@@ -63,6 +64,7 @@ export function Navbar({ user: initialUser }: { user: NavUser | null }) {
         </Link>
 
         <nav className="flex items-center gap-1.5 sm:gap-2">
+          <ThemeToggle />
           {user ? (
             <>
               <Link

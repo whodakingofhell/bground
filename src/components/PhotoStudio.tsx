@@ -1,20 +1,50 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Download, Image as ImageIcon, Loader2, Sparkles, Upload } from "lucide-react";
+import { Download, Image as ImageIcon, Loader2, RotateCcw, Sparkles, Upload } from "lucide-react";
 
 type AspectPreset = {
-  id: "marketplace" | "carousel" | "reel";
+  id: "marketplace" | "carousel" | "reel" | "native";
   label: string;
+  platforms: string;
   ratioLabel: string;
   width: number;
   height: number;
 };
 
 const EXPORT_PRESETS: AspectPreset[] = [
-  { id: "marketplace", label: "Marketplace", ratioLabel: "1:1", width: 1080, height: 1080 },
-  { id: "carousel", label: "Carousel", ratioLabel: "4:5", width: 1080, height: 1350 },
-  { id: "reel", label: "Story / Reel", ratioLabel: "9:16", width: 1080, height: 1920 },
+  {
+    id: "marketplace",
+    label: "Marketplace",
+    platforms: "Shopify, Etsy, Amazon",
+    ratioLabel: "1:1",
+    width: 1080,
+    height: 1080,
+  },
+  {
+    id: "carousel",
+    label: "Carousel",
+    platforms: "Instagram & LinkedIn",
+    ratioLabel: "4:5",
+    width: 1080,
+    height: 1350,
+  },
+  {
+    id: "reel",
+    label: "Social Reels",
+    platforms: "TikTok, Reels, Shorts",
+    ratioLabel: "9:16",
+    width: 1080,
+    height: 1920,
+  },
+  {
+    id: "native",
+    label: "Original Cutout",
+    platforms: "Native Resolution",
+    ratioLabel: "Native",
+    width: 1200,
+    height: 1200,
+  },
 ];
 
 const BACKDROPS = [
@@ -23,7 +53,16 @@ const BACKDROPS = [
   { id: "linen", label: "Linen Stone", color: "#EAE4D9" },
   { id: "sage", label: "Soft Sage", color: "#E4ECE7" },
   { id: "clay", label: "Terracotta Clay", color: "#EFE0D8" },
-  { id: "espresso", label: "Espresso", color: "#231F1C" },
+  { id: "espresso", label: "Espresso", color: "#1F1B18" },
+];
+
+const COLOR_GRADES = [
+  { id: "natural", label: "Natural", css: "none" },
+  { id: "warm_editorial", label: "Warm Editorial", css: "sepia(0.12) saturate(1.08) contrast(1.03)" },
+  { id: "crisp_studio", label: "Crisp Studio", css: "contrast(1.12) brightness(1.03)" },
+  { id: "film_matte", label: "Film Matte", css: "contrast(0.94) brightness(1.04) saturate(0.92)" },
+  { id: "high_contrast", label: "High Contrast", css: "contrast(1.22) saturate(1.1)" },
+  { id: "editorial_mono", label: "Editorial Mono", css: "grayscale(1) contrast(1.1)" },
 ];
 
 const ALLOWED_IMAGE_TYPES = new Set(["image/png", "image/jpeg", "image/webp"]);
@@ -36,13 +75,16 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
   const [progressText, setProgressText] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
 
-  const [preset, setPreset] = useState<AspectPreset>(EXPORT_PRESETS[1]); // 4:5 default
+  const [canvasView, setCanvasView] = useState<"styled" | "compare" | "original">("styled");
+  const [preset, setPreset] = useState<AspectPreset>(EXPORT_PRESETS[0]); // Marketplace 1:1
   const [backdrop, setBackdrop] = useState<string>("#F6F4EF");
   const [customColor, setCustomColor] = useState<string>("#F6F4EF");
+  const [colorGrade, setColorGrade] = useState<string>("natural");
+  const [featherPx, setFeatherPx] = useState<number>(1);
   const [paddingPct, setPaddingPct] = useState<number>(12);
   const [shadowStrength, setShadowStrength] = useState<number>(35);
   const [badgeText, setBadgeText] = useState<string>("");
-  const [splitPct, setSplitPct] = useState<number>(50); // Before/After slider %
+  const [splitPct, setSplitPct] = useState<number>(50);
   const [exportingId, setExportingId] = useState<string | null>(null);
 
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -116,7 +158,6 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
     }
   }, [processFile]);
 
-  // Auto-load from Hero dropzone or ?sample=shirt
   useEffect(() => {
     try {
       const raw = sessionStorage.getItem("bground_pending_upload");
@@ -146,48 +187,61 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
         const ctx = canvas.getContext("2d");
         if (!ctx) return resolve();
 
-        canvas.width = targetPreset.width;
-        canvas.height = targetPreset.height;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        if (backdrop !== "transparent") {
-          ctx.fillStyle = backdrop;
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-        }
-
         const img = new window.Image();
         img.crossOrigin = "anonymous";
         img.onload = () => {
-          const padX = (canvas.width * paddingPct) / 100;
-          const padY = (canvas.height * paddingPct) / 100;
-          const availW = canvas.width - padX * 2;
-          const availH = canvas.height - padY * 2;
+          const outW = targetPreset.id === "native" ? img.naturalWidth || 1200 : targetPreset.width;
+          const outH =
+            targetPreset.id === "native" ? img.naturalHeight || 1200 : targetPreset.height;
+
+          canvas.width = outW;
+          canvas.height = outH;
+          ctx.clearRect(0, 0, outW, outH);
+
+          if (backdrop !== "transparent") {
+            ctx.fillStyle = backdrop;
+            ctx.fillRect(0, 0, outW, outH);
+          }
+
+          const padX = (outW * paddingPct) / 100;
+          const padY = (outH * paddingPct) / 100;
+          const availW = outW - padX * 2;
+          const availH = outH - padY * 2;
 
           const scale = Math.min(availW / img.width, availH / img.height);
           const drawW = img.width * scale;
           const drawH = img.height * scale;
-          const drawX = (canvas.width - drawW) / 2;
-          const drawY = (canvas.height - drawH) / 2;
+          const drawX = (outW - drawW) / 2;
+          const drawY = (outH - drawH) / 2;
 
           ctx.save();
+          const gradeCss = COLOR_GRADES.find((g) => g.id === colorGrade)?.css || "none";
+          const featherFilter = featherPx > 0 ? `blur(${featherPx * 0.25}px)` : "";
+          const combinedFilter = [gradeCss !== "none" ? gradeCss : "", featherFilter]
+            .filter(Boolean)
+            .join(" ");
+          if (combinedFilter) {
+            ctx.filter = combinedFilter;
+          }
+
           if (shadowStrength > 0 && backdrop !== "transparent") {
             ctx.shadowColor = `rgba(31, 27, 24, ${(shadowStrength / 100) * 0.35})`;
-            ctx.shadowBlur = Math.round(canvas.width * 0.035);
-            ctx.shadowOffsetY = Math.round(canvas.height * 0.018);
+            ctx.shadowBlur = Math.round(outW * 0.035);
+            ctx.shadowOffsetY = Math.round(outH * 0.018);
           }
           ctx.drawImage(img, drawX, drawY, drawW, drawH);
           ctx.restore();
 
           if (badgeText.trim()) {
             const text = badgeText.trim().slice(0, 32);
-            const fontSize = Math.round(canvas.width * 0.032);
+            const fontSize = Math.round(outW * 0.032);
             ctx.font = `600 ${fontSize}px system-ui, -apple-system, sans-serif`;
             const metrics = ctx.measureText(text);
             const pillPadX = fontSize * 0.9;
             const pillW = metrics.width + pillPadX * 2;
             const pillH = fontSize * 1.9;
-            const pillX = canvas.width * 0.06;
-            const pillY = canvas.height - pillH - canvas.height * 0.06;
+            const pillX = outW * 0.06;
+            const pillY = outH - pillH - outH * 0.06;
 
             ctx.fillStyle = "#1F1B18";
             ctx.beginPath();
@@ -204,16 +258,16 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
         img.src = imgSrc;
       });
     },
-    [backdrop, paddingPct, shadowStrength, badgeText]
+    [backdrop, colorGrade, featherPx, paddingPct, shadowStrength, badgeText]
   );
 
-  // Keep live preview canvas synced
   useEffect(() => {
-    const activeSrc = cutoutUrl || sourceUrl;
+    const activeSrc =
+      canvasView === "original" ? sourceUrl : cutoutUrl || sourceUrl;
     const canvas = previewCanvasRef.current;
     if (!canvas || !activeSrc) return;
     void renderCompositeToCanvas(canvas, preset, activeSrc);
-  }, [sourceUrl, cutoutUrl, preset, renderCompositeToCanvas]);
+  }, [sourceUrl, cutoutUrl, preset, canvasView, renderCompositeToCanvas]);
 
   async function exportPreset(target: AspectPreset) {
     const activeSrc = cutoutUrl || sourceUrl;
@@ -223,17 +277,116 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
     const offscreen = document.createElement("canvas");
     await renderCompositeToCanvas(offscreen, target, activeSrc);
     const link = document.createElement("a");
-    link.download = `bground-${target.id}-${target.width}x${target.height}.png`;
+    link.download = `bground-${target.id}-${offscreen.width}x${offscreen.height}.png`;
     link.href = offscreen.toDataURL("image/png");
     link.click();
     setExportingId(null);
   }
 
+  function resetAdjustments() {
+    setBackdrop("#F6F4EF");
+    setColorGrade("natural");
+    setFeatherPx(1);
+    setPaddingPct(12);
+    setShadowStrength(35);
+    setBadgeText("");
+  }
+
   return (
     <div className="grid items-start gap-6 lg:grid-cols-12">
+      {/* Sticky Canvas Preview + View Tabs + Before/After Slider */}
+      <div className="lg:col-span-7 lg:sticky lg:top-20">
+        <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEAE0] pb-4">
+            <div className="inline-flex rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] p-1">
+              {[
+                { id: "styled", label: "Styled Canvas" },
+                { id: "compare", label: "Before / After" },
+                { id: "original", label: "Original" },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setCanvasView(tab.id as "styled" | "compare" | "original")}
+                  className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
+                    canvasView === tab.id
+                      ? "bg-white text-[#1F1B18] shadow-xs"
+                      : "text-[#5E564E] hover:text-[#1F1B18]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <span className="text-xs font-medium text-[#6B6259]">
+              {preset.label} ·{" "}
+              {preset.id === "native" ? "Native px" : `${preset.width} × ${preset.height} px`}
+            </span>
+          </div>
+
+          <div className="relative mt-5 flex min-h-[420px] items-center justify-center overflow-hidden rounded-2xl border border-[#EAE4D9] bg-checkerboard p-4">
+            {sourceUrl ? (
+              <div className="relative flex max-h-[520px] items-center justify-center">
+                <canvas
+                  ref={previewCanvasRef}
+                  className="max-h-[500px] max-w-full rounded-lg shadow-sm"
+                  style={{ objectFit: "contain" }}
+                />
+
+                {canvasView === "compare" && cutoutUrl && (
+                  <>
+                    <div
+                      className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg"
+                      style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
+                    >
+                      <img
+                        src={sourceUrl}
+                        alt="Original before removal"
+                        className="h-full w-full bg-[#FAF8F4] object-contain"
+                      />
+                    </div>
+                    <div
+                      className="pointer-events-none absolute bottom-0 top-0 w-0.5 bg-[#B85D3B] shadow-sm"
+                      style={{ left: `${splitPct}%` }}
+                    />
+                  </>
+                )}
+              </div>
+            ) : (
+              <div className="py-20 text-center">
+                <Sparkles className="mx-auto h-8 w-8 text-[#B85D3B]" />
+                <p className="mt-3 text-sm font-medium text-[#1F1B18]">
+                  Sticky Studio Canvas Ready
+                </p>
+                <p className="mt-1 text-xs text-[#6B6259]">
+                  Upload a photo in Step 01 or click &quot;Load Studio Sample&quot;.
+                </p>
+              </div>
+            )}
+          </div>
+
+          {sourceUrl && cutoutUrl && canvasView === "compare" && (
+            <div className="mt-4 flex items-center gap-3 rounded-xl border border-[#EAE4D9] bg-[#FAF8F4] px-4 py-2.5">
+              <span className="text-[11px] font-semibold text-[#5E564E]">Before</span>
+              <input
+                type="range"
+                min={0}
+                max={100}
+                value={splitPct}
+                onChange={(e) => setSplitPct(Number(e.target.value))}
+                aria-label="Before and After comparison slider"
+                className="flex-1 accent-[#B85D3B]"
+              />
+              <span className="text-[11px] font-semibold text-[#4A6B5D]">After Cutout</span>
+            </div>
+          )}
+        </div>
+      </div>
+
       {/* 3-Step Linear Controls Column */}
       <div className="space-y-4 lg:col-span-5">
-        {/* Step 01: Upload */}
+        {/* 01 Upload */}
         <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-wider text-[#B85D3B]">
@@ -244,12 +397,11 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
             </span>
           </div>
 
-          <label className="mt-3 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#CFC6B8] bg-[#FAF8F4] px-4 py-5 text-center transition hover:border-[#B85D3B] hover:bg-[#F6F1E9]">
+          <label className="mt-3 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#CFC6B8] bg-[#FAF8F4] px-4 py-4 text-center transition hover:border-[#B85D3B]">
             <Upload className="h-5 w-5 text-[#B85D3B]" />
-            <span className="mt-2 text-xs font-medium text-[#1F1B18]">
+            <span className="mt-1.5 text-xs font-medium text-[#1F1B18]">
               Drop or choose PNG, JPG, WEBP
             </span>
-            <span className="mt-0.5 text-[11px] text-[#8C8277]">Max 15 MB · Local WASM</span>
             <input
               type="file"
               accept="image/png,image/jpeg,image/webp"
@@ -285,20 +437,76 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
           )}
         </div>
 
-        {/* Step 02: Refine & Format */}
+        {/* 02 Refine & Format */}
         <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5 space-y-4">
-          <span className="block text-xs font-semibold uppercase tracking-wider text-[#B85D3B]">
-            02 Refine &amp; Format
-          </span>
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#B85D3B]">
+              02 Refine &amp; Format
+            </span>
+            <button
+              type="button"
+              onClick={resetAdjustments}
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-[#6B6259] hover:text-[#1F1B18]"
+            >
+              <RotateCcw className="h-3 w-3" />
+              Reset
+            </button>
+          </div>
+
+          <div className="grid grid-cols-3 gap-2.5">
+            <div>
+              <div className="flex justify-between text-[11px]">
+                <span className="text-[#5E564E]">Feather</span>
+                <span className="font-medium">{featherPx}px</span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={6}
+                value={featherPx}
+                onChange={(e) => setFeatherPx(Number(e.target.value))}
+                className="mt-1 w-full accent-[#B85D3B]"
+              />
+            </div>
+            <div>
+              <div className="flex justify-between text-[11px]">
+                <span className="text-[#5E564E]">Padding</span>
+                <span className="font-medium">{paddingPct}%</span>
+              </div>
+              <input
+                type="range"
+                min={2}
+                max={28}
+                value={paddingPct}
+                onChange={(e) => setPaddingPct(Number(e.target.value))}
+                className="mt-1 w-full accent-[#B85D3B]"
+              />
+            </div>
+            <div>
+              <div className="flex justify-between text-[11px]">
+                <span className="text-[#5E564E]">Shadow</span>
+                <span className="font-medium">{shadowStrength}%</span>
+              </div>
+              <input
+                type="range"
+                min={0}
+                max={80}
+                value={shadowStrength}
+                onChange={(e) => setShadowStrength(Number(e.target.value))}
+                className="mt-1 w-full accent-[#B85D3B]"
+              />
+            </div>
+          </div>
 
           <div>
-            <p className="text-xs font-medium text-[#5E564E]">Studio Backdrop</p>
+            <p className="text-xs font-medium text-[#5E564E]">Backdrop</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {BACKDROPS.map((b) => (
                 <button
                   key={b.id}
                   type="button"
                   onClick={() => setBackdrop(b.color)}
+                  title={b.label}
                   className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
                     backdrop === b.color
                       ? "border-[#B85D3B] bg-[#B85D3B]/10 text-[#1F1B18]"
@@ -329,35 +537,23 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <div className="flex justify-between text-xs">
-                <span className="text-[#5E564E]">Padding</span>
-                <span className="font-medium text-[#1F1B18]">{paddingPct}%</span>
-              </div>
-              <input
-                type="range"
-                min={2}
-                max={28}
-                value={paddingPct}
-                onChange={(e) => setPaddingPct(Number(e.target.value))}
-                className="mt-1 w-full accent-[#B85D3B]"
-              />
-            </div>
-
-            <div>
-              <div className="flex justify-between text-xs">
-                <span className="text-[#5E564E]">Shadow</span>
-                <span className="font-medium text-[#1F1B18]">{shadowStrength}%</span>
-              </div>
-              <input
-                type="range"
-                min={0}
-                max={80}
-                value={shadowStrength}
-                onChange={(e) => setShadowStrength(Number(e.target.value))}
-                className="mt-1 w-full accent-[#B85D3B]"
-              />
+          <div>
+            <p className="text-xs font-medium text-[#5E564E]">Color Grade Filter</p>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {COLOR_GRADES.map((g) => (
+                <button
+                  key={g.id}
+                  type="button"
+                  onClick={() => setColorGrade(g.id)}
+                  className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
+                    colorGrade === g.id
+                      ? "border-[#1F1B18] bg-[#1F1B18] text-[#F7F4EE]"
+                      : "border-[#E2DBD0] bg-[#FAF8F4] text-[#5E564E] hover:bg-[#EFEAE0]"
+                  }`}
+                >
+                  {g.label}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -376,12 +572,12 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
           </div>
         </div>
 
-        {/* Step 03: Export */}
+        {/* 03 Export */}
         <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5 space-y-3">
           <span className="block text-xs font-semibold uppercase tracking-wider text-[#B85D3B]">
-            03 Export Market Sizes
+            03 Export Target Format
           </span>
-          <div className="grid gap-2 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-2">
             {EXPORT_PRESETS.map((p) => (
               <button
                 key={p.id}
@@ -396,111 +592,17 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                 }`}
               >
                 <div className="flex w-full items-center justify-between">
-                  <span className="text-xs font-semibold">{p.ratioLabel}</span>
-                  <Download className="h-3.5 w-3.5 opacity-80" />
+                  <span className="text-xs font-semibold">{p.label}</span>
+                  <span className="text-[11px] font-semibold opacity-80">{p.ratioLabel}</span>
                 </div>
-                <span className="mt-1 text-[11px] font-medium">{p.label}</span>
-                <span className="text-[10px] opacity-75">
-                  {p.width}×{p.height} px
+                <span className="mt-0.5 text-[10px] opacity-75">{p.platforms}</span>
+                <span className="mt-1.5 inline-flex items-center gap-1 text-[10px] font-medium opacity-90">
+                  <Download className="h-3 w-3" />
+                  {p.id === "native" ? "Native px" : `${p.width}×${p.height} px`}
                 </span>
               </button>
             ))}
           </div>
-        </div>
-      </div>
-
-      {/* Sticky Canvas Preview + Interactive Before/After Slider */}
-      <div className="lg:col-span-7 lg:sticky lg:top-20">
-        <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEAE0] pb-4">
-            <div>
-              <p className="text-sm font-semibold text-[#1F1B18]">
-                {preset.label} Preview ({preset.width}×{preset.height} px)
-              </p>
-              <p className="text-xs text-[#6B6259]">
-                {cutoutUrl
-                  ? "Drag the slider below to compare Original vs. Studio Cutout."
-                  : sourceUrl
-                    ? "Original image loaded."
-                    : "Upload an image or load the sample to start."}
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              {EXPORT_PRESETS.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => setPreset(p)}
-                  className={`rounded-lg px-2.5 py-1 text-xs font-medium transition ${
-                    preset.id === p.id
-                      ? "bg-[#1F1B18] text-[#F7F4EE]"
-                      : "bg-[#FAF8F4] text-[#5E564E] hover:bg-[#EFEAE0]"
-                  }`}
-                >
-                  {p.ratioLabel}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="relative mt-5 flex min-h-[420px] items-center justify-center overflow-hidden rounded-2xl border border-[#EAE4D9] bg-checkerboard p-4">
-            {sourceUrl ? (
-              <div className="relative flex max-h-[520px] items-center justify-center">
-                {/* Processed Cutout / Backdrop Canvas */}
-                <canvas
-                  ref={previewCanvasRef}
-                  className="max-h-[500px] max-w-full rounded-lg shadow-sm"
-                  style={{ objectFit: "contain" }}
-                />
-
-                {/* Original overlay clipped by splitPct when cutout is ready */}
-                {cutoutUrl && (
-                  <>
-                    <div
-                      className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg"
-                      style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
-                    >
-                      <img
-                        src={sourceUrl}
-                        alt="Original before removal"
-                        className="h-full w-full bg-[#FAF8F4] object-contain"
-                      />
-                    </div>
-                    <div
-                      className="pointer-events-none absolute bottom-0 top-0 w-0.5 bg-[#B85D3B] shadow-sm"
-                      style={{ left: `${splitPct}%` }}
-                    />
-                  </>
-                )}
-              </div>
-            ) : (
-              <div className="py-20 text-center">
-                <Sparkles className="mx-auto h-8 w-8 text-[#B85D3B]" />
-                <p className="mt-3 text-sm font-medium text-[#1F1B18]">
-                  Sticky Studio Canvas Ready
-                </p>
-                <p className="mt-1 text-xs text-[#6B6259]">
-                  Upload a product photo in Step 01 or click &quot;Load Studio Sample&quot;.
-                </p>
-              </div>
-            )}
-          </div>
-
-          {sourceUrl && cutoutUrl && (
-            <div className="mt-4 flex items-center gap-3 rounded-xl border border-[#EAE4D9] bg-[#FAF8F4] px-4 py-2.5">
-              <span className="text-[11px] font-semibold text-[#5E564E]">Before</span>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={splitPct}
-                onChange={(e) => setSplitPct(Number(e.target.value))}
-                aria-label="Before and After comparison slider"
-                className="flex-1 accent-[#B85D3B]"
-              />
-              <span className="text-[11px] font-semibold text-[#4A6B5D]">After Cutout</span>
-            </div>
-          )}
         </div>
       </div>
     </div>
