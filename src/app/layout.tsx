@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AiAssistantWidget } from "@/components/AiAssistantWidget";
 
 const siteUrl = "https://bground.vercel.app";
 
@@ -80,6 +81,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="min-h-screen bg-[#F7F4EE] text-[#1F1B18] antialiased">
         {children}
+        <AiAssistantWidget />
       </body>
     </html>
   );
