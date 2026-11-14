@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { ArrowRight, Check, Film, Layers, Lock, Shield } from "lucide-react";
+import { ArrowRight, Film, Layers, Lock, Shield } from "lucide-react";
 import { Navbar, NavUser } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { HeroDropzone } from "@/components/HeroDropzone";
@@ -58,13 +58,12 @@ export default async function HomePage() {
             loop
             playsInline
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-60"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85"
           />
           <div className="hero-scrim pointer-events-none absolute inset-0" />
 
-          <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pt-16">
-            <div className="grid items-start gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-6">
+          <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 lg:px-8 lg:pt-20">
+            <div className="max-w-2xl">
                 <div className="inline-flex items-center gap-2 rounded-full border border-[#E2DBD0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#5E564E] shadow-xs">
                   <span className="h-2 w-2 rounded-full bg-[#4A6B5D]" />
                   Browser-local cutouts &amp; studio enhancement
@@ -105,87 +104,6 @@ export default async function HomePage() {
 
               <HeroDropzone />
             </div>
-
-            {/* Tactile Studio Showcase */}
-            <div className="lg:col-span-6">
-              <div className="rounded-3xl border border-[#E2DBD0] bg-white p-5 shadow-sm sm:p-7">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFEAE0] pb-4">
-                  <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-[#8C8277]">
-                      Studio Output Standard
-                    </p>
-                    <p className="mt-0.5 text-sm font-semibold text-[#1F1B18]">
-                      Photo Cutout &amp; 1–30s Reel Preview
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="rounded-full bg-[#4A6B5D]/12 px-2.5 py-1 text-[11px] font-medium text-[#345044]">
-                      Carousel 4:5
-                    </span>
-                    <span className="rounded-full bg-[#B85D3B]/12 px-2.5 py-1 text-[11px] font-medium text-[#8F3E20]">
-                      Reel 9:16
-                    </span>
-                  </div>
-                </div>
-
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  {/* Photo Cutout Card */}
-                  <div className="bground-card flex flex-col rounded-2xl border border-[#EAE4D9] bg-[#F6F4EF] p-3">
-                    <div className="mb-2 flex items-center justify-between px-1">
-                      <span className="text-[11px] font-semibold text-[#1F1B18]">
-                        Warm Alabaster Cutout
-                      </span>
-                      <span className="text-[10px] text-[#6B6259]">0 Credits</span>
-                    </div>
-                    <img
-                      src="/samples/studio-shirt.jpg"
-                      alt="Clean studio product cutout on warm alabaster backdrop"
-                      className="vt-studio-preview h-64 w-full rounded-xl object-contain"
-                    />
-                  </div>
-
-                  {/* 1-30s Video Reel Card */}
-                  <div className="flex flex-col rounded-2xl border border-[#EAE4D9] bg-[#1F1B18] p-3 text-[#F7F4EE]">
-                    <div className="mb-2 flex items-center justify-between px-1">
-                      <span className="text-[11px] font-semibold">1–30s Social Reel</span>
-                      <span className="rounded-full bg-[#B85D3B] px-2 py-0.5 text-[10px] font-medium text-white">
-                        Warm Film
-                      </span>
-                    </div>
-                    <video
-                      src="/samples/case-opening-reel.mp4"
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      controls
-                      className="h-64 w-full rounded-xl bg-black object-cover"
-                    />
-                  </div>
-                </div>
-
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#EAE4D9] bg-[#FAF8F4] px-4 py-3 text-xs text-[#1F1B18]">
-                  <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Check className="h-3.5 w-3.5 text-[#4A6B5D]" />
-                      1:1 (1080×1080)
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Check className="h-3.5 w-3.5 text-[#4A6B5D]" />
-                      4:5 (1080×1350)
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <Check className="h-3.5 w-3.5 text-[#4A6B5D]" />
-                      9:16 (1080×1920)
-                    </span>
-                  </div>
-                  <span className="text-[11px] font-medium text-[#8C8277]">
-                    Crossfade · Zoom · Slide
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
           </div>
         </section>
 

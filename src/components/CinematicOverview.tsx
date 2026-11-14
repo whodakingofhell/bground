@@ -157,7 +157,11 @@ export function CinematicOverview() {
                     />
                   ) : (
                     <img
-                      src="/samples/studio-shirt.jpg"
+                      src={
+                        current.id === "refine"
+                          ? "/samples/demo-sneaker.png"
+                          : "/samples/demo-ceramic.png"
+                      }
                       alt="BGround Studio Feature Preview"
                       className={`h-72 w-full rounded-xl object-contain transition-all duration-500 ${
                         current.id === "refine" ? "scale-95 drop-shadow-xl" : "scale-100"
