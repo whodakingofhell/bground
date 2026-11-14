@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Download, Film, Loader2, Play, Square, Upload } from "lucide-react";
+import { scanVideoFileSafety } from "@/lib/fileGuard";
 
 type TransitionId = "crossfade" | "zoom" | "slide" | "curtain" | "none";
 type FilterId = "clean" | "warm_film" | "crisp" | "matte" | "golden";
@@ -53,7 +54,7 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
     };
   }, [videoUrl]);
 
-  function handleFileChange(file: File) {
+  async function handleFileChange(file: File) {
     setError(null);
     if (!ALLOWED_VIDEO_TYPES.has(file.type)) {
       setError("Please upload MP4, WEBM, or MOV.");
@@ -63,13 +64,18 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
       setError("Video exceeds 60 MB limit.");
       return;
     }
+    const safety = await scanVideoFileSafety(file, MAX_VIDEO_BYTES);
+    if (!safety.safe) {
+      setError(safety.reason || "Security Guard blocked this video.");
+      return;
+    }
     const url = URL.createObjectURL(file);
     setVideoUrl(url);
   }
 
-  function loadSampleVideo() {
+  function loadSampleVideo(src = "/samples/case-opening-reel.mp4") {
     setError(null);
-    setVideoUrl("/samples/case-opening-reel.mp4");
+    setVideoUrl(src);
   }
 
   function drawFrameToCanvas() {
@@ -285,14 +291,39 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
             />
           </label>
 
-          <button
-            type="button"
-            onClick={loadSampleVideo}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-[#E2DBD0] bg-white px-3 py-2 text-xs font-medium text-[#5E564E] hover:bg-[#EFEAE0] hover:text-[#1F1B18]"
-          >
-            <Film className="h-3.5 w-3.5" />
-            Load Sample Unboxing Reel
-          </button>
+          <div className="mt-3 space-y-2">
+            <p className="text-[11px] font-medium text-[#8C8277]">
+              Studio Sample Reels (Silent · Ready to Remix)
+            </p>
+            <div className="grid grid-cols-3 gap-2">
+              {[
+                { label: "Unboxing Reel", src: "/samples/case-opening-reel.mp4" },
+                { label: "Ceramic Vase", src: "/samples/ceramic-showcase-reel.mp4" },
+                { label: "Sneaker Drop", src: "/samples/sneaker-showcase-reel.mp4" },
+              ].map((item) => (
+                <button
+                  key={item.src}
+                  type="button"
+                  onClick={() => loadSampleVideo(item.src)}
+                  className={`flex flex-col items-center gap-1 rounded-xl border p-2 text-[11px] font-medium transition-all duration-200 hover:-translate-y-0.5 ${
+                    videoUrl === item.src
+                      ? "border-[#B85D3B] bg-[#B85D3B]/10 text-[#1F1B18]"
+                      : "border-[#E2DBD0] bg-[#FAF8F4] text-[#5E564E] hover:border-[#B85D3B]/50 hover:text-[#1F1B18]"
+                  }`}
+                >
+                  <video
+                    src={item.src}
+                    muted
+                    loop
+                    autoPlay
+                    playsInline
+                    className="h-14 w-full rounded-lg object-cover"
+                  />
+                  <span className="truncate">{item.label}</span>
+                </button>
+              ))}
+            </div>
+          </div>
 
           {error && (
             <div className="mt-3 rounded-xl border border-[#B85D3B]/40 bg-[#B85D3B]/10 px-3 py-2 text-xs text-[#8F3E20]">

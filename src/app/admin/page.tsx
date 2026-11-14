@@ -2,8 +2,39 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ShieldAlert, ShieldCheck, Users, MessageSquare } from "lucide-react";
+import { ShieldAlert, ShieldCheck, Users, MessageSquare, Shield, Lock, Activity } from "lucide-react";
 import { Navbar, NavUser } from "@/components/Navbar";
+import { ScrollReveal } from "@/components/ScrollReveal";
+import { AmbientReelBackdrop } from "@/components/AmbientReelBackdrop";
+
+function AnimatedCounter({ value }: { value: number }) {
+  const [display, setDisplay] = useState(0);
+
+  useEffect(() => {
+    let start = 0;
+    const target = Math.max(0, value);
+    if (target === 0) {
+      setDisplay(0);
+      return;
+    }
+    const duration = 600;
+    const stepMs = 20;
+    const steps = Math.max(1, Math.floor(duration / stepMs));
+    const inc = target / steps;
+    const timer = setInterval(() => {
+      start += inc;
+      if (start >= target) {
+        setDisplay(target);
+        clearInterval(timer);
+      } else {
+        setDisplay(Math.floor(start));
+      }
+    }, stepMs);
+    return () => clearInterval(timer);
+  }, [value]);
+
+  return <span>{display}</span>;
+}
 
 interface AdminUserRow {
   id: string;
@@ -58,6 +89,8 @@ export default function AdminPage() {
   const [tickets, setTickets] = useState<AdminTicket[]>([]);
   const [auditLogs, setAuditLogs] = useState<AuditLog[]>([]);
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
+  const [shieldMode, setShieldMode] = useState(false);
+  const [togglingShield, setTogglingShield] = useState(false);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
 
@@ -81,8 +114,26 @@ export default function AdminPage() {
       setUsers(data.users || []);
       setTickets(data.tickets || []);
       setAuditLogs(data.auditLogs || []);
+      setShieldMode(Boolean(data.shieldMode));
     }
     setLoading(false);
+  }
+
+  async function toggleDdosShield() {
+    setTogglingShield(true);
+    try {
+      const res = await fetch("/api/admin/overview", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ shieldMode: !shieldMode }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setShieldMode(Boolean(data.shieldMode));
+      }
+    } finally {
+      setTogglingShield(false);
+    }
   }
 
   useEffect(() => {
@@ -112,43 +163,130 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F4EE]">
+    <div className="relative min-h-screen bg-[#F7F4EE]">
+      <AmbientReelBackdrop />
+      <div className="relative z-10">
       <Navbar user={user} />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
+        <ScrollReveal>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#4A6B5D]/15 px-3 py-1 text-xs font-medium text-[#345044]">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-[#4A6B5D]" />
               <ShieldCheck className="h-3.5 w-3.5" />
-              Founder &amp; Developer Console
+              Founder &amp; Developer Console · Live
             </span>
             <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#1F1B18]">
               BGround Operations &amp; Audience Readiness
             </h1>
           </div>
         </div>
+        </ScrollReveal>
 
-        {/* Metrics */}
+        {/* Animated Metrics */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5">
-            <p className="text-xs font-medium text-[#8C8277]">Registered Creators</p>
-            <p className="mt-2 text-3xl font-semibold text-[#1F1B18]">{stats.totalUsers}</p>
-          </div>
-          <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5">
-            <p className="text-xs font-medium text-[#8C8277]">Pro Subscription Waitlist</p>
-            <p className="mt-2 text-3xl font-semibold text-[#B85D3B]">
-              {stats.proWaitlistCount}
-            </p>
-          </div>
-          <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5">
-            <p className="text-xs font-medium text-[#8C8277]">Open Support Threads</p>
-            <p className="mt-2 text-3xl font-semibold text-[#1F1B18]">{stats.openTickets}</p>
-          </div>
-          <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5">
-            <p className="text-xs font-medium text-[#8C8277]">Total Security Events</p>
-            <p className="mt-2 text-3xl font-semibold text-[#4A6B5D]">{auditLogs.length}</p>
-          </div>
+          <ScrollReveal delayMs={0}>
+            <div className="bground-card rounded-2xl border border-[#E2DBD0] bg-white p-5">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-medium text-[#8C8277]">Registered Creators</p>
+                <Users className="h-4 w-4 text-[#B85D3B]" />
+              </div>
+              <p className="mt-2 text-3xl font-semibold text-[#1F1B18]">
+                <AnimatedCounter value={stats.totalUsers} />
+              </p>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal delayMs={70}>
+            <div className="bground-card rounded-2xl border border-[#E2DBD0] bg-white p-5">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-medium text-[#8C8277]">Pro Subscription Waitlist</p>
+                <Activity className="h-4 w-4 text-[#B85D3B]" />
+              </div>
+              <p className="mt-2 text-3xl font-semibold text-[#B85D3B]">
+                <AnimatedCounter value={stats.proWaitlistCount} />
+              </p>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal delayMs={140}>
+            <div className="bground-card rounded-2xl border border-[#E2DBD0] bg-white p-5">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-medium text-[#8C8277]">Open Support Threads</p>
+                <MessageSquare className="h-4 w-4 text-[#1F1B18]" />
+              </div>
+              <p className="mt-2 text-3xl font-semibold text-[#1F1B18]">
+                <AnimatedCounter value={stats.openTickets} />
+              </p>
+            </div>
+          </ScrollReveal>
+          <ScrollReveal delayMs={210}>
+            <div className="bground-card rounded-2xl border border-[#E2DBD0] bg-white p-5">
+              <div className="flex items-center justify-between">
+                <p className="text-xs font-medium text-[#8C8277]">Total Security Events</p>
+                <ShieldCheck className="h-4 w-4 text-[#4A6B5D]" />
+              </div>
+              <p className="mt-2 text-3xl font-semibold text-[#4A6B5D]">
+                <AnimatedCounter value={auditLogs.length} />
+              </p>
+            </div>
+          </ScrollReveal>
         </div>
+
+        {/* Security, 2FA, Malware Guard & DDoS Backup Plan */}
+        <ScrollReveal delayMs={120}>
+          <section className="bground-card rounded-2xl border border-[#E2DBD0] bg-white p-5">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#4A6B5D]/15 text-[#4A6B5D]">
+                  <Shield className="h-5 w-5" />
+                </span>
+                <div>
+                  <h2 className="text-sm font-semibold text-[#1F1B18]">
+                    Security Shield, Malware Guard &amp; DDoS Backup Plan
+                  </h2>
+                  <p className="text-xs text-[#5E564E]">
+                    2FA login verification, binary magic-byte file scanning, and traffic flood protection.
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                disabled={togglingShield}
+                onClick={toggleDdosShield}
+                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all duration-300 ${
+                  shieldMode
+                    ? "bg-[#B85D3B] text-white shadow-sm hover:bg-[#9E4C2E]"
+                    : "border border-[#E2DBD0] bg-[#FAF8F4] text-[#1F1B18] hover:border-[#B85D3B]"
+                }`}
+              >
+                <Lock className="h-3.5 w-3.5" />
+                {shieldMode ? "Under-Attack Shield: ON (Strict)" : "Enable Under-Attack Shield"}
+              </button>
+            </div>
+
+            <div className="mt-4 grid gap-3 sm:grid-cols-3 text-xs">
+              <div className="rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] p-3.5">
+                <p className="font-semibold text-[#1F1B18]">1. 2FA + Human Gate</p>
+                <p className="mt-1 text-[#5E564E]">
+                  Every sign-in requires the interactive human slider plus a 6-digit 2FA security code.
+                </p>
+              </div>
+              <div className="rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] p-3.5">
+                <p className="font-semibold text-[#1F1B18]">2. Malware &amp; File Guard</p>
+                <p className="mt-1 text-[#5E564E]">
+                  Scans real binary bytes of uploaded photos/videos and blocks spoofed scripts, SVGs, or executables.
+                </p>
+              </div>
+              <div className="rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] p-3.5">
+                <p className="font-semibold text-[#1F1B18]">3. DDoS Backup &amp; Failover</p>
+                <p className="mt-1 text-[#5E564E]">
+                  Local-first Studio keeps working offline during API spikes; pair with Cloudflare Under-Attack Mode &amp; Vercel Edge Challenge.
+                </p>
+              </div>
+            </div>
+          </section>
+        </ScrollReveal>
 
         {/* Users Table */}
         <section className="rounded-2xl border border-[#E2DBD0] bg-white p-5">
@@ -296,6 +434,7 @@ export default function AdminPage() {
           </section>
         </div>
       </main>
+      </div>
     </div>
   );
 }

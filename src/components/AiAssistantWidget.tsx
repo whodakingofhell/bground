@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { Bot, Send, Sparkles, X } from "lucide-react";
 
@@ -12,49 +12,94 @@ interface ChatMsg {
 
 const QUICK_PROMPTS = [
   "How do I remove a background?",
-  "Tips for Marketplace 1:1 photos",
-  "How to make a 1–30s Reel",
-  "Can I edit after exporting?",
+  "How do I make a square store photo?",
+  "How do I make a short video?",
+  "Can I change my photo after saving?",
 ];
+
+function playStudioSound(kind: "chip" | "send") {
+  try {
+    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+
+    const now = ctx.currentTime;
+    if (kind === "chip") {
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(780, now + 0.09);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    } else {
+      osc.frequency.setValueAtTime(440, now);
+      osc.frequency.exponentialRampToValueAtTime(660, now + 0.11);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.17);
+    }
+  } catch {
+    // Ignore audio errors if browser blocks autoplay audio
+  }
+}
 
 function getAiGuidance(question: string): string {
   const q = question.toLowerCase();
 
   if (q.includes("remove") || q.includes("background") || q.includes("upload") || q.includes("cutout")) {
-    return "To remove a background with 0 AI credits: 1) Go to Studio → Photo Background Studio. 2) Drop a PNG, JPG, or WEBP in Step 01 Upload (or click Load Studio Sample). 3) Wait a few seconds for local browser processing. 4) Pick a backdrop (Transparent, Warm Alabaster, Espresso, etc.) and adjust Feather, Padding, and Shadow in Step 02.";
+    return "Super easy! Drop your photo in Step 1, wait a few seconds, and the messy background disappears like magic. Then pick a clean new color in Step 2 and save it!";
   }
-  if (q.includes("marketplace") || q.includes("carousel") || q.includes("tip") || q.includes("trick") || q.includes("1:1") || q.includes("4:5")) {
-    return "Pro Tips for Marketplaces & Carousels: Use Warm Alabaster or Linen Stone with 10–14% Padding and 30–40% Shadow for clean, high-converting product shots. Choose 1:1 (1080×1080) for Shopify/Etsy/Amazon, or 4:5 (1080×1350) for Instagram & LinkedIn carousels.";
+  if (q.includes("square") || q.includes("marketplace") || q.includes("store") || q.includes("tip") || q.includes("1:1") || q.includes("4:5")) {
+    return "Pick the 1:1 Square button for online shops, or 4:5 Tall for social posts. Adding a soft light background and a little shadow makes your item look like it was taken in a real photo studio!";
   }
-  if (q.includes("reel") || q.includes("video") || q.includes("30") || q.includes("transition") || q.includes("canva")) {
-    return "For 1–30s Social Reels: Open Studio → 1–30s Reel Editor. Upload an MP4/WEBM/MOV clip (or load the sample unboxing reel), trim between 1 and 30 seconds, pick a Canva-style transition (Smooth Crossfade, Editorial Zoom, Warm Slide, Curtain Reveal) and color grade, add your headline/badge, then click Export Reel (.webm).";
+  if (q.includes("reel") || q.includes("video") || q.includes("short") || q.includes("30") || q.includes("transition")) {
+    return "Click '1–30s Reel Editor' at the top of the Studio! Pick a video, slide to choose the best part, add a fun fade or zoom effect, and save your video.";
   }
-  if (q.includes("edit") || q.includes("save") || q.includes("export") || q.includes("after") || q.includes("download")) {
-    return "Important Export Tip: When you export a PNG from Step 03, the image is flattened with your backdrop, shadow, and badge—so that downloaded file cannot be re-edited later. Always keep your original unedited photo handy if you want to try a different backdrop or size!";
+  if (q.includes("edit") || q.includes("save") || q.includes("export") || q.includes("after") || q.includes("change") || q.includes("download")) {
+    return "Once you save your finished picture, that saved file is locked so you can't undo it. Always keep your first original photo safe in case you want to try a different color later!";
   }
   if (q.includes("dark") || q.includes("theme") || q.includes("light")) {
-    return "You can switch between the Warm Alabaster light theme and Cozy Espresso dark theme anytime using the Sun/Moon button in the top navigation bar.";
+    return "Tap the little Sun or Moon button at the very top of the page anytime to switch between bright cozy light mode and gentle dark mode!";
   }
-  if (q.includes("human") || q.includes("admin") || q.includes("support") || q.includes("billing") || q.includes("account")) {
-    return "Need hands-on help from the founder/team? Visit the Support page (/support) to open a direct thread—our admin and team reply there personally.";
+  if (q.includes("human") || q.includes("admin") || q.includes("support") || q.includes("help") || q.includes("account")) {
+    return "Want to talk to a real person? Click 'Message Support Team' right below and our team will reply to you!";
   }
-  return "I'm BGround AI! Ask me how to remove backgrounds, which export size to pick (1:1, 4:5, 9:16), how to add 1–30s reel transitions, or tips for clean product lighting. For account or billing issues, you can also open a ticket on the Support page.";
+  return "I'm here to help! Ask me how to erase a photo background, make a square shop picture, or create a short video—no tricky tech words needed.";
 }
 
 export function AiAssistantWidget() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
+  const [justPrefilled, setJustPrefilled] = useState(false);
+  const inputRef = useRef<HTMLInputElement | null>(null);
   const [messages, setMessages] = useState<ChatMsg[]>([
     {
       id: "welcome",
       role: "ai",
-      text: "Hi! I'm BGround AI. Ask me how to navigate the studio, remove backgrounds, or create 1–30s reels.",
+      text: "Hi there! Tap any question below to put it in the box, edit it if you want, and hit Send.",
     },
   ]);
+
+  function handleSelectPrompt(promptText: string) {
+    playStudioSound("chip");
+    setInput(promptText);
+    setJustPrefilled(true);
+    setTimeout(() => setJustPrefilled(false), 600);
+    inputRef.current?.focus();
+  }
 
   function sendQuestion(text: string) {
     const trimmed = text.trim();
     if (!trimmed) return;
+    playStudioSound("send");
     const userMsg: ChatMsg = { id: `u_${Date.now()}`, role: "user", text: trimmed };
     const aiMsg: ChatMsg = {
       id: `a_${Date.now() + 1}`,
@@ -73,22 +118,22 @@ export function AiAssistantWidget() {
   return (
     <div className="fixed bottom-5 right-5 z-50">
       {open ? (
-        <div className="flex w-[340px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-[#E2DBD0] bg-white shadow-xl">
+        <div className="bground-modal-in flex w-[340px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-[#E2DBD0] bg-white shadow-xl">
           <div className="flex items-center justify-between border-b border-[#EFEAE0] bg-[#FAF8F4] px-4 py-3">
             <div className="flex items-center gap-2">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#B85D3B] text-white">
                 <Bot className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-xs font-semibold text-[#1F1B18]">BGround AI Guide</p>
-                <p className="text-[10px] text-[#6B6259]">Navigation, tips &amp; workflow help</p>
+                <p className="text-xs font-semibold text-[#1F1B18]">BGround Helper</p>
+                <p className="text-[10px] text-[#6B6259]">Simple, friendly studio answers</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close AI assistant"
-              className="rounded-lg p-1 text-[#6B6259] hover:bg-[#EFEAE0] hover:text-[#1F1B18]"
+              className="rounded-lg p-1 text-[#6B6259] transition hover:bg-[#EFEAE0] hover:text-[#1F1B18]"
             >
               <X className="h-4 w-4" />
             </button>
@@ -98,7 +143,7 @@ export function AiAssistantWidget() {
             {messages.map((m) => (
               <div
                 key={m.id}
-                className={`rounded-xl px-3 py-2 leading-relaxed ${
+                className={`bground-page-enter rounded-xl px-3 py-2 leading-relaxed ${
                   m.role === "user"
                     ? "ml-6 bg-[#B85D3B] text-white"
                     : "mr-4 border border-[#EFEAE0] bg-[#FAF8F4] text-[#1F1B18]"
@@ -113,8 +158,8 @@ export function AiAssistantWidget() {
                 <button
                   key={qp}
                   type="button"
-                  onClick={() => sendQuestion(qp)}
-                  className="rounded-full border border-[#E2DBD0] bg-white px-2.5 py-1 text-[10px] font-medium text-[#5E564E] transition hover:border-[#B85D3B] hover:text-[#1F1B18]"
+                  onClick={() => handleSelectPrompt(qp)}
+                  className="rounded-full border border-[#E2DBD0] bg-white px-2.5 py-1 text-[10px] font-medium text-[#5E564E] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B85D3B] hover:bg-[#FAF8F4] hover:text-[#1F1B18] active:scale-95"
                 >
                   {qp}
                 </button>
@@ -124,16 +169,21 @@ export function AiAssistantWidget() {
 
           <form onSubmit={handleSubmit} className="flex items-center gap-2 border-t border-[#EFEAE0] p-2.5">
             <input
+              ref={inputRef}
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask how to use BGround..."
-              className="flex-1 rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3 py-1.5 text-xs text-[#1F1B18] outline-none focus:border-[#B85D3B]"
+              placeholder="Tap a question above or type here..."
+              className={`flex-1 rounded-xl border px-3 py-1.5 text-xs text-[#1F1B18] outline-none transition-all duration-300 ${
+                justPrefilled
+                  ? "scale-[1.02] border-[#B85D3B] bg-[#B85D3B]/10 ring-2 ring-[#B85D3B]/30"
+                  : "border-[#E2DBD0] bg-[#FAF8F4] focus:border-[#B85D3B]"
+              }`}
             />
             <button
               type="submit"
               aria-label="Send question"
-              className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#B85D3B] text-white hover:bg-[#9E4C2E]"
+              className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#B85D3B] text-white transition-transform duration-200 hover:scale-105 hover:bg-[#9E4C2E] active:scale-95"
             >
               <Send className="h-3.5 w-3.5" />
             </button>
@@ -150,9 +200,9 @@ export function AiAssistantWidget() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-2 rounded-full bg-[#B85D3B] px-4 py-2.5 text-xs font-semibold text-white shadow-lg transition hover:bg-[#9E4C2E]"
+          className="inline-flex items-center gap-2 rounded-full bg-[#1F1B18] px-4 py-2.5 text-xs font-medium text-[#F7F4EE] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#332D28]"
         >
-          <Sparkles className="h-4 w-4" />
+          <Sparkles className="h-4 w-4 text-[#B85D3B]" />
           <span>Ask BGround AI</span>
         </button>
       )}

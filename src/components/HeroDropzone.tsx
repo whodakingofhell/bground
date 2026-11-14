@@ -3,13 +3,24 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Film, Image as ImageIcon, Upload } from "lucide-react";
+import { scanImageFileSafety } from "@/lib/fileGuard";
 
 export function HeroDropzone() {
   const [dragging, setDragging] = useState(false);
+  const [uploadError, setUploadError] = useState<string | null>(null);
   const router = useRouter();
 
-  function handleImageFile(file: File) {
-    if (!file.type.startsWith("image/")) return;
+  async function handleImageFile(file: File) {
+    setUploadError(null);
+    if (!file.type.startsWith("image/")) {
+      setUploadError("Please drop a real PNG, JPG, or WEBP photo.");
+      return;
+    }
+    const safety = await scanImageFileSafety(file);
+    if (!safety.safe) {
+      setUploadError(safety.reason || "Security Guard blocked this file.");
+      return;
+    }
     const reader = new FileReader();
     reader.onload = () => {
       if (typeof reader.result === "string") {
@@ -64,6 +75,12 @@ export function HeroDropzone() {
           }}
         />
       </label>
+
+      {uploadError && (
+        <div className="mt-3 rounded-xl border border-[#B85D3B]/40 bg-[#B85D3B]/10 px-3 py-2 text-xs text-[#8F3E20]">
+          {uploadError}
+        </div>
+      )}
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <span className="text-[11px] font-medium text-[#8C8277]">1-click sample:</span>

@@ -56,6 +56,7 @@ interface DatabaseSchema {
   users: UserRecord[];
   tickets: SupportTicket[];
   auditLogs: AuditLogEntry[];
+  shieldMode?: boolean;
 }
 
 function getDbFilePath(): string {
@@ -116,6 +117,7 @@ export function readDb(): DatabaseSchema {
         users: Array.isArray(parsed.users) ? parsed.users : [],
         tickets: Array.isArray(parsed.tickets) ? parsed.tickets : [],
         auditLogs: Array.isArray(parsed.auditLogs) ? parsed.auditLogs : [],
+        shieldMode: Boolean(parsed.shieldMode),
       };
     } catch {
       db = { users: [], tickets: [], auditLogs: [] };

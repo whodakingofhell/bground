@@ -7,6 +7,8 @@ import { Navbar, NavUser } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { PhotoStudio } from "@/components/PhotoStudio";
 import { ReelStudio } from "@/components/ReelStudio";
+import { AmbientReelBackdrop } from "@/components/AmbientReelBackdrop";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 function StudioContent() {
   const searchParams = useSearchParams();
@@ -41,10 +43,13 @@ function StudioContent() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F4EE] flex flex-col">
+    <div className="relative min-h-screen bg-[#F7F4EE] flex flex-col">
+      <AmbientReelBackdrop />
+      <div className="relative z-10 flex flex-1 flex-col">
       <Navbar user={user} />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
+        <ScrollReveal>
         <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight text-[#1F1B18]">
@@ -71,9 +76,9 @@ function StudioContent() {
             <button
               type="button"
               onClick={() => setActiveTab("reel")}
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium transition ${
+              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-xs font-medium transition-all duration-200 ${
                 activeTab === "reel"
-                  ? "bg-[#1F1B18] text-[#F7F4EE]"
+                  ? "bg-[#1F1B18] text-[#F7F4EE] shadow-xs"
                   : "text-[#5E564E] hover:text-[#1F1B18]"
               }`}
             >
@@ -82,15 +87,19 @@ function StudioContent() {
             </button>
           </div>
         </div>
+        </ScrollReveal>
 
-        {activeTab === "photo" ? (
-          <PhotoStudio initialSample={initialSample} />
-        ) : (
-          <ReelStudio initialSample={initialSample} />
-        )}
+        <ScrollReveal delayMs={90}>
+          {activeTab === "photo" ? (
+            <PhotoStudio initialSample={initialSample} />
+          ) : (
+            <ReelStudio initialSample={initialSample} />
+          )}
+        </ScrollReveal>
       </main>
 
       <Footer />
+      </div>
     </div>
   );
 }

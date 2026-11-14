@@ -4,6 +4,8 @@ import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Bot, Send, ShieldCheck, User } from "lucide-react";
 import { Navbar, NavUser } from "@/components/Navbar";
+import { AmbientReelBackdrop } from "@/components/AmbientReelBackdrop";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
 interface SupportMessage {
   id: string;
@@ -90,10 +92,13 @@ export default function SupportPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F4EE]">
+    <div className="relative min-h-screen bg-[#F7F4EE]">
+      <AmbientReelBackdrop />
+      <div className="relative z-10">
       <Navbar user={user} />
 
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+        <ScrollReveal>
         <div className="mb-6">
           <h1 className="text-2xl font-semibold tracking-tight text-[#1F1B18]">
             Support &amp; AI Triage Desk
@@ -102,6 +107,7 @@ export default function SupportPage() {
             Get instant guidance from BGround Assistant, with direct follow-up from the founder.
           </p>
         </div>
+        </ScrollReveal>
 
         <div className="grid gap-6 lg:grid-cols-12">
           <form
@@ -225,6 +231,7 @@ export default function SupportPage() {
           </div>
         </div>
       </main>
+      </div>
     </div>
   );
 }

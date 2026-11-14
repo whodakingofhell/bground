@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { scanImageFileSafety } from "@/lib/fileGuard";
 import {
   AlertTriangle,
   Download,
@@ -319,6 +320,11 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
       }
       if (file.size > MAX_IMAGE_BYTES) {
         setError("File exceeds 15 MB limit.");
+        return;
+      }
+      const safety = await scanImageFileSafety(file, MAX_IMAGE_BYTES);
+      if (!safety.safe) {
+        setError(safety.reason || "Security Guard blocked this file.");
         return;
       }
 

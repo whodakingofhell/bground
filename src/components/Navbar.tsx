@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { LogOut, ShieldCheck, Sparkles, MessageSquareHeart } from "lucide-react";
+import { LogOut, ShieldCheck, Sparkles, MessageSquareHeart, LogIn } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
+import { ViewTransitionLink } from "./ViewTransitionLink";
 
 export interface NavUser {
   id: string;
@@ -16,8 +17,16 @@ export interface NavUser {
 
 export function Navbar({ user: initialUser }: { user: NavUser | null }) {
   const [user, setUser] = useState<NavUser | null>(initialUser);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     setUser(initialUser);
@@ -47,7 +56,13 @@ export function Navbar({ user: initialUser }: { user: NavUser | null }) {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E2DBD0] bg-[#F7F4EE]/92 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 border-b transition-all duration-300 ${
+        scrolled
+          ? "border-[#E2DBD0] bg-[#F7F4EE]/95 shadow-sm backdrop-blur-lg py-0.5"
+          : "border-[#E2DBD0]/70 bg-[#F7F4EE]/88 backdrop-blur-md"
+      }`}
+    >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2.5">
           <img
@@ -115,18 +130,23 @@ export function Navbar({ user: initialUser }: { user: NavUser | null }) {
             </>
           ) : (
             <>
-              <Link
+              <ViewTransitionLink
                 href="/auth"
-                className="rounded-lg px-3 py-1.5 text-sm font-medium text-[#5E564E] transition hover:bg-[#EFEAE0] hover:text-[#1F1B18]"
+                className={`group relative inline-flex items-center gap-1.5 overflow-hidden rounded-xl border px-3.5 py-1.5 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 ${
+                  scrolled
+                    ? "border-[#B85D3B]/45 bg-[#B85D3B]/10 text-[#1F1B18] shadow-xs hover:bg-[#B85D3B] hover:text-white"
+                    : "border-[#E2DBD0] bg-white/80 text-[#5E564E] hover:border-[#B85D3B]/50 hover:bg-[#EFEAE0] hover:text-[#1F1B18]"
+                }`}
               >
-                Sign in
-              </Link>
-              <Link
+                <LogIn className="h-3.5 w-3.5 text-[#B85D3B] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-current" />
+                <span>Sign in</span>
+              </ViewTransitionLink>
+              <ViewTransitionLink
                 href="/auth?mode=signup"
-                className="rounded-lg bg-[#B85D3B] px-4 py-1.5 text-sm font-medium text-white shadow-sm transition hover:bg-[#9E4C2E]"
+                className="rounded-xl bg-[#B85D3B] px-4 py-1.5 text-sm font-medium text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#9E4C2E] hover:shadow-md"
               >
                 Create account
-              </Link>
+              </ViewTransitionLink>
             </>
           )}
         </nav>

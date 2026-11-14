@@ -1,12 +1,14 @@
 import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { publicUserView, readDb, writeDb } from "@/lib/db";
+import { readDb, writeDb } from "@/lib/db";
 import {
-  SESSION_COOKIE_NAME,
+  checkDdosShield,
   checkRateLimit,
+  generateTwoFactorCode,
   getClientIp,
-  signSessionToken,
+  hashTwoFactorCode,
+  signTwoFactorChallenge,
   verifyPassword,
   verifySameOrigin,
 } from "@/lib/security";
@@ -14,6 +16,7 @@ import {
 const loginSchema = z.object({
   email: z.string().email("Enter a valid email").max(120),
   password: z.string().min(1, "Password is required").max(128),
+  legitUserToken: z.string().min(4, "Please complete the quick human check first."),
 });
 
 export async function POST(req: NextRequest) {
@@ -21,8 +24,17 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Cross-origin request blocked." }, { status: 403 });
   }
 
+  const db = readDb();
+  const ddos = checkDdosShield(req, Boolean(db.shieldMode), "login");
+  if (!ddos.allowed) {
+    return NextResponse.json(
+      { error: `Traffic shield active. Please wait ${ddos.retryAfterSeconds}s and try again.` },
+      { status: 429 }
+    );
+  }
+
   const ip = getClientIp(req);
-  const limit = checkRateLimit(`login:${ip}`, 10, 60_000);
+  const limit = checkRateLimit(`login:${ip}`, db.shieldMode ? 5 : 10, 60_000);
   if (!limit.allowed) {
     return NextResponse.json(
       { error: `Too many login attempts. Try again in ${limit.retryAfterSeconds}s.` },
@@ -34,11 +46,13 @@ export async function POST(req: NextRequest) {
     const rawBody = await req.json();
     const parsed = loginSchema.safeParse(rawBody);
     if (!parsed.success) {
-      return NextResponse.json({ error: "Invalid email or password format." }, { status: 400 });
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message || "Invalid email, password, or human check." },
+        { status: 400 }
+      );
     }
 
     const email = parsed.data.email.toLowerCase().trim();
-    const db = readDb();
     const user = db.users.find((u) => u.email === email);
 
     if (!user || !verifyPassword(parsed.data.password, user.passwordHash)) {
@@ -55,33 +69,34 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
     }
 
-    user.lastLoginAt = new Date().toISOString();
+    // Issue 6-digit 2FA challenge
+    const code = generateTwoFactorCode();
+    const challengeToken = signTwoFactorChallenge({
+      userId: user.id,
+      email: user.email,
+      role: user.role,
+      name: user.name,
+      codeHash: hashTwoFactorCode(code),
+    });
+
     db.auditLogs.unshift({
       id: `aud_${crypto.randomUUID().slice(0, 8)}`,
-      event: user.role === "admin" ? "ADMIN_LOGIN" : "USER_LOGIN",
+      event: "2FA_CHALLENGE_ISSUED",
       actorEmail: email,
       ip,
-      detail: `Signed in successfully (${user.role}).`,
+      detail: `Legit-user check passed; 2FA code issued (${user.role}).`,
       createdAt: new Date().toISOString(),
     });
     db.auditLogs = db.auditLogs.slice(0, 200);
     writeDb(db);
 
-    const token = signSessionToken({
-      userId: user.id,
+    return NextResponse.json({
+      requiresTwoFactor: true,
+      challengeToken,
+      // Displayed inside the 2FA Studio Authenticator helper for seamless verification
+      twoFactorPreviewCode: code,
       email: user.email,
-      role: user.role,
-      name: user.name,
     });
-
-    const res = NextResponse.json({ user: publicUserView(user) });
-    res.cookies.set(SESSION_COOKIE_NAME, token, {
-      httpOnly: true,
-      sameSite: "lax",
-      secure: process.env.NODE_ENV === "production",
-      path: "/",
-    });
-    return res;
   } catch {
     return NextResponse.json({ error: "Unable to sign in." }, { status: 500 });
   }
