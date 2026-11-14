@@ -4,6 +4,9 @@ import { ArrowRight, Check, Film, Layers, Lock, Shield } from "lucide-react";
 import { Navbar, NavUser } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { HeroDropzone } from "@/components/HeroDropzone";
+import { CinematicOverview } from "@/components/CinematicOverview";
+import { ScrollReveal } from "@/components/ScrollReveal";
+import { ViewTransitionLink } from "@/components/ViewTransitionLink";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
@@ -71,20 +74,20 @@ export default async function HomePage() {
 
               {/* Dominant Primary CTA + Inline Drag-and-Drop Card */}
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <Link
+                <ViewTransitionLink
                   href="/studio"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#B85D3B] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#9E4C2E]"
                 >
                   <span>Remove Background Now</span>
                   <ArrowRight className="h-4 w-4" />
-                </Link>
+                </ViewTransitionLink>
                 {!currentUser && (
-                  <Link
+                  <ViewTransitionLink
                     href="/auth?mode=signup"
                     className="inline-flex items-center gap-2 rounded-xl border border-[#D8CFC2] bg-white px-5 py-3.5 text-sm font-medium text-[#1F1B18] transition hover:bg-[#EFEAE0]"
                   >
                     <span>Create free account</span>
-                  </Link>
+                  </ViewTransitionLink>
                 )}
               </div>
 
@@ -115,7 +118,7 @@ export default async function HomePage() {
 
                 <div className="mt-5 grid gap-4 sm:grid-cols-2">
                   {/* Photo Cutout Card */}
-                  <div className="flex flex-col rounded-2xl border border-[#EAE4D9] bg-[#F6F4EF] p-3">
+                  <div className="bground-card flex flex-col rounded-2xl border border-[#EAE4D9] bg-[#F6F4EF] p-3">
                     <div className="mb-2 flex items-center justify-between px-1">
                       <span className="text-[11px] font-semibold text-[#1F1B18]">
                         Warm Alabaster Cutout
@@ -125,7 +128,7 @@ export default async function HomePage() {
                     <img
                       src="/samples/studio-shirt.jpg"
                       alt="Clean studio product cutout on warm alabaster backdrop"
-                      className="h-64 w-full rounded-xl object-contain"
+                      className="vt-studio-preview h-64 w-full rounded-xl object-contain"
                     />
                   </div>
 
@@ -173,20 +176,26 @@ export default async function HomePage() {
           </div>
         </section>
 
+        {/* Cinematic Overview, Feature Videos & Seller Tips */}
+        <CinematicOverview />
+
         {/* Core Pillars */}
         <section className="border-t border-[#E2DBD0] bg-[#FAF8F4] py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-widest text-[#B85D3B]">
-                Built for Real Craft
-              </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#1F1B18] sm:text-3xl">
-                Everything freelancers and sellers need—nothing noisy.
-              </h2>
-            </div>
+            <ScrollReveal>
+              <div className="max-w-2xl">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#B85D3B]">
+                  Built for Real Craft
+                </p>
+                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#1F1B18] sm:text-3xl">
+                  Everything freelancers and sellers need—nothing noisy.
+                </h2>
+              </div>
+            </ScrollReveal>
 
             <div className="mt-10 grid gap-6 md:grid-cols-3">
-              <div className="rounded-2xl border border-[#E2DBD0] bg-white p-6">
+              <ScrollReveal delayMs={0}>
+                <div className="bground-card h-full rounded-2xl border border-[#E2DBD0] bg-white p-6">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#B85D3B]/10 text-[#B85D3B]">
                   <Layers className="h-5 w-5" />
                 </div>
@@ -197,9 +206,11 @@ export default async function HomePage() {
                   Isolate apparel, gadgets, and handmade goods inside your browser. Swap to warm
                   alabaster, linen, sage, or transparent PNG with natural contact shadows.
                 </p>
-              </div>
+                </div>
+              </ScrollReveal>
 
-              <div className="rounded-2xl border border-[#E2DBD0] bg-white p-6">
+              <ScrollReveal delayMs={90}>
+                <div className="bground-card h-full rounded-2xl border border-[#E2DBD0] bg-white p-6">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#4A6B5D]/10 text-[#4A6B5D]">
                   <Film className="h-5 w-5" />
                 </div>
@@ -210,9 +221,11 @@ export default async function HomePage() {
                   Trim clips between 1 and 30 seconds, layer Canva-style transitions, warm film
                   grades, and clean product price badges ready for social feeds.
                 </p>
-              </div>
+                </div>
+              </ScrollReveal>
 
-              <div className="rounded-2xl border border-[#E2DBD0] bg-white p-6">
+              <ScrollReveal delayMs={180}>
+                <div className="bground-card h-full rounded-2xl border border-[#E2DBD0] bg-white p-6">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1F1B18]/8 text-[#1F1B18]">
                   <Shield className="h-5 w-5" />
                 </div>
@@ -223,7 +236,8 @@ export default async function HomePage() {
                   Salted scrypt credentials, signed HttpOnly sessions, strict CSP headers, and an
                   integrated AI-assisted support desk managed directly by the founder.
                 </p>
-              </div>
+                </div>
+              </ScrollReveal>
             </div>
           </div>
         </section>

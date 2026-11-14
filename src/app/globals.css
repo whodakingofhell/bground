@@ -120,3 +120,73 @@ html[data-theme="dark"] .bg-checkerboard {
   background: #8c8277;
   border-radius: 9999px;
 }
+
+/* 1. View Transitions API (native cross-document + SPA morphing) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vt-studio-preview {
+  view-transition-name: bground-studio-preview;
+}
+
+/* 2. Page Transition entrance */
+@keyframes bgroundPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.bground-page-enter {
+  animation: bgroundPageEnter 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 3. Smooth CSS Transitions for cards, buttons, and modals */
+.bground-card {
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms ease;
+}
+.bground-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px -16px rgba(31, 27, 24, 0.16);
+}
+
+@keyframes bgroundModalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.bground-modal-in {
+  animation: bgroundModalIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bground-page-enter,
+  .bground-modal-in {
+    animation: none !important;
+  }
+  .bground-card,
+  .bground-card:hover {
+    transition: none !important;
+    transform: none !important;
+  }
+}

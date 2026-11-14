@@ -422,7 +422,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
               {sourceUrl ? (
                 <canvas
                   ref={previewCanvasRef}
-                  className="max-h-[500px] max-w-full rounded-lg shadow-sm"
+                  className="vt-studio-preview max-h-[500px] max-w-full rounded-lg shadow-sm"
                   style={{ objectFit: "contain" }}
                 />
               ) : (
@@ -692,7 +692,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
       {/* Export Confirmation & Warning Modal */}
       {pendingExport && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl border border-[#E2DBD0] bg-white p-6 shadow-xl">
+          <div className="bground-modal-in w-full max-w-md rounded-2xl border border-[#E2DBD0] bg-white p-6 shadow-xl">
             <div className="flex items-start gap-3">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#B85D3B]/15 text-[#B85D3B]">
                 <AlertTriangle className="h-5 w-5" />
