@@ -57,9 +57,6 @@ export function Navbar({ user: initialUser }: { user: NavUser | null }) {
           />
           <div className="flex items-baseline gap-2">
             <span className="text-lg font-semibold tracking-tight text-[#1F1B18]">BGround</span>
-            <span className="hidden rounded-full border border-[#E2DBD0] bg-[#EFEAE0] px-2 py-0.5 text-[11px] font-medium text-[#5E564E] sm:inline-block">
-              Zero-Credit Studio
-            </span>
           </div>
         </Link>
 

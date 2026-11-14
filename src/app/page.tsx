@@ -49,28 +49,40 @@ export default async function HomePage() {
       <Navbar user={currentUser} />
 
       <main>
-        {/* Hero Section */}
-        <section className="mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pt-16">
-          <div className="grid items-start gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#E2DBD0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#5E564E] shadow-xs">
-                <span className="h-2 w-2 rounded-full bg-[#4A6B5D]" />
-                Runs locally in your browser — 0 AI credits burned
-              </div>
+        {/* Hero Section with Continuous Looping Background Reel */}
+        <section className="relative overflow-hidden border-b border-[#E2DBD0]">
+          <video
+            src="/samples/hero-reel.mp4"
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-60"
+          />
+          <div className="hero-scrim pointer-events-none absolute inset-0" />
 
-              <h1 className="mt-5 text-4xl font-semibold tracking-tight text-[#1F1B18] sm:text-5xl lg:text-[3.3rem] lg:leading-[1.08]">
-                Clean studio cutouts &amp;{" "}
-                <span className="font-serif-editorial italic font-normal text-[#B85D3B]">
-                  market-ready
-                </span>{" "}
-                reels, without the credit tax.
-              </h1>
+          <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pt-16">
+            <div className="grid items-start gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <div className="inline-flex items-center gap-2 rounded-full border border-[#E2DBD0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#5E564E] shadow-xs">
+                  <span className="h-2 w-2 rounded-full bg-[#4A6B5D]" />
+                  Browser-local cutouts &amp; studio enhancement
+                </div>
 
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5E564E]">
-                BGround removes backgrounds directly on your device so freelancers, designers, and
-                sellers never waste tokens on simple cutouts. Export Marketplace 1:1, Carousel 4:5,
-                and 1–30s Reels with warm editorial craft.
-              </p>
+                <h1 className="mt-5 text-4xl font-semibold tracking-tight text-[#1F1B18] sm:text-5xl lg:text-[3.3rem] lg:leading-[1.08]">
+                  Remove backgrounds.{" "}
+                  <span className="font-serif-editorial italic font-normal text-[#B85D3B]">
+                    Enhance every shot
+                  </span>{" "}
+                  to sell faster.
+                </h1>
+
+                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5E564E]">
+                  BGround clears cluttered backgrounds right in your browser—then elevates your
+                  photos with natural contact shadows, editorial color grades, and 1–30s social
+                  reels built for Marketplace and Carousels.
+                </p>
 
               {/* Dominant Primary CTA + Inline Drag-and-Drop Card */}
               <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -173,6 +185,7 @@ export default async function HomePage() {
                 </div>
               </div>
             </div>
+          </div>
           </div>
         </section>
 

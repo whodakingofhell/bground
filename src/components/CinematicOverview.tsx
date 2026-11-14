@@ -60,6 +60,25 @@ const SELLER_TIPS = [
   },
 ];
 
+const PROS_AND_BENEFITS = [
+  {
+    title: "Zero Per-Image Credit Burn",
+    body: "Cut out unlimited product photos in your browser without paying per-token or per-export AI fees.",
+  },
+  {
+    title: "Removal + Studio Enhancement",
+    body: "Never settle for flat cutouts—add contact shadows, edge feathering, and 6 editorial color grades.",
+  },
+  {
+    title: "Marketplace & Reel Ready",
+    body: "Export pixel-exact 1:1, 4:5, and 9:16 reels with Canva-style transitions in one workspace.",
+  },
+  {
+    title: "100% On-Device Privacy",
+    body: "Unreleased products and client assets stay on your machine during background removal.",
+  },
+];
+
 export function CinematicOverview() {
   const [activeIdx, setActiveIdx] = useState(0);
   const current = WALKTHROUGH_STEPS[activeIdx];
@@ -172,6 +191,49 @@ export function CinematicOverview() {
                     <p className="mt-1 text-[11px] text-[#5E564E]">{current.tip}</p>
                   </div>
                 </div>
+              </div>
+            </div>
+          </ScrollReveal>
+          {/* Voice-Over Explainer Reel + Pros & Benefits */}
+          <ScrollReveal delayMs={120} className="mt-10 grid gap-6 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-5 rounded-3xl border border-[#E2DBD0] bg-white p-4">
+              <div className="mb-2.5 flex items-center justify-between px-1">
+                <span className="text-xs font-semibold text-[#1F1B18]">
+                  What BGround Does (Voice-Over Reel)
+                </span>
+                <span className="rounded-full bg-[#B85D3B]/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#B85D3B]">
+                  15s Overview
+                </span>
+              </div>
+              <video
+                src="/samples/bground-explainer-reel.mp4"
+                controls
+                playsInline
+                preload="metadata"
+                className="h-80 w-full rounded-2xl bg-black object-cover"
+              />
+            </div>
+
+            <div className="lg:col-span-7 space-y-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#4A6B5D]">
+                  Pros &amp; Benefits
+                </p>
+                <h3 className="mt-1 text-xl font-semibold text-[#1F1B18]">
+                  Why creators, editors, and sellers switch to BGround
+                </h3>
+              </div>
+
+              <div className="grid gap-3.5 sm:grid-cols-2">
+                {PROS_AND_BENEFITS.map((item) => (
+                  <div
+                    key={item.title}
+                    className="bground-card rounded-2xl border border-[#E2DBD0] bg-white p-4"
+                  >
+                    <p className="text-sm font-semibold text-[#1F1B18]">{item.title}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#5E564E]">{item.body}</p>
+                  </div>
+                ))}
               </div>
             </div>
           </ScrollReveal>

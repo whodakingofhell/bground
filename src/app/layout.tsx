@@ -7,7 +7,7 @@ const siteUrl = "https://bground.vercel.app";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "BGround — Zero-Credit Studio for Clean Backgrounds & Social Reels",
+    default: "BGround",
     template: "%s | BGround",
   },
   description:
