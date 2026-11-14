@@ -4,6 +4,16 @@ import { AiAssistantWidget } from "@/components/AiAssistantWidget";
 
 const siteUrl = "https://bground.vercel.app";
 
+function normalizeGoogleVerification(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  const match = raw.match(/content=["']([^"']+)["']/i);
+  return (match ? match[1] : raw).trim() || undefined;
+}
+
+const googleVerificationToken = normalizeGoogleVerification(
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+);
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -62,8 +72,8 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
-    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+  verification: googleVerificationToken
+    ? { google: googleVerificationToken }
     : undefined,
   icons: {
     icon: [
