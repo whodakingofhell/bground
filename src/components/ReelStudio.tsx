@@ -23,6 +23,68 @@ const FILTERS: { id: FilterId; label: string; css: string }[] = [
   { id: "golden", label: "Golden Hour", css: "sepia(0.22) brightness(1.04) saturate(1.18)" },
 ];
 
+const REEL_TEMPLATES: {
+  id: string;
+  name: string;
+  tag: string;
+  transition: TransitionId;
+  filter: FilterId;
+  clipLength: number;
+  headline: string;
+  priceTag: string;
+}[] = [
+  {
+    id: "product_drop",
+    name: "Product Drop",
+    tag: "Zoom · Warm Film",
+    transition: "zoom",
+    filter: "warm_film",
+    clipLength: 8,
+    headline: "New Studio Drop",
+    priceTag: "Limited Run",
+  },
+  {
+    id: "flash_sale",
+    name: "Flash Sale",
+    tag: "Slide · Crisp",
+    transition: "slide",
+    filter: "crisp",
+    clipLength: 6,
+    headline: "24-Hour Flash Sale",
+    priceTag: "Save 20% Today",
+  },
+  {
+    id: "luxury",
+    name: "Luxury Showcase",
+    tag: "Curtain · Golden",
+    transition: "curtain",
+    filter: "golden",
+    clipLength: 10,
+    headline: "Handcrafted Edition",
+    priceTag: "Ready to Ship",
+  },
+  {
+    id: "unboxing",
+    name: "Unboxing Story",
+    tag: "Crossfade · Matte",
+    transition: "crossfade",
+    filter: "matte",
+    clipLength: 12,
+    headline: "Fresh Out of the Box",
+    priceTag: "In Stock",
+  },
+  {
+    id: "clean_catalog",
+    name: "Clean Catalog",
+    tag: "Direct · Clean",
+    transition: "none",
+    filter: "clean",
+    clipLength: 5,
+    headline: "Studio Collection",
+    priceTag: "Shop Now",
+  },
+];
+
 const ALLOWED_VIDEO_TYPES = new Set(["video/mp4", "video/webm", "video/quicktime"]);
 const MAX_VIDEO_BYTES = 60 * 1024 * 1024; // 60 MB
 
@@ -37,6 +99,16 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
   const [filter, setFilter] = useState<FilterId>("warm_film");
   const [headline, setHeadline] = useState<string>("Studio Drop · Limited Run");
   const [priceTag, setPriceTag] = useState<string>("Ready Now");
+  const [activeTemplate, setActiveTemplate] = useState<string | null>(null);
+
+  function applyTemplate(tpl: (typeof REEL_TEMPLATES)[number]) {
+    setActiveTemplate(tpl.id);
+    setTransition(tpl.transition);
+    setFilter(tpl.filter);
+    setClipLength(Math.min(tpl.clipLength, Math.max(1, Math.floor(videoDuration))));
+    setHeadline(tpl.headline);
+    setPriceTag(tpl.priceTag);
+  }
 
   const [isPlaying, setIsPlaying] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
@@ -332,8 +404,32 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
           )}
         </div>
 
+        <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-semibold text-[#1F1B18]">2. 1-Click Reel Templates</h2>
+            <span className="text-[11px] text-[#8C8277]">Saves editing time</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {REEL_TEMPLATES.map((tpl) => (
+              <button
+                key={tpl.id}
+                type="button"
+                onClick={() => applyTemplate(tpl)}
+                className={`rounded-xl border px-3 py-2 text-left transition-all duration-200 hover:-translate-y-0.5 ${
+                  activeTemplate === tpl.id
+                    ? "border-[#B85D3B] bg-[#B85D3B]/10 text-[#1F1B18] shadow-xs"
+                    : "border-[#E2DBD0] bg-[#FAF8F4] text-[#5E564E] hover:border-[#B85D3B]/50 hover:text-[#1F1B18]"
+                }`}
+              >
+                <span className="block text-xs font-semibold text-[#1F1B18]">{tpl.name}</span>
+                <span className="block text-[10px] text-[#8C8277]">{tpl.tag}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5 space-y-4">
-          <h2 className="text-sm font-semibold text-[#1F1B18]">2. Trim (1–30s) &amp; Transitions</h2>
+          <h2 className="text-sm font-semibold text-[#1F1B18]">3. Trim (1–30s) &amp; Transitions</h2>
 
           <div className="grid grid-cols-2 gap-3">
             <div>

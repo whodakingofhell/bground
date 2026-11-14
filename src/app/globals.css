@@ -46,7 +46,9 @@ body {
 
 /* Global warm dark-mode surface & ink mapping so every page adapts cleanly */
 html[data-theme="dark"] .bg-\[\#F7F4EE\],
-html[data-theme="dark"] .bg-\[\#F7F4EE\]\/92 {
+html[data-theme="dark"] .bg-\[\#F7F4EE\]\/92,
+html[data-theme="dark"] .bg-\[\#F7F4EE\]\/95,
+html[data-theme="dark"] .bg-\[\#F7F4EE\]\/88 {
   background-color: var(--bg-canvas) !important;
 }
 html[data-theme="dark"] .bg-white {

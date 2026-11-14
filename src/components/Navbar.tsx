@@ -57,21 +57,21 @@ export function Navbar({ user: initialUser }: { user: NavUser | null }) {
 
   return (
     <header
-      className={`sticky top-0 z-40 border-b transition-all duration-300 ${
+      className={`sticky top-0 z-40 border-b border-[#2E2722] text-[#F5F0E8] transition-all duration-300 ${
         scrolled
-          ? "border-[#E2DBD0] bg-[#F7F4EE]/95 shadow-sm backdrop-blur-lg py-0.5"
-          : "border-[#E2DBD0]/70 bg-[#F7F4EE]/88 backdrop-blur-md"
+          ? "bg-[#110E0C]/98 shadow-md backdrop-blur-lg py-0.5"
+          : "bg-[#161311]/95 backdrop-blur-md"
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5">
+        <Link href="/" className="flex items-center gap-2.5 group">
           <img
             src="/brand/bground-icon.png"
             alt="BGround emblem"
-            className="h-9 w-9 rounded-xl border border-[#E2DBD0] object-cover shadow-xs"
+            className="h-9 w-9 rounded-xl border border-[#352E28] object-cover shadow-xs transition-transform duration-300 group-hover:scale-105"
           />
           <div className="flex items-baseline gap-2">
-            <span className="text-lg font-semibold tracking-tight text-[#1F1B18]">BGround</span>
+            <span className="text-lg font-semibold tracking-tight text-[#F5F0E8]">BGround</span>
           </div>
         </Link>
 
@@ -79,50 +79,50 @@ export function Navbar({ user: initialUser }: { user: NavUser | null }) {
           <ThemeToggle />
           {user ? (
             <>
-              <Link
+              <ViewTransitionLink
                 href="/studio"
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200 ${
                   pathname === "/studio"
-                    ? "bg-[#1F1B18] text-[#F7F4EE]"
-                    : "text-[#5E564E] hover:bg-[#EFEAE0] hover:text-[#1F1B18]"
+                    ? "bg-[#B85D3B] text-white shadow-xs"
+                    : "text-[#D4CBC0] hover:bg-[#26201C] hover:text-white"
                 }`}
               >
                 <Sparkles className="h-4 w-4" />
                 <span>Studio</span>
-              </Link>
-              <Link
+              </ViewTransitionLink>
+              <ViewTransitionLink
                 href="/support"
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200 ${
                   pathname === "/support"
-                    ? "bg-[#1F1B18] text-[#F7F4EE]"
-                    : "text-[#5E564E] hover:bg-[#EFEAE0] hover:text-[#1F1B18]"
+                    ? "bg-[#B85D3B] text-white shadow-xs"
+                    : "text-[#D4CBC0] hover:bg-[#26201C] hover:text-white"
                 }`}
               >
                 <MessageSquareHeart className="h-4 w-4" />
                 <span className="hidden sm:inline">Support</span>
-              </Link>
+              </ViewTransitionLink>
               {user.role === "admin" && (
-                <Link
+                <ViewTransitionLink
                   href="/admin"
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200 ${
                     pathname === "/admin"
-                      ? "bg-[#4A6B5D] text-white"
-                      : "border border-[#4A6B5D]/30 bg-[#4A6B5D]/10 text-[#345044] hover:bg-[#4A6B5D]/20"
+                      ? "bg-[#4A6B5D] text-white shadow-xs"
+                      : "border border-[#4A6B5D]/50 bg-[#4A6B5D]/20 text-[#CDE0D7] hover:bg-[#4A6B5D]/35 hover:text-white"
                   }`}
                 >
                   <ShieldCheck className="h-4 w-4" />
                   <span>Admin</span>
-                </Link>
+                </ViewTransitionLink>
               )}
-              <div className="mx-1 hidden h-5 w-px bg-[#E2DBD0] md:block" />
-              <span className="hidden text-xs font-medium text-[#5E564E] md:inline">
+              <div className="mx-1 hidden h-5 w-px bg-[#2E2722] md:block" />
+              <span className="hidden text-xs font-medium text-[#C7BEB3] md:inline">
                 {user.name.split(" ")[0]}
               </span>
               <button
                 onClick={handleLogout}
                 type="button"
                 title="Sign out"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#E2DBD0] bg-white px-2.5 py-1.5 text-xs font-medium text-[#5E564E] transition hover:border-[#CFC6B8] hover:text-[#1F1B18]"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#352E28] bg-[#221D19] px-2.5 py-1.5 text-xs font-medium text-[#E6DFD5] transition hover:border-[#B85D3B]/60 hover:bg-[#2C2520] hover:text-white"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Sign out</span>
@@ -134,11 +134,11 @@ export function Navbar({ user: initialUser }: { user: NavUser | null }) {
                 href="/auth"
                 className={`group relative inline-flex items-center gap-1.5 overflow-hidden rounded-xl border px-3.5 py-1.5 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 ${
                   scrolled
-                    ? "border-[#B85D3B]/45 bg-[#B85D3B]/10 text-[#1F1B18] shadow-xs hover:bg-[#B85D3B] hover:text-white"
-                    : "border-[#E2DBD0] bg-white/80 text-[#5E564E] hover:border-[#B85D3B]/50 hover:bg-[#EFEAE0] hover:text-[#1F1B18]"
+                    ? "border-[#B85D3B]/60 bg-[#B85D3B]/20 text-white shadow-xs hover:bg-[#B85D3B]"
+                    : "border-[#352E28] bg-[#221D19] text-[#E6DFD5] hover:border-[#B85D3B]/60 hover:bg-[#2C2520] hover:text-white"
                 }`}
               >
-                <LogIn className="h-3.5 w-3.5 text-[#B85D3B] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-current" />
+                <LogIn className="h-3.5 w-3.5 text-[#B85D3B] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-white" />
                 <span>Sign in</span>
               </ViewTransitionLink>
               <ViewTransitionLink
