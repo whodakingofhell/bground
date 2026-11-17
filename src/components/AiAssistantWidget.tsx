@@ -116,9 +116,12 @@ export function AiAssistantWidget() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50">
+    <div
+      className="fixed bottom-4 right-4 z-50 max-w-[calc(100vw-2rem)]"
+      style={{ bottom: "max(1rem, env(safe-area-inset-bottom))" }}
+    >
       {open ? (
-        <div className="bground-modal-in flex w-[340px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-2xl border border-[#E2DBD0] bg-white shadow-xl">
+        <div className="bground-modal-in flex w-[340px] max-w-[calc(100vw-2rem)] max-h-[75dvh] flex-col overflow-hidden rounded-2xl border border-[#E2DBD0] bg-white shadow-xl">
           <div className="flex items-center justify-between border-b border-[#EFEAE0] bg-[#FAF8F4] px-4 py-3">
             <div className="flex items-center gap-2">
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#B85D3B] text-white">

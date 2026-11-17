@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { scanImageFileSafety } from "@/lib/fileGuard";
+import { removePhotoBackground } from "@/lib/bgRemoval";
 import {
   AlertTriangle,
   Download,
@@ -105,19 +106,33 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
   const [badgeText, setBadgeText] = useState<string>("");
   const [splitPct, setSplitPct] = useState<number>(50);
   const [pendingExport, setPendingExport] = useState<AspectPreset | null>(null);
+  const [cutoutMode, setCutoutMode] = useState<"auto" | "smart_edge">("auto");
+  const [sensitivity, setSensitivity] = useState<number>(38);
+  const [activeEngine, setActiveEngine] = useState<"ai" | "smart_edge" | null>(null);
 
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const sourceImgRef = useRef<HTMLImageElement | null>(null);
   const cutoutImgRef = useRef<HTMLImageElement | null>(null);
+  const sourceFileRef = useRef<File | null>(null);
   const rafRef = useRef<number | null>(null);
 
   useEffect(() => {
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
       if (sourceUrl && sourceUrl.startsWith("blob:")) URL.revokeObjectURL(sourceUrl);
+    };
+  }, [sourceUrl]);
+
+  useEffect(() => {
+    return () => {
       if (cutoutUrl && cutoutUrl.startsWith("blob:")) URL.revokeObjectURL(cutoutUrl);
     };
-  }, [sourceUrl, cutoutUrl]);
+  }, [cutoutUrl]);
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
 
   const drawComposite = useCallback(
     (
@@ -284,32 +299,37 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
     });
   }, [preset, canvasView, splitPct, drawComposite]);
 
-  const runLocalBgRemoval = useCallback(async (input: Blob | File) => {
-    setIsRemoving(true);
-    setProgressText("Initializing local AI model (0 credits used)...");
-    try {
-      const { removeBackground } = await import("@imgly/background-removal");
-      const resultBlob = await removeBackground(input, {
-        progress: (key: string, current: number, total: number) => {
-          if (total > 0) {
-            const pct = Math.min(100, Math.round((current / total) * 100));
-            setProgressText(`Processing locally (${key}): ${pct}%`);
-          }
-        },
-      });
-      const resultUrl = URL.createObjectURL(resultBlob);
-      setCutoutUrl(resultUrl);
-      setProgressText("");
-    } catch {
-      setError(
-        "Local WASM model could not finish in this browser session. Showing original image on studio backdrop."
-      );
-      setCutoutUrl(null);
-      setProgressText("");
-    } finally {
-      setIsRemoving(false);
-    }
-  }, []);
+  const runLocalBgRemoval = useCallback(
+    async (
+      input: Blob | File,
+      modeOverride?: "auto" | "smart_edge",
+      sensitivityOverride?: number
+    ) => {
+      setIsRemoving(true);
+      setError(null);
+      setProgressText("Capturing foreground subject (0 credits used)...");
+      try {
+        const result = await removePhotoBackground(input, {
+          mode: modeOverride ?? cutoutMode,
+          sensitivity: sensitivityOverride ?? sensitivity,
+          onProgress: setProgressText,
+        });
+        const resultUrl = URL.createObjectURL(result.blob);
+        setCutoutUrl(resultUrl);
+        setActiveEngine(result.engine);
+        setCanvasView("styled");
+        setProgressText("");
+      } catch {
+        setError("Could not separate the background from this image. Try adjusting Edge Sensitivity.");
+        setCutoutUrl(null);
+        setActiveEngine(null);
+        setProgressText("");
+      } finally {
+        setIsRemoving(false);
+      }
+    },
+    [cutoutMode, sensitivity]
+  );
 
   const processFile = useCallback(
     async (file: File) => {
@@ -328,9 +348,11 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
         return;
       }
 
+      sourceFileRef.current = file;
       const objUrl = URL.createObjectURL(file);
       setSourceUrl(objUrl);
       setCutoutUrl(null);
+      setActiveEngine(null);
       await runLocalBgRemoval(file);
     },
     [runLocalBgRemoval]
@@ -424,11 +446,11 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
               </span>
             </div>
 
-            <div className="relative mt-5 flex min-h-[420px] items-center justify-center overflow-hidden rounded-2xl border border-[#EAE4D9] bg-checkerboard p-4">
+            <div className="relative mt-4 flex min-h-[270px] items-center justify-center overflow-hidden rounded-2xl border border-[#EAE4D9] bg-checkerboard p-3 sm:mt-5 sm:min-h-[420px] sm:p-4">
               {sourceUrl ? (
                 <canvas
                   ref={previewCanvasRef}
-                  className="vt-studio-preview max-h-[500px] max-w-full rounded-lg shadow-sm"
+                  className="vt-studio-preview max-h-[360px] max-w-full rounded-lg shadow-sm sm:max-h-[500px]"
                   style={{ objectFit: "contain" }}
                 />
               ) : (
@@ -508,6 +530,67 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
               </div>
             )}
 
+            {sourceUrl && (
+              <div className="mt-3 rounded-xl border border-[#EAE4D9] bg-[#FAF8F4] p-3 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-[#1F1B18]">
+                    Cutout Mode {activeEngine ? `(${activeEngine === "ai" ? "AI Subject" : "Smart Edge"})` : ""}
+                  </span>
+                  <div className="inline-flex rounded-lg border border-[#E2DBD0] bg-white p-0.5">
+                    {[
+                      { id: "auto", label: "Auto AI" },
+                      { id: "smart_edge", label: "Smart Edge" },
+                    ].map((m) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        disabled={isRemoving}
+                        onClick={() => {
+                          const nextMode = m.id as "auto" | "smart_edge";
+                          setCutoutMode(nextMode);
+                          if (sourceFileRef.current) {
+                            void runLocalBgRemoval(sourceFileRef.current, nextMode, sensitivity);
+                          }
+                        }}
+                        className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition ${
+                          cutoutMode === m.id
+                            ? "bg-[#1F1B18] text-[#F7F4EE]"
+                            : "text-[#5E564E] hover:text-[#1F1B18]"
+                        }`}
+                      >
+                        {m.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {cutoutMode === "smart_edge" && (
+                  <div className="flex items-center gap-3">
+                    <span className="text-[11px] text-[#5E564E]">Edge Sensitivity</span>
+                    <input
+                      type="range"
+                      min={15}
+                      max={85}
+                      value={sensitivity}
+                      onChange={(e) => setSensitivity(Number(e.target.value))}
+                      onMouseUp={() => {
+                        if (sourceFileRef.current) {
+                          void runLocalBgRemoval(sourceFileRef.current, "smart_edge", sensitivity);
+                        }
+                      }}
+                      onTouchEnd={() => {
+                        if (sourceFileRef.current) {
+                          void runLocalBgRemoval(sourceFileRef.current, "smart_edge", sensitivity);
+                        }
+                      }}
+                      className="flex-1 cursor-pointer accent-[#B85D3B]"
+                    />
+                    <span className="w-7 text-right text-[11px] font-medium">{sensitivity}</span>
+                  </div>
+                )}
+              </div>
+            )}
+
             {error && (
               <div className="mt-3 rounded-xl border border-[#B85D3B]/40 bg-[#B85D3B]/10 px-3 py-2 text-xs text-[#8F3E20]">
                 {error}
@@ -531,7 +614,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
               </button>
             </div>
 
-            <div className="grid grid-cols-3 gap-2.5">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-2.5">
               <div>
                 <div className="flex justify-between text-[11px]">
                   <span className="text-[#5E564E]">Feather</span>
