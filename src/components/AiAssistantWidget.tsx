@@ -11,10 +11,10 @@ interface ChatMsg {
 }
 
 const QUICK_PROMPTS = [
-  "How do I remove a background?",
-  "How do I make a square store photo?",
-  "How do I make a short video?",
-  "Can I change my photo after saving?",
+  "How do I paste or upload a photo?",
+  "Should I export PNG, WEBP, or JPG?",
+  "How do I make a short 1–30s reel?",
+  "Are my photos uploaded to a server?",
 ];
 
 function playStudioSound(kind: "chip" | "send") {
@@ -54,25 +54,25 @@ function playStudioSound(kind: "chip" | "send") {
 function getAiGuidance(question: string): string {
   const q = question.toLowerCase();
 
-  if (q.includes("remove") || q.includes("background") || q.includes("upload") || q.includes("cutout")) {
-    return "Super easy! Drop your photo in Step 1, wait a few seconds, and the messy background disappears like magic. Then pick a clean new color in Step 2 and save it!";
+  if (q.includes("paste") || q.includes("remove") || q.includes("background") || q.includes("upload") || q.includes("cutout")) {
+    return "Drop any PNG, JPG, or WEBP into Step 01 — or press Ctrl+V anywhere to paste directly from your clipboard. Background removal runs locally on your device with 0 AI credits.";
   }
-  if (q.includes("square") || q.includes("marketplace") || q.includes("store") || q.includes("tip") || q.includes("1:1") || q.includes("4:5")) {
-    return "Pick the 1:1 Square button for online shops, or 4:5 Tall for social posts. Adding a soft light background and a little shadow makes your item look like it was taken in a real photo studio!";
+  if (q.includes("webp") || q.includes("jpg") || q.includes("png") || q.includes("square") || q.includes("marketplace") || q.includes("1:1") || q.includes("4:5")) {
+    return "Use PNG for transparent cutouts, WEBP for fast web/Shopee/Lazada listings, or JPG for flat solid-backdrop store photos. You can also click Copy Image in the export modal to paste straight into Canva or Figma.";
+  }
+  if (q.includes("server") || q.includes("privacy") || q.includes("local") || q.includes("safe")) {
+    return "Your product photos stay on your device during background removal — BGround runs WASM/ONNX directly in your browser so unreleased products never leave your computer.";
   }
   if (q.includes("reel") || q.includes("video") || q.includes("short") || q.includes("30") || q.includes("transition")) {
-    return "Click '1–30s Reel Editor' at the top of the Studio! Pick a video, slide to choose the best part, add a fun fade or zoom effect, and save your video.";
+    return "Switch to the '1–30s Reel Editor' tab at the top of Studio, pick a clip, trim between 1 and 30 seconds, add a transition or price badge, and export.";
   }
-  if (q.includes("edit") || q.includes("save") || q.includes("export") || q.includes("after") || q.includes("change") || q.includes("download")) {
-    return "Once you save your finished picture, that saved file is locked so you can't undo it. Always keep your first original photo safe in case you want to try a different color later!";
-  }
-  if (q.includes("dark") || q.includes("theme") || q.includes("light")) {
-    return "Tap the little Sun or Moon button at the very top of the page anytime to switch between bright cozy light mode and gentle dark mode!";
+  if (q.includes("edit") || q.includes("save") || q.includes("export") || q.includes("after") || q.includes("download")) {
+    return "Exported files are flattened with your chosen backdrop and shadow. Keep your original image if you want to test different colors later.";
   }
   if (q.includes("human") || q.includes("admin") || q.includes("support") || q.includes("help") || q.includes("account")) {
-    return "Want to talk to a real person? Click 'Message Support Team' right below and our team will reply to you!";
+    return "Need direct support? Click 'Message Support Team' below to reach the founder.";
   }
-  return "I'm here to help! Ask me how to erase a photo background, make a square shop picture, or create a short video—no tricky tech words needed.";
+  return "Happy to help with BGround. Ask about Ctrl+V clipboard paste, PNG/WEBP/JPG export formats, 1:1 & 4:5 store presets, or the 1–30s reel editor.";
 }
 
 export function AiAssistantWidget() {
@@ -206,7 +206,7 @@ export function AiAssistantWidget() {
           className="inline-flex items-center gap-2 rounded-full bg-[#1F1B18] px-4 py-2.5 text-xs font-medium text-[#F7F4EE] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#332D28]"
         >
           <Sparkles className="h-4 w-4 text-[#B85D3B]" />
-          <span>Ask BGround AI</span>
+          <span>Studio Help</span>
         </button>
       )}
     </div>

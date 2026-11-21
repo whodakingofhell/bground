@@ -78,9 +78,13 @@ export default async function HomePage() {
                 </h1>
 
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5E564E]">
-                  BGround clears cluttered backgrounds right in your browser—then elevates your
-                  photos with natural contact shadows, editorial color grades, and 1–30s social
-                  reels built for Marketplace and Carousels.
+                  BGround clears cluttered backgrounds locally in your browser (0 AI credits),
+                  adds natural contact shadows and editorial color grades, and exports Marketplace
+                  1:1, Carousel 4:5, and 1–30s social reels. Paste any image with{" "}
+                  <kbd className="rounded border border-[#D8CFC2] bg-white px-1.5 py-0.5 text-xs font-medium text-[#1F1B18]">
+                    Ctrl+V
+                  </kbd>{" "}
+                  to start immediately.
                 </p>
 
               {/* Dominant Primary CTA + Inline Drag-and-Drop Card */}

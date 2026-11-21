@@ -28,6 +28,14 @@ export function Footer() {
           <Link href="/auth" className="hover:text-[#1F1B18]">
             Sign in
           </Link>
+          <a
+            href="https://mark-chester-santos-portfolio.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-[#1F1B18]"
+          >
+            Built by Mark Chester ↗
+          </a>
           <span className="text-[#8C8277]">© {new Date().getFullYear()} BGround Studio</span>
         </div>
       </div>

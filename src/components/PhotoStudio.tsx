@@ -5,6 +5,8 @@ import { scanImageFileSafety } from "@/lib/fileGuard";
 import { removePhotoBackground } from "@/lib/bgRemoval";
 import {
   AlertTriangle,
+  Check,
+  Copy,
   Download,
   Image as ImageIcon,
   Loader2,
@@ -12,6 +14,14 @@ import {
   Sparkles,
   Upload,
 } from "lucide-react";
+
+type ExportFormat = "png" | "webp" | "jpeg";
+
+const SAMPLE_PRESETS = [
+  { id: "shirt", label: "Studio Shirt", path: "/samples/studio-shirt.jpg", type: "image/jpeg" },
+  { id: "ceramic", label: "Ceramic Vase", path: "/samples/demo-ceramic.png", type: "image/png" },
+  { id: "sneaker", label: "Sneaker", path: "/samples/demo-sneaker.png", type: "image/png" },
+] as const;
 
 type AspectPreset = {
   id: "marketplace" | "carousel" | "reel" | "native";
@@ -106,9 +116,12 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
   const [badgeText, setBadgeText] = useState<string>("");
   const [splitPct, setSplitPct] = useState<number>(50);
   const [pendingExport, setPendingExport] = useState<AspectPreset | null>(null);
+  const [exportFormat, setExportFormat] = useState<ExportFormat>("png");
+  const [copiedCanvas, setCopiedCanvas] = useState(false);
   const [cutoutMode, setCutoutMode] = useState<"auto" | "smart_edge">("auto");
   const [sensitivity, setSensitivity] = useState<number>(38);
   const [activeEngine, setActiveEngine] = useState<"ai" | "smart_edge" | null>(null);
+  const [decodedTick, setDecodedTick] = useState<number>(0);
 
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const sourceImgRef = useRef<HTMLImageElement | null>(null);
@@ -248,7 +261,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
     [backdrop, colorGrade, featherPx, paddingPct, shadowStrength, badgeText]
   );
 
-  // Decode images once when URLs change
+  // Decode images ONCE when URLs change (never re-decode on slider drags!)
   useEffect(() => {
     let cancelled = false;
     if (!sourceUrl) {
@@ -259,15 +272,13 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
       .then((img) => {
         if (cancelled) return;
         sourceImgRef.current = img;
-        if (previewCanvasRef.current) {
-          drawComposite(previewCanvasRef.current, preset, canvasView, splitPct);
-        }
+        setDecodedTick((t) => t + 1);
       })
       .catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [sourceUrl, preset, canvasView, splitPct, drawComposite]);
+  }, [sourceUrl]);
 
   useEffect(() => {
     let cancelled = false;
@@ -279,17 +290,15 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
       .then((img) => {
         if (cancelled) return;
         cutoutImgRef.current = img;
-        if (previewCanvasRef.current) {
-          drawComposite(previewCanvasRef.current, preset, canvasView, splitPct);
-        }
+        setDecodedTick((t) => t + 1);
       })
       .catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [cutoutUrl, preset, canvasView, splitPct, drawComposite]);
+  }, [cutoutUrl]);
 
-  // Smooth 60fps redraw on any slider/button adjustment
+  // Smooth 60fps redraw on any slider/button adjustment or image decode
   useEffect(() => {
     const canvas = previewCanvasRef.current;
     if (!canvas || (!sourceImgRef.current && !cutoutImgRef.current)) return;
@@ -297,7 +306,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
     rafRef.current = requestAnimationFrame(() => {
       drawComposite(canvas, preset, canvasView, splitPct);
     });
-  }, [preset, canvasView, splitPct, drawComposite]);
+  }, [preset, canvasView, splitPct, drawComposite, decodedTick]);
 
   const runLocalBgRemoval = useCallback(
     async (
@@ -358,19 +367,47 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
     [runLocalBgRemoval]
   );
 
-  const loadSampleImage = useCallback(async () => {
-    setError(null);
-    setIsRemoving(true);
-    setProgressText("Loading studio sample...");
-    try {
-      const res = await fetch("/samples/studio-shirt.jpg");
-      const blob = await res.blob();
-      const file = new File([blob], "studio-shirt.jpg", { type: "image/jpeg" });
-      await processFile(file);
-    } catch {
-      setError("Could not load sample image.");
-      setIsRemoving(false);
-    }
+  const loadSampleImage = useCallback(
+    async (sampleId: string = "shirt") => {
+      const sample = SAMPLE_PRESETS.find((s) => s.id === sampleId) ?? SAMPLE_PRESETS[0];
+      setError(null);
+      setIsRemoving(true);
+      setProgressText(`Loading ${sample.label} sample...`);
+      try {
+        const res = await fetch(sample.path);
+        const blob = await res.blob();
+        const file = new File([blob], `${sample.id}.${sample.type === "image/png" ? "png" : "jpg"}`, {
+          type: sample.type,
+        });
+        await processFile(file);
+      } catch {
+        setError("Could not load sample image.");
+        setIsRemoving(false);
+      }
+    },
+    [processFile]
+  );
+
+  // Global Ctrl+V clipboard image paste inside Studio
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of Array.from(items)) {
+        if (item.type.startsWith("image/")) {
+          const f = item.getAsFile();
+          if (f) {
+            e.preventDefault();
+            void processFile(f);
+            break;
+          }
+        }
+      }
+    };
+    window.addEventListener("paste", onPaste);
+    return () => window.removeEventListener("paste", onPaste);
   }, [processFile]);
 
   useEffect(() => {
@@ -387,20 +424,67 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
     } catch {
       // Ignore storage errors
     }
-    if (initialSample === "shirt") {
-      void loadSampleImage();
+    if (initialSample) {
+      void loadSampleImage(initialSample);
     }
   }, [initialSample, loadSampleImage, processFile]);
 
+  function renderOffscreenExport(targetPreset: AspectPreset, fmt: ExportFormat): HTMLCanvasElement {
+    const offscreen = document.createElement("canvas");
+    if (fmt === "jpeg" && backdrop === "transparent") {
+      // Fill JPG with crisp white so transparent pixels never turn black
+      const outW = targetPreset.id === "native" ? (cutoutImgRef.current?.naturalWidth || 1200) : targetPreset.width;
+      const outH = targetPreset.id === "native" ? (cutoutImgRef.current?.naturalHeight || 1200) : targetPreset.height;
+      offscreen.width = outW;
+      offscreen.height = outH;
+      const ctx = offscreen.getContext("2d");
+      if (ctx) {
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(0, 0, outW, outH);
+      }
+    }
+    drawComposite(offscreen, targetPreset, "styled", 100);
+    return offscreen;
+  }
+
   function confirmAndDownload() {
     if (!pendingExport) return;
-    const offscreen = document.createElement("canvas");
-    drawComposite(offscreen, pendingExport, "styled", 100);
-    const link = document.createElement("a");
-    link.download = `bground-${pendingExport.id}-${offscreen.width}x${offscreen.height}.png`;
-    link.href = offscreen.toDataURL("image/png");
-    link.click();
+    const fmt = exportFormat;
+    const mime = fmt === "webp" ? "image/webp" : fmt === "jpeg" ? "image/jpeg" : "image/png";
+    const ext = fmt === "jpeg" ? "jpg" : fmt;
+    const offscreen = renderOffscreenExport(pendingExport, fmt);
+    const filename = `bground-${pendingExport.id}-${offscreen.width}x${offscreen.height}.${ext}`;
+    offscreen.toBlob(
+      (blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.download = filename;
+        link.href = url;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      },
+      mime,
+      fmt === "png" ? undefined : 0.92
+    );
     setPendingExport(null);
+  }
+
+  async function copyExportToClipboard() {
+    if (!pendingExport) return;
+    const offscreen = renderOffscreenExport(pendingExport, "png");
+    offscreen.toBlob(async (blob) => {
+      if (!blob) return;
+      try {
+        if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          setCopiedCanvas(true);
+          setTimeout(() => setCopiedCanvas(false), 1800);
+        }
+      } catch {
+        setError("Clipboard image copy requires HTTPS and Chrome/Edge.");
+      }
+    }, "image/png");
   }
 
   function resetAdjustments() {
@@ -500,7 +584,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
             <label className="mt-3 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#CFC6B8] bg-[#FAF8F4] px-4 py-4 text-center transition hover:border-[#B85D3B]">
               <Upload className="h-5 w-5 text-[#B85D3B]" />
               <span className="mt-1.5 text-xs font-medium text-[#1F1B18]">
-                Drop or choose PNG, JPG, WEBP
+                Drop, browse, or press Ctrl+V to paste
               </span>
               <input
                 type="file"
@@ -513,15 +597,20 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
               />
             </label>
 
-            <button
-              type="button"
-              onClick={() => void loadSampleImage()}
-              disabled={isRemoving}
-              className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-xl border border-[#E2DBD0] bg-white px-3 py-2 text-xs font-medium text-[#5E564E] transition hover:bg-[#EFEAE0] hover:text-[#1F1B18] disabled:opacity-50"
-            >
-              <ImageIcon className="h-3.5 w-3.5" />
-              Load Studio Sample
-            </button>
+            <div className="mt-2.5 grid grid-cols-3 gap-1.5">
+              {SAMPLE_PRESETS.map((sample) => (
+                <button
+                  key={sample.id}
+                  type="button"
+                  onClick={() => void loadSampleImage(sample.id)}
+                  disabled={isRemoving}
+                  className="flex items-center justify-center gap-1 rounded-xl border border-[#E2DBD0] bg-white px-2 py-2 text-[11px] font-medium text-[#5E564E] transition hover:border-[#B85D3B] hover:bg-[#EFEAE0] hover:text-[#1F1B18] disabled:opacity-50"
+                >
+                  <ImageIcon className="h-3 w-3 shrink-0" />
+                  <span className="truncate">{sample.label}</span>
+                </button>
+              ))}
+            </div>
 
             {isRemoving && (
               <div className="mt-3 flex items-center gap-2 rounded-xl bg-[#EFEAE0] px-3 py-2 text-xs text-[#1F1B18]">
@@ -800,19 +889,51 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
               </div>
             </div>
 
-            <div className="mt-4 rounded-xl border border-[#B85D3B]/35 bg-[#B85D3B]/10 p-3.5 text-xs leading-relaxed text-[#8F3E20]">
-              <strong>Warning:</strong> Once saved and downloaded, the exported PNG is flattened
-              with your backdrop, shadow, and badge and <strong>cannot be re-edited</strong>. Keep
-              your original unedited photo (or upload a new one) if you want to make future changes.
+            <div className="mt-4">
+              <p className="text-xs font-medium text-[#5E564E]">Choose File Format</p>
+              <div className="mt-2 grid grid-cols-3 gap-2">
+                {[
+                  { id: "png" as ExportFormat, label: "PNG", note: "Transparent / Lossless" },
+                  { id: "webp" as ExportFormat, label: "WEBP", note: "Fast Web / Small Size" },
+                  { id: "jpeg" as ExportFormat, label: "JPG", note: "Marketplace Standard" },
+                ].map((fmt) => (
+                  <button
+                    key={fmt.id}
+                    type="button"
+                    onClick={() => setExportFormat(fmt.id)}
+                    className={`rounded-xl border p-2.5 text-left transition ${
+                      exportFormat === fmt.id
+                        ? "border-[#1F1B18] bg-[#1F1B18] text-[#F7F4EE]"
+                        : "border-[#E2DBD0] bg-[#FAF8F4] text-[#1F1B18] hover:border-[#B85D3B]"
+                    }`}
+                  >
+                    <div className="text-xs font-semibold">{fmt.label}</div>
+                    <div className="mt-0.5 text-[10px] opacity-75">{fmt.note}</div>
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div className="mt-5 flex justify-end gap-2.5">
+            <div className="mt-3.5 rounded-xl border border-[#B85D3B]/35 bg-[#B85D3B]/10 p-3 text-xs leading-relaxed text-[#8F3E20]">
+              <strong>Note:</strong> Exported images are flattened with your chosen backdrop and
+              shadow. Keep your original file if you want to try other styles later.
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setPendingExport(null)}
-                className="rounded-xl border border-[#E2DBD0] bg-white px-4 py-2 text-xs font-medium text-[#5E564E] hover:bg-[#EFEAE0]"
+                className="rounded-xl border border-[#E2DBD0] bg-white px-3.5 py-2 text-xs font-medium text-[#5E564E] hover:bg-[#EFEAE0]"
               >
                 Keep Editing
+              </button>
+              <button
+                type="button"
+                onClick={() => void copyExportToClipboard()}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#1F1B18] bg-white px-3.5 py-2 text-xs font-semibold text-[#1F1B18] hover:bg-[#FAF8F4]"
+              >
+                {copiedCanvas ? <Check className="h-3.5 w-3.5 text-[#4A6B5D]" /> : <Copy className="h-3.5 w-3.5" />}
+                {copiedCanvas ? "Copied!" : "Copy Image"}
               </button>
               <button
                 type="button"
@@ -820,7 +941,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                 className="inline-flex items-center gap-1.5 rounded-xl bg-[#B85D3B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#9E4C2E]"
               >
                 <Download className="h-3.5 w-3.5" />
-                Confirm &amp; Download PNG
+                Download {exportFormat.toUpperCase()}
               </button>
             </div>
           </div>

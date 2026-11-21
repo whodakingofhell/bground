@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Film, Image as ImageIcon, Upload } from "lucide-react";
 import { scanImageFileSafety } from "@/lib/fileGuard";
@@ -10,10 +10,10 @@ export function HeroDropzone() {
   const [uploadError, setUploadError] = useState<string | null>(null);
   const router = useRouter();
 
-  async function handleImageFile(file: File) {
+  const handleImageFile = useCallback(async (file: File) => {
     setUploadError(null);
     if (!file.type.startsWith("image/")) {
-      setUploadError("Please drop a real PNG, JPG, or WEBP photo.");
+      setUploadError("Please drop or paste a real PNG, JPG, or WEBP photo.");
       return;
     }
     const safety = await scanImageFileSafety(file);
@@ -27,7 +27,7 @@ export function HeroDropzone() {
         try {
           sessionStorage.setItem(
             "bground_pending_upload",
-            JSON.stringify({ name: file.name, type: file.type, dataUrl: reader.result })
+            JSON.stringify({ name: file.name || "pasted-image.png", type: file.type, dataUrl: reader.result })
           );
         } catch {
           // Ignore quota errors; user can upload inside studio
@@ -36,7 +36,26 @@ export function HeroDropzone() {
       }
     };
     reader.readAsDataURL(file);
-  }
+  }, [router]);
+
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      for (const item of Array.from(items)) {
+        if (item.type.startsWith("image/")) {
+          const f = item.getAsFile();
+          if (f) {
+            e.preventDefault();
+            void handleImageFile(f);
+            break;
+          }
+        }
+      }
+    };
+    window.addEventListener("paste", onPaste);
+    return () => window.removeEventListener("paste", onPaste);
+  }, [handleImageFile]);
 
   return (
     <div className="mt-6 rounded-2xl border border-[#E2DBD0] bg-white p-4 shadow-xs">

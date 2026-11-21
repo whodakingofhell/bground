@@ -27,7 +27,7 @@ const googleVerificationToken = normalizeGoogleVerification(
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "BGround",
+    default: "BGround — Free Browser-Local Background Remover & Product Studio",
     template: "%s | BGround",
   },
   description:
