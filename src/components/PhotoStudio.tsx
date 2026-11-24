@@ -4,6 +4,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { scanImageFileSafety } from "@/lib/fileGuard";
 import { removePhotoBackground } from "@/lib/bgRemoval";
 import {
+  computeAlphaBoundingBox,
+  getBestLearnedStyle,
+  loadBGroundRlState,
+  recordStyleReward,
+  type StudioStyleSnapshot,
+  type SubjectBounds,
+} from "@/lib/studioRl";
+import {
   AlertTriangle,
   Check,
   Copy,
@@ -122,12 +130,25 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
   const [sensitivity, setSensitivity] = useState<number>(38);
   const [activeEngine, setActiveEngine] = useState<"ai" | "smart_edge" | null>(null);
   const [decodedTick, setDecodedTick] = useState<number>(0);
+  const [autoCenter, setAutoCenter] = useState<boolean>(true);
+  const [batchFiles, setBatchFiles] = useState<File[]>([]);
+  const [activeBatchIdx, setActiveBatchIdx] = useState<number>(0);
+  const [learnedStyle, setLearnedStyle] = useState<{
+    style: StudioStyleSnapshot;
+    episodes: number;
+    meanReward: number;
+  } | null>(null);
 
   const previewCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const sourceImgRef = useRef<HTMLImageElement | null>(null);
   const cutoutImgRef = useRef<HTMLImageElement | null>(null);
+  const subjectBoundsRef = useRef<SubjectBounds | null>(null);
   const sourceFileRef = useRef<File | null>(null);
   const rafRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setLearnedStyle(getBestLearnedStyle(loadBGroundRlState()));
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -174,9 +195,17 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
       const padY = (outH * paddingPct) / 100;
       const availW = outW - padX * 2;
       const availH = outH - padY * 2;
-      const scale = Math.min(availW / activeImg.width, availH / activeImg.height);
-      const drawW = activeImg.width * scale;
-      const drawH = activeImg.height * scale;
+
+      const useBounds =
+        autoCenter && viewMode === "styled" && cutImg && activeImg === cutImg && subjectBoundsRef.current;
+      const srcX = useBounds ? useBounds.sx : 0;
+      const srcY = useBounds ? useBounds.sy : 0;
+      const srcW = useBounds ? useBounds.sw : activeImg.width;
+      const srcH = useBounds ? useBounds.sh : activeImg.height;
+
+      const scale = Math.min(availW / srcW, availH / srcH);
+      const drawW = srcW * scale;
+      const drawH = srcH * scale;
       const drawX = (outW - drawW) / 2;
       const drawY = (outH - drawH) / 2;
 
@@ -201,7 +230,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
           ctx.shadowBlur = Math.round(outW * 0.035);
           ctx.shadowOffsetY = Math.round(outH * 0.018);
         }
-        ctx.drawImage(activeImg, drawX, drawY, drawW, drawH);
+        ctx.drawImage(activeImg, srcX, srcY, srcW, srcH, drawX, drawY, drawW, drawH);
         ctx.restore();
 
         if (badgeText.trim()) {
@@ -258,7 +287,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
         drawStyledPass();
       }
     },
-    [backdrop, colorGrade, featherPx, paddingPct, shadowStrength, badgeText]
+    [backdrop, colorGrade, featherPx, paddingPct, shadowStrength, badgeText, autoCenter]
   );
 
   // Decode images ONCE when URLs change (never re-decode on slider drags!)
@@ -284,12 +313,14 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
     let cancelled = false;
     if (!cutoutUrl) {
       cutoutImgRef.current = null;
+      subjectBoundsRef.current = null;
       return;
     }
     loadImageElement(cutoutUrl)
       .then((img) => {
         if (cancelled) return;
         cutoutImgRef.current = img;
+        subjectBoundsRef.current = computeAlphaBoundingBox(img);
         setDecodedTick((t) => t + 1);
       })
       .catch(() => {});
@@ -454,6 +485,13 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
     const ext = fmt === "jpeg" ? "jpg" : fmt;
     const offscreen = renderOffscreenExport(pendingExport, fmt);
     const filename = `bground-${pendingExport.id}-${offscreen.width}x${offscreen.height}.${ext}`;
+    // RL Positive Reward (+1.0) on successful export
+    const nextRl = recordStyleReward(
+      { backdrop, colorGrade, shadowStrength, paddingPct, featherPx, exportFormat: fmt },
+      1.0
+    );
+    setLearnedStyle(getBestLearnedStyle(nextRl));
+
     offscreen.toBlob(
       (blob) => {
         if (!blob) return;
@@ -478,6 +516,11 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
       try {
         if (typeof ClipboardItem !== "undefined" && navigator.clipboard?.write) {
           await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          const nextRl = recordStyleReward(
+            { backdrop, colorGrade, shadowStrength, paddingPct, featherPx, exportFormat },
+            1.0
+          );
+          setLearnedStyle(getBestLearnedStyle(nextRl));
           setCopiedCanvas(true);
           setTimeout(() => setCopiedCanvas(false), 1800);
         }
@@ -487,7 +530,34 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
     }, "image/png");
   }
 
+  function applyLearnedRlStyle() {
+    if (!learnedStyle) return;
+    const s = learnedStyle.style;
+    setBackdrop(s.backdrop);
+    setColorGrade(s.colorGrade);
+    setShadowStrength(s.shadowStrength);
+    setPaddingPct(s.paddingPct);
+    setFeatherPx(s.featherPx);
+    setExportFormat(s.exportFormat);
+    if (canvasView === "original") setCanvasView("styled");
+  }
+
+  function handleBatchSelect(files: FileList | null) {
+    if (!files || files.length === 0) return;
+    const picked = Array.from(files).slice(0, 5);
+    setBatchFiles(picked);
+    setActiveBatchIdx(0);
+    void processFile(picked[0]);
+  }
+
   function resetAdjustments() {
+    if (sourceUrl) {
+      const nextRl = recordStyleReward(
+        { backdrop, colorGrade, shadowStrength, paddingPct, featherPx, exportFormat },
+        -0.4
+      );
+      setLearnedStyle(getBestLearnedStyle(nextRl));
+    }
     setBackdrop("#F6F4EF");
     setColorGrade("natural");
     setFeatherPx(1);
@@ -584,18 +654,58 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
             <label className="mt-3 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#CFC6B8] bg-[#FAF8F4] px-4 py-4 text-center transition hover:border-[#B85D3B]">
               <Upload className="h-5 w-5 text-[#B85D3B]" />
               <span className="mt-1.5 text-xs font-medium text-[#1F1B18]">
-                Drop, browse, or press Ctrl+V to paste
+                Drop up to 5 photos, browse, or press Ctrl+V
               </span>
               <input
                 type="file"
                 accept="image/png,image/jpeg,image/webp"
+                multiple
                 className="hidden"
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  if (f) void processFile(f);
-                }}
+                onChange={(e) => handleBatchSelect(e.target.files)}
               />
             </label>
+
+            {batchFiles.length > 1 && (
+              <div className="mt-2.5 rounded-xl border border-[#EAE4D9] bg-[#FAF8F4] p-2.5 space-y-2">
+                <div className="flex items-center justify-between text-[11px]">
+                  <span className="font-semibold text-[#1F1B18]">
+                    Batch Queue ({activeBatchIdx + 1}/{batchFiles.length})
+                  </span>
+                  <button
+                    type="button"
+                    disabled={isRemoving}
+                    onClick={() => {
+                      const next = (activeBatchIdx + 1) % batchFiles.length;
+                      setActiveBatchIdx(next);
+                      void processFile(batchFiles[next]);
+                    }}
+                    className="font-semibold text-[#B85D3B] hover:underline disabled:opacity-50"
+                  >
+                    Next Photo →
+                  </button>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {batchFiles.map((f, idx) => (
+                    <button
+                      key={`${f.name}-${idx}`}
+                      type="button"
+                      disabled={isRemoving}
+                      onClick={() => {
+                        setActiveBatchIdx(idx);
+                        void processFile(f);
+                      }}
+                      className={`max-w-[115px] truncate rounded-lg border px-2 py-1 text-[10px] font-medium transition ${
+                        idx === activeBatchIdx
+                          ? "border-[#1F1B18] bg-[#1F1B18] text-[#F7F4EE]"
+                          : "border-[#E2DBD0] bg-white text-[#5E564E] hover:border-[#B85D3B]"
+                      }`}
+                    >
+                      {idx + 1}. {f.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             <div className="mt-2.5 grid grid-cols-3 gap-1.5">
               {SAMPLE_PRESETS.map((sample) => (
@@ -689,19 +799,48 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
 
           {/* 02 Refine & Format */}
           <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5 space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs font-semibold uppercase tracking-wider text-[#B85D3B]">
                 02 Refine &amp; Format
               </span>
-              <button
-                type="button"
-                onClick={resetAdjustments}
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#6B6259] hover:text-[#1F1B18]"
-              >
-                <RotateCcw className="h-3 w-3" />
-                Reset
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setAutoCenter((v) => !v)}
+                  className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold transition ${
+                    autoCenter
+                      ? "border-[#4A6B5D] bg-[#4A6B5D]/15 text-[#345044]"
+                      : "border-[#E2DBD0] bg-white text-[#6B6259]"
+                  }`}
+                  title="Spatial Alpha-Attention crops transparent dead space and optically centers the subject"
+                >
+                  Auto-Center: {autoCenter ? "ON" : "OFF"}
+                </button>
+                <button
+                  type="button"
+                  onClick={resetAdjustments}
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-[#6B6259] hover:text-[#1F1B18]"
+                >
+                  <RotateCcw className="h-3 w-3" />
+                  Reset
+                </button>
+              </div>
             </div>
+
+            {learnedStyle && (
+              <div className="flex items-center justify-between gap-2 rounded-xl border border-[#4A6B5D]/35 bg-[#4A6B5D]/10 px-3 py-2 text-[11px]">
+                <span className="text-[#1F1B18]">
+                  <strong>RL Style Memory</strong> ({learnedStyle.episodes} action{learnedStyle.episodes === 1 ? "" : "s"})
+                </span>
+                <button
+                  type="button"
+                  onClick={applyLearnedRlStyle}
+                  className="rounded-lg bg-[#1F1B18] px-2.5 py-1 text-[10px] font-semibold text-[#F7F4EE] hover:opacity-90"
+                >
+                  Apply Learned Style
+                </button>
+              </div>
+            )}
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-2.5">
               <div>

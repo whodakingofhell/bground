@@ -1,0 +1,21 @@
+name: BGround Weekly QA & Build Guard
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 2 * * 0" # Every Sunday 10:00 AM PHT
+  workflow_dispatch:
+
+jobs:
+  qa-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
