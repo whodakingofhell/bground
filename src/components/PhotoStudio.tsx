@@ -812,7 +812,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                       ? "border-[#4A6B5D] bg-[#4A6B5D]/15 text-[#345044]"
                       : "border-[#E2DBD0] bg-white text-[#6B6259]"
                   }`}
-                  title="Spatial Alpha-Attention crops transparent dead space and optically centers the subject"
+                  title="Automatically crops transparent margins and centers your product"
                 >
                   Auto-Center: {autoCenter ? "ON" : "OFF"}
                 </button>
@@ -830,14 +830,14 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
             {learnedStyle && (
               <div className="flex items-center justify-between gap-2 rounded-xl border border-[#4A6B5D]/35 bg-[#4A6B5D]/10 px-3 py-2 text-[11px]">
                 <span className="text-[#1F1B18]">
-                  <strong>RL Style Memory</strong> ({learnedStyle.episodes} action{learnedStyle.episodes === 1 ? "" : "s"})
+                  <strong>Saved Store Preset</strong> (from your last export)
                 </span>
                 <button
                   type="button"
                   onClick={applyLearnedRlStyle}
                   className="rounded-lg bg-[#1F1B18] px-2.5 py-1 text-[10px] font-semibold text-[#F7F4EE] hover:opacity-90"
                 >
-                  Apply Learned Style
+                  Apply Saved Look
                 </button>
               </div>
             )}
