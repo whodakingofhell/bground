@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AiAssistantWidget } from "@/components/AiAssistantWidget";
+import { StairWipe } from "@/components/studio/StairWipe";
+import { Shortcuts } from "@/components/studio/Shortcuts";
+import { bootScript } from "@/components/studio/boot";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -101,9 +104,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+      </head>
       <body className="min-h-screen bg-[#F7F4EE] text-[#1F1B18] antialiased">
+        <StairWipe />
         {children}
+        <Shortcuts />
         <AiAssistantWidget />
       </body>
     </html>

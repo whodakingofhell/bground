@@ -91,7 +91,7 @@ export function CinematicOverview() {
           <ScrollReveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#B85D3B]">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#A4502F]">
                   Cinematic Studio Walkthrough
                 </p>
                 <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#1F1B18] sm:text-3xl">
@@ -120,12 +120,12 @@ export function CinematicOverview() {
                     onClick={() => setActiveIdx(idx)}
                     className={`bground-card w-full rounded-2xl border p-5 text-left transition ${
                       isActive
-                        ? "border-[#B85D3B] bg-white shadow-sm"
+                        ? "border-[#A4502F] bg-white shadow-sm"
                         : "border-[#E2DBD0] bg-white/70 hover:bg-white"
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold tracking-wider text-[#B85D3B]">
+                      <span className="text-xs font-bold tracking-wider text-[#A4502F]">
                         STEP {item.step}
                       </span>
                       {isActive && (
@@ -172,7 +172,7 @@ export function CinematicOverview() {
 
                 <div className="space-y-4">
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8C8277]">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6F665C]">
                       How to Use It
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-[#1F1B18]">{current.howTo}</p>
@@ -188,7 +188,7 @@ export function CinematicOverview() {
                   </div>
 
                   <div className="rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] p-3 text-xs text-[#1F1B18]">
-                    <div className="flex items-center gap-1.5 font-semibold text-[#B85D3B]">
+                    <div className="flex items-center gap-1.5 font-semibold text-[#A4502F]">
                       <Lightbulb className="h-3.5 w-3.5" />
                       <span>Creator Tip</span>
                     </div>
@@ -205,7 +205,7 @@ export function CinematicOverview() {
                 <span className="text-xs font-semibold text-[#1F1B18]">
                   What BGround Does (Voice-Over Reel)
                 </span>
-                <span className="rounded-full bg-[#B85D3B]/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#B85D3B]">
+                <span className="rounded-full bg-[#B85D3B]/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#A4502F]">
                   15s Overview
                 </span>
               </div>
@@ -262,7 +262,7 @@ export function CinematicOverview() {
             {SELLER_TIPS.map((tip, idx) => (
               <ScrollReveal key={tip.title} delayMs={idx * 70}>
                 <div className="bground-card h-full rounded-2xl border border-[#E2DBD0] bg-white p-5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#B85D3B]/12 text-[#B85D3B]">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#B85D3B]/12 text-[#A4502F]">
                     {idx % 2 === 0 ? (
                       <Layers className="h-4 w-4" />
                     ) : idx === 1 ? (

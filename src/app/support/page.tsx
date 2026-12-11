@@ -128,7 +128,7 @@ export default function SupportPage() {
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="e.g. Exporting 4:5 carousel cutout"
-                className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3 py-2 text-sm outline-none focus:border-[#B85D3B]"
+                className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3 py-2 text-sm outline-none focus:border-[#A4502F]"
               />
             </div>
             <div>
@@ -139,7 +139,7 @@ export default function SupportPage() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Describe what you're working on or any issue..."
-                className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3 py-2 text-sm outline-none focus:border-[#B85D3B]"
+                className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3 py-2 text-sm outline-none focus:border-[#A4502F]"
               />
             </div>
             <button
@@ -163,7 +163,7 @@ export default function SupportPage() {
                   <div className="flex items-center justify-between border-b border-[#EFEAE0] pb-3">
                     <div>
                       <h3 className="text-sm font-semibold text-[#1F1B18]">{t.subject}</h3>
-                      <p className="text-[11px] text-[#8C8277]">
+                      <p className="text-[11px] text-[#6F665C]">
                         {new Date(t.createdAt).toLocaleString()}
                       </p>
                     </div>
@@ -196,7 +196,7 @@ export default function SupportPage() {
                           {m.senderRole === "admin" ? (
                             <ShieldCheck className="h-3.5 w-3.5 text-[#4A6B5D]" />
                           ) : m.senderRole === "ai" ? (
-                            <Bot className="h-3.5 w-3.5 text-[#B85D3B]" />
+                            <Bot className="h-3.5 w-3.5 text-[#A4502F]" />
                           ) : (
                             <User className="h-3.5 w-3.5" />
                           )}
@@ -215,7 +215,7 @@ export default function SupportPage() {
                         setReplyText((prev) => ({ ...prev, [t.id]: e.target.value }))
                       }
                       placeholder="Write a follow-up..."
-                      className="flex-1 rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3 py-2 text-xs outline-none focus:border-[#B85D3B]"
+                      className="flex-1 rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3 py-2 text-xs outline-none focus:border-[#A4502F]"
                     />
                     <button
                       type="button"

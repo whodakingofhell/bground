@@ -124,7 +124,7 @@ export function AiAssistantWidget() {
         <div className="bground-modal-in flex w-[340px] max-w-[calc(100vw-2rem)] max-h-[75dvh] flex-col overflow-hidden rounded-2xl border border-[#E2DBD0] bg-white shadow-xl">
           <div className="flex items-center justify-between border-b border-[#EFEAE0] bg-[#FAF8F4] px-4 py-3">
             <div className="flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#B85D3B] text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#A4502F] text-white">
                 <Bot className="h-4 w-4" />
               </span>
               <div>
@@ -148,7 +148,7 @@ export function AiAssistantWidget() {
                 key={m.id}
                 className={`bground-page-enter rounded-xl px-3 py-2 leading-relaxed ${
                   m.role === "user"
-                    ? "ml-6 bg-[#B85D3B] text-white"
+                    ? "ml-6 bg-[#A4502F] text-white"
                     : "mr-4 border border-[#EFEAE0] bg-[#FAF8F4] text-[#1F1B18]"
                 }`}
               >
@@ -162,7 +162,7 @@ export function AiAssistantWidget() {
                   key={qp}
                   type="button"
                   onClick={() => handleSelectPrompt(qp)}
-                  className="rounded-full border border-[#E2DBD0] bg-white px-2.5 py-1 text-[10px] font-medium text-[#5E564E] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B85D3B] hover:bg-[#FAF8F4] hover:text-[#1F1B18] active:scale-95"
+                  className="rounded-full border border-[#E2DBD0] bg-white px-2.5 py-1 text-[10px] font-medium text-[#5E564E] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#A4502F] hover:bg-[#FAF8F4] hover:text-[#1F1B18] active:scale-95"
                 >
                   {qp}
                 </button>
@@ -179,14 +179,14 @@ export function AiAssistantWidget() {
               placeholder="Tap a question above or type here..."
               className={`flex-1 rounded-xl border px-3 py-1.5 text-xs text-[#1F1B18] outline-none transition-all duration-300 ${
                 justPrefilled
-                  ? "scale-[1.02] border-[#B85D3B] bg-[#B85D3B]/10 ring-2 ring-[#B85D3B]/30"
-                  : "border-[#E2DBD0] bg-[#FAF8F4] focus:border-[#B85D3B]"
+                  ? "scale-[1.02] border-[#A4502F] bg-[#B85D3B]/10 ring-2 ring-[#B85D3B]/30"
+                  : "border-[#E2DBD0] bg-[#FAF8F4] focus:border-[#A4502F]"
               }`}
             />
             <button
               type="submit"
               aria-label="Send question"
-              className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#B85D3B] text-white transition-transform duration-200 hover:scale-105 hover:bg-[#9E4C2E] active:scale-95"
+              className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#A4502F] text-white transition-transform duration-200 hover:scale-105 hover:bg-[#9E4C2E] active:scale-95"
             >
               <Send className="h-3.5 w-3.5" />
             </button>
@@ -194,7 +194,7 @@ export function AiAssistantWidget() {
 
           <div className="border-t border-[#EFEAE0] bg-[#FAF8F4] px-3 py-1.5 text-center text-[10px] text-[#6B6259]">
             Need human help?{" "}
-            <Link href="/support" className="font-semibold text-[#B85D3B] underline">
+            <Link href="/support" className="font-semibold text-[#A4502F] underline">
               Message Support Team
             </Link>
           </div>
@@ -205,7 +205,7 @@ export function AiAssistantWidget() {
           onClick={() => setOpen(true)}
           className="inline-flex items-center gap-2 rounded-full bg-[#1F1B18] px-4 py-2.5 text-xs font-medium text-[#F7F4EE] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#332D28]"
         >
-          <Sparkles className="h-4 w-4 text-[#B85D3B]" />
+          <Sparkles className="h-4 w-4 text-[#A4502F]" />
           <span>Studio Help</span>
         </button>
       )}

@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
-import { ArrowRight, Film, Layers, Lock, Shield } from "lucide-react";
+import { Film, Layers, Lock, Shield } from "lucide-react";
 import { Navbar, NavUser } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { HeroDropzone } from "@/components/HeroDropzone";
 import { CinematicOverview } from "@/components/CinematicOverview";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { ViewTransitionLink } from "@/components/ViewTransitionLink";
+import { SceneBackdrop } from "@/components/studio/SceneBackdrop";
+import { ChipWords } from "@/components/studio/ChipWords";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
@@ -49,77 +51,61 @@ export default async function HomePage() {
       <Navbar user={currentUser} />
 
       <main>
-        {/* Hero Section with Continuous Looping Background Reel */}
-        <section className="relative overflow-hidden border-b border-[#E2DBD0]">
-          <video
-            src="/samples/hero-reel.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85"
-          />
-          <div className="hero-scrim pointer-events-none absolute inset-0" />
-
-          <div className="relative z-10 mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-6 lg:px-8 lg:pt-20">
-            <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 rounded-full border border-[#E2DBD0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#5E564E] shadow-xs">
-                  <span className="h-2 w-2 rounded-full bg-[#4A6B5D]" />
-                  Browser-local cutouts &amp; studio enhancement
-                </div>
-
-                <h1 className="mt-5 text-4xl font-semibold tracking-tight text-[#1F1B18] sm:text-5xl lg:text-[3.3rem] lg:leading-[1.08]">
-                  Remove backgrounds.{" "}
-                  <span className="font-serif-editorial italic font-normal text-[#B85D3B]">
-                    Enhance every shot
-                  </span>{" "}
-                  to sell faster.
-                </h1>
-
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-[#5E564E]">
-                  BGround clears cluttered backgrounds locally in your browser (0 AI credits),
-                  adds natural contact shadows and editorial color grades, and exports Marketplace
-                  1:1, Carousel 4:5, and 1–30s social reels. Paste any image with{" "}
-                  <kbd className="rounded border border-[#D8CFC2] bg-white px-1.5 py-0.5 text-xs font-medium text-[#1F1B18]">
-                    Ctrl+V
-                  </kbd>{" "}
-                  to start immediately.
+        {/* Hero: the 3D scene sits behind the text and gets the screen to itself on scroll */}
+        <SceneBackdrop
+          base="/3d/bground" themes="data" href="/watch/studio-scene"
+          title="Clutter out, studio in"
+          note="The scene behind this page. 3D loop made in Blender for BGround."
+          alt="3D render of a ceramic pour-over on a plinth. A cluttered shelf behind it drops away strip by strip and leaves a clean, warm studio backdrop."
+        >
+          <section className="relative">
+            <div className="mx-auto max-w-7xl px-4 pb-20 pt-14 sm:px-6 lg:px-8 lg:pb-28 lg:pt-24">
+              <div className="max-w-2xl">
+                <p className="inline-flex items-center gap-2 rounded-full border border-[#E2DBD0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#5E564E]">
+                  <span className="h-2 w-2 rounded-full bg-[#4A6B5D]" aria-hidden="true" />
+                  Runs in your browser. Your photos never leave your device.
                 </p>
 
-              {/* Dominant Primary CTA + Inline Drag-and-Drop Card */}
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <ViewTransitionLink
-                  href="/studio"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#B85D3B] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#9E4C2E]"
-                >
-                  <span>Remove Background Now</span>
-                  <ArrowRight className="h-4 w-4" />
-                </ViewTransitionLink>
-                {!currentUser && (
-                  <ViewTransitionLink
-                    href="/auth?mode=signup"
-                    className="inline-flex items-center gap-2 rounded-xl border border-[#D8CFC2] bg-white px-5 py-3.5 text-sm font-medium text-[#1F1B18] transition hover:bg-[#EFEAE0]"
-                  >
-                    <span>Create free account</span>
+                <ChipWords
+                  className="mt-6 text-4xl font-semibold leading-[1.06] tracking-tight text-[#1F1B18] sm:text-5xl lg:text-[3.6rem]"
+                  words={[{ w: "Clutter" }, { w: "out." }, { w: "Studio", tone: "brand" }, { w: "shot" }, { w: "in." }]}
+                />
+
+                <p className="mt-6 max-w-xl text-base leading-relaxed text-[#5E564E] sm:text-lg">
+                  Drop a product photo and BGround cuts out the background, sets it on a clean studio backdrop with a soft
+                  shadow, and exports it for your shop, a carousel or a reel. No credits, no uploads. Paste with{" "}
+                  <kbd className="kbd">Ctrl+V</kbd> to start.
+                </p>
+
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <ViewTransitionLink href="/studio" className="btn-prompt">
+                    <span className="pr" aria-hidden="true">&gt;/</span>
+                    <span>Try it on a photo</span>
                   </ViewTransitionLink>
-                )}
+                  {!currentUser && (
+                    <ViewTransitionLink href="/auth?mode=signup" className="btn-quiet">
+                      Create free account
+                    </ViewTransitionLink>
+                  )}
+                </div>
+
+                <HeroDropzone />
               </div>
-
-              <HeroDropzone />
             </div>
-          </div>
-        </section>
+          </section>
+        </SceneBackdrop>
 
+        <div id="how" className="scroll-mt-20">
         {/* Cinematic Overview, Feature Videos & Seller Tips */}
         <CinematicOverview />
+        </div>
 
         {/* Core Pillars */}
-        <section className="border-t border-[#E2DBD0] bg-[#FAF8F4] py-16">
+        <section id="features" className="scroll-mt-20 border-t border-[#E2DBD0] bg-[#FAF8F4] py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <ScrollReveal>
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#B85D3B]">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#A4502F]">
                   Built for Real Craft
                 </p>
                 <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#1F1B18] sm:text-3xl">
@@ -131,7 +117,7 @@ export default async function HomePage() {
             <div className="mt-10 grid gap-6 md:grid-cols-3">
               <ScrollReveal delayMs={0}>
                 <div className="bground-card h-full rounded-2xl border border-[#E2DBD0] bg-white p-6">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#B85D3B]/10 text-[#B85D3B]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#B85D3B]/10 text-[#A4502F]">
                   <Layers className="h-5 w-5" />
                 </div>
                 <h3 className="mt-4 text-base font-semibold text-[#1F1B18]">
@@ -178,7 +164,7 @@ export default async function HomePage() {
         </section>
 
         {/* Simple Free + Future Pro Banner */}
-        <section className="border-t border-[#E2DBD0] py-14">
+        <section id="join" className="scroll-mt-20 border-t border-[#E2DBD0] py-14">
           <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 rounded-3xl border border-[#E2DBD0] bg-white p-8 sm:flex-row sm:items-center">
             <div>
               <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#4A6B5D]">
@@ -195,7 +181,7 @@ export default async function HomePage() {
             </div>
             <Link
               href={currentUser ? "/studio" : "/auth?mode=signup"}
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#B85D3B] px-5 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-[#9E4C2E]"
+              className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#A4502F] px-5 py-3 text-sm font-medium text-white shadow-sm transition hover:bg-[#9E4C2E]"
             >
               <span>{currentUser ? "Open Studio" : "Join BGround"}</span>
             </Link>

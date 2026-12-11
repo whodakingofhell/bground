@@ -36,7 +36,7 @@ export function Footer() {
           >
             Built by Mark Chester ↗
           </a>
-          <span className="text-[#8C8277]">© {new Date().getFullYear()} BGround Studio</span>
+          <span className="text-[#6F665C]">© {new Date().getFullYear()} BGround Studio</span>
         </div>
       </div>
     </footer>

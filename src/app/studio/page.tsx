@@ -1,7 +1,8 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { Film, Layers } from "lucide-react";
 import { Navbar, NavUser } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -18,26 +19,23 @@ function StudioContent() {
   const [user, setUser] = useState<NavUser | null>(null);
   const [checking, setChecking] = useState(true);
   const [activeTab, setActiveTab] = useState<"photo" | "reel">(initialTab);
-  const router = useRouter();
 
+  // Background removal runs on the visitor's own device, so guests can try the photo studio.
+  // An account is only needed for the reel editor and to keep work between visits.
   useEffect(() => {
     fetch("/api/auth/me")
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (!data?.user) {
-          router.replace("/auth");
-          return;
-        }
-        setUser(data.user);
+        if (data?.user) setUser(data.user);
         setChecking(false);
       })
-      .catch(() => router.replace("/auth"));
-  }, [router]);
+      .catch(() => setChecking(false));
+  }, []);
 
   if (checking) {
     return (
       <div className="min-h-screen bg-[#F7F4EE] flex items-center justify-center text-sm text-[#5E564E]">
-        Verifying secure studio session...
+        Opening the studio...
       </div>
     );
   }
@@ -90,10 +88,33 @@ function StudioContent() {
         </ScrollReveal>
 
         <ScrollReveal delayMs={90}>
+          {!user && (
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#E2DBD0] bg-white px-5 py-4 text-sm text-[#5E564E]">
+              <p>
+                You&apos;re trying BGround as a guest. Photos stay on your device. Create a free account to use the
+                reel editor and keep your settings.
+              </p>
+              <Link href="/auth?mode=signup" className="btn-prompt shrink-0">
+                <span className="pr" aria-hidden="true">&gt;/</span>
+                <span>Create free account</span>
+              </Link>
+            </div>
+          )}
           {activeTab === "photo" ? (
             <PhotoStudio initialSample={initialSample} />
-          ) : (
+          ) : user ? (
             <ReelStudio initialSample={initialSample} />
+          ) : (
+            <div className="rounded-2xl border border-[#E2DBD0] bg-white p-8 text-center">
+              <h2 className="text-lg font-semibold text-[#1F1B18]">The reel editor needs a free account</h2>
+              <p className="mx-auto mt-2 max-w-md text-sm text-[#5E564E]">
+                Sign up to trim clips from 1 to 30 seconds, add transitions and export reels. The photo studio works without one.
+              </p>
+              <div className="mt-5 flex flex-wrap justify-center gap-3">
+                <Link href="/auth?mode=signup" className="btn-prompt"><span className="pr" aria-hidden="true">&gt;/</span><span>Create free account</span></Link>
+                <button type="button" onClick={() => setActiveTab("photo")} className="btn-quiet">Back to photos</button>
+              </div>
+            </div>
           )}
         </ScrollReveal>
       </main>

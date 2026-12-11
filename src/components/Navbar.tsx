@@ -6,6 +6,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { LogOut, ShieldCheck, Sparkles, MessageSquareHeart, LogIn } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 import { ViewTransitionLink } from "./ViewTransitionLink";
+import { PillNav } from "./studio/PillNav";
+import { ShortcutHint } from "./studio/Shortcuts";
 
 export interface NavUser {
   id: string;
@@ -71,11 +73,14 @@ export function Navbar({ user: initialUser }: { user: NavUser | null }) {
             className="h-9 w-9 rounded-xl border border-[#352E28] object-cover shadow-xs transition-transform duration-300 group-hover:scale-105"
           />
           <div className="flex items-baseline gap-2">
-            <span className="text-lg font-semibold tracking-tight text-[#F5F0E8]">BGround</span>
+            <span className="text-lg font-semibold tracking-tight text-[#F5F0E8]">BGround<span className="logo-caret" aria-hidden="true" /></span>
           </div>
         </Link>
 
-        <nav className="flex items-center gap-1.5 sm:gap-2">
+        <PillNav />
+
+        <nav aria-label="Account" className="flex items-center gap-1.5 sm:gap-2">
+          <ShortcutHint className="hidden xl:inline-flex" />
           <ThemeToggle />
           {user ? (
             <>
@@ -83,7 +88,7 @@ export function Navbar({ user: initialUser }: { user: NavUser | null }) {
                 href="/studio"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200 ${
                   pathname === "/studio"
-                    ? "bg-[#B85D3B] text-white shadow-xs"
+                    ? "bg-[#A4502F] text-white shadow-xs"
                     : "text-[#D4CBC0] hover:bg-[#26201C] hover:text-white"
                 }`}
               >
@@ -94,7 +99,7 @@ export function Navbar({ user: initialUser }: { user: NavUser | null }) {
                 href="/support"
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200 ${
                   pathname === "/support"
-                    ? "bg-[#B85D3B] text-white shadow-xs"
+                    ? "bg-[#A4502F] text-white shadow-xs"
                     : "text-[#D4CBC0] hover:bg-[#26201C] hover:text-white"
                 }`}
               >
@@ -131,19 +136,26 @@ export function Navbar({ user: initialUser }: { user: NavUser | null }) {
           ) : (
             <>
               <ViewTransitionLink
+                href="/studio"
+                className="hidden items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-[#D4CBC0] transition hover:bg-[#26201C] hover:text-white sm:inline-flex"
+              >
+                <Sparkles className="h-4 w-4" />
+                <span>Try the studio</span>
+              </ViewTransitionLink>
+              <ViewTransitionLink
                 href="/auth"
                 className={`group relative inline-flex items-center gap-1.5 overflow-hidden rounded-xl border px-3.5 py-1.5 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5 ${
                   scrolled
-                    ? "border-[#B85D3B]/60 bg-[#B85D3B]/20 text-white shadow-xs hover:bg-[#B85D3B]"
+                    ? "border-[#B85D3B]/60 bg-[#B85D3B]/20 text-white shadow-xs hover:bg-[#A4502F]"
                     : "border-[#352E28] bg-[#221D19] text-[#E6DFD5] hover:border-[#B85D3B]/60 hover:bg-[#2C2520] hover:text-white"
                 }`}
               >
-                <LogIn className="h-3.5 w-3.5 text-[#B85D3B] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-white" />
+                <LogIn className="h-3.5 w-3.5 text-[#A4502F] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-white" />
                 <span>Sign in</span>
               </ViewTransitionLink>
               <ViewTransitionLink
                 href="/auth?mode=signup"
-                className="rounded-xl bg-[#B85D3B] px-4 py-1.5 text-sm font-medium text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#9E4C2E] hover:shadow-md"
+                className="rounded-xl bg-[#A4502F] px-4 py-1.5 text-sm font-medium text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#9E4C2E] hover:shadow-md"
               >
                 Create account
               </ViewTransitionLink>

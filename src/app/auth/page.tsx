@@ -150,7 +150,7 @@ function AuthFormContent() {
 
           <div className="mt-8 space-y-3 rounded-2xl border border-[#E2DBD0] bg-white p-4 text-xs text-[#5E564E]">
             <div className="flex items-center gap-2 font-semibold text-[#1F1B18]">
-              <Lock className="h-4 w-4 text-[#B85D3B]" />
+              <Lock className="h-4 w-4 text-[#A4502F]" />
               Security Guarantee
             </div>
             <p>
@@ -229,7 +229,7 @@ function AuthFormContent() {
                   value={twoFactorCode}
                   onChange={(e) => setTwoFactorCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                   placeholder="000000"
-                  className="mt-1.5 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-4 py-3 text-center font-mono text-2xl tracking-[0.35em] text-[#1F1B18] outline-none transition focus:border-[#B85D3B] focus:bg-white"
+                  className="mt-1.5 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-4 py-3 text-center font-mono text-2xl tracking-[0.35em] text-[#1F1B18] outline-none transition focus:border-[#A4502F] focus:bg-white"
                 />
               </div>
 
@@ -294,7 +294,7 @@ function AuthFormContent() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Alex Rivera"
-                      className="mt-1.5 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#1F1B18] outline-none transition focus:border-[#B85D3B] focus:bg-white"
+                      className="mt-1.5 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#1F1B18] outline-none transition focus:border-[#A4502F] focus:bg-white"
                     />
                   </div>
                   <div>
@@ -307,7 +307,7 @@ function AuthFormContent() {
                       value={contactNumber}
                       onChange={(e) => setContactNumber(e.target.value)}
                       placeholder="+63 917 555 0142"
-                      className="mt-1.5 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#1F1B18] outline-none transition focus:border-[#B85D3B] focus:bg-white"
+                      className="mt-1.5 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#1F1B18] outline-none transition focus:border-[#A4502F] focus:bg-white"
                     />
                   </div>
                 </div>
@@ -322,13 +322,13 @@ function AuthFormContent() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@studio.com"
-                className="mt-1.5 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#1F1B18] outline-none transition focus:border-[#B85D3B] focus:bg-white"
+                className="mt-1.5 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#1F1B18] outline-none transition focus:border-[#A4502F] focus:bg-white"
               />
             </div>
 
             {mode === "signup" && (
               <div className="space-y-3 rounded-2xl border border-[#EAE4D9] bg-[#FAF8F4] p-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#8C8277]">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#6F665C]">
                   Billing Information / Address (For Future Subscriptions)
                 </p>
                 <div>
@@ -339,7 +339,7 @@ function AuthFormContent() {
                     value={street}
                     onChange={(e) => setStreet(e.target.value)}
                     placeholder="124 Studio Lane, Suite 4B"
-                    className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-white px-3.5 py-2 text-sm text-[#1F1B18] outline-none focus:border-[#B85D3B]"
+                    className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-white px-3.5 py-2 text-sm text-[#1F1B18] outline-none focus:border-[#A4502F]"
                   />
                 </div>
                 <div className="grid gap-3 sm:grid-cols-3">
@@ -351,7 +351,7 @@ function AuthFormContent() {
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       placeholder="Makati"
-                      className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-white px-3.5 py-2 text-sm text-[#1F1B18] outline-none focus:border-[#B85D3B]"
+                      className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-white px-3.5 py-2 text-sm text-[#1F1B18] outline-none focus:border-[#A4502F]"
                     />
                   </div>
                   <div>
@@ -362,7 +362,7 @@ function AuthFormContent() {
                       value={postalCode}
                       onChange={(e) => setPostalCode(e.target.value)}
                       placeholder="1200"
-                      className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-white px-3.5 py-2 text-sm text-[#1F1B18] outline-none focus:border-[#B85D3B]"
+                      className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-white px-3.5 py-2 text-sm text-[#1F1B18] outline-none focus:border-[#A4502F]"
                     />
                   </div>
                   <div>
@@ -373,7 +373,7 @@ function AuthFormContent() {
                       value={country}
                       onChange={(e) => setCountry(e.target.value)}
                       placeholder="Philippines"
-                      className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-white px-3.5 py-2 text-sm text-[#1F1B18] outline-none focus:border-[#B85D3B]"
+                      className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-white px-3.5 py-2 text-sm text-[#1F1B18] outline-none focus:border-[#A4502F]"
                     />
                   </div>
                 </div>
@@ -400,7 +400,7 @@ function AuthFormContent() {
                       onClick={() => setPlanInterest("pro_waitlist")}
                       className={`rounded-xl border px-3 py-2 text-left text-xs transition ${
                         planInterest === "pro_waitlist"
-                          ? "border-[#B85D3B] bg-[#B85D3B]/10 text-[#1F1B18]"
+                          ? "border-[#A4502F] bg-[#B85D3B]/10 text-[#1F1B18]"
                           : "border-[#E2DBD0] bg-white text-[#5E564E]"
                       }`}
                     >
@@ -420,7 +420,7 @@ function AuthFormContent() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="mt-1.5 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#1F1B18] outline-none transition focus:border-[#B85D3B] focus:bg-white"
+                className="mt-1.5 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#1F1B18] outline-none transition focus:border-[#A4502F] focus:bg-white"
               />
               {mode === "signup" && (
                 <div className="mt-2 flex flex-wrap gap-2 text-[11px]">
@@ -435,7 +435,7 @@ function AuthFormContent() {
                       className={`rounded-full px-2.5 py-0.5 ${
                         c.ok
                           ? "bg-[#4A6B5D]/15 text-[#345044]"
-                          : "bg-[#EFEAE0] text-[#8C8277]"
+                          : "bg-[#EFEAE0] text-[#6F665C]"
                       }`}
                     >
                       {c.label}
@@ -457,7 +457,7 @@ function AuthFormContent() {
                       Verified
                     </span>
                   ) : (
-                    <span className="text-[#8C8277]">{legitSlider}%</span>
+                    <span className="text-[#6F665C]">{legitSlider}%</span>
                   )}
                 </div>
                 <input
