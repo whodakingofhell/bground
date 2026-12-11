@@ -3,6 +3,7 @@ import "./globals.css";
 import { AiAssistantWidget } from "@/components/AiAssistantWidget";
 import { StairWipe } from "@/components/studio/StairWipe";
 import { Shortcuts } from "@/components/studio/Shortcuts";
+import { TiltSpotlight } from "@/components/studio/TiltSpotlight";
 import { bootScript } from "@/components/studio/boot";
 
 export const viewport: Viewport = {
@@ -112,6 +113,7 @@ export default function RootLayout({
         <StairWipe />
         {children}
         <Shortcuts />
+        <TiltSpotlight />
         <AiAssistantWidget />
       </body>
     </html>

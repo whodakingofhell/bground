@@ -116,7 +116,7 @@ export default async function HomePage() {
 
             <div className="mt-10 grid gap-6 md:grid-cols-3">
               <ScrollReveal delayMs={0}>
-                <div className="bground-card h-full rounded-2xl border border-[#E3DBD5] bg-white p-6">
+                <div data-tilt className="bground-card h-full rounded-2xl border border-[#E3DBD5] bg-white p-6">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#A95A38]/10 text-[#84492E]">
                   <Layers className="h-5 w-5" />
                 </div>
@@ -131,7 +131,7 @@ export default async function HomePage() {
               </ScrollReveal>
 
               <ScrollReveal delayMs={90}>
-                <div className="bground-card h-full rounded-2xl border border-[#E3DBD5] bg-white p-6">
+                <div data-tilt className="bground-card h-full rounded-2xl border border-[#E3DBD5] bg-white p-6">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#4A6B5D]/10 text-[#4A6B5D]">
                   <Film className="h-5 w-5" />
                 </div>
@@ -146,7 +146,7 @@ export default async function HomePage() {
               </ScrollReveal>
 
               <ScrollReveal delayMs={180}>
-                <div className="bground-card h-full rounded-2xl border border-[#E3DBD5] bg-white p-6">
+                <div data-tilt className="bground-card h-full rounded-2xl border border-[#E3DBD5] bg-white p-6">
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1E1815]/8 text-[#1E1815]">
                   <Shield className="h-5 w-5" />
                 </div>

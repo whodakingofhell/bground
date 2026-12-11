@@ -192,7 +192,6 @@ html[data-theme="dark"] .bg-checkerboard {
     border-color 220ms ease;
 }
 .bground-card:hover {
-  transform: translateY(-3px);
   box-shadow: 0 14px 32px -16px rgba(31, 27, 24, 0.16);
 }
 
@@ -317,3 +316,38 @@ html[data-theme="dark"] .bg-\[\#A95A38\] { background-color: #CF704A !important;
 html[data-theme="dark"] .bg-\[\#A95A38\] * { color: inherit; }
 html[data-theme="dark"] .hover\:bg-\[\#84492E\]:hover { background-color: #DF9479 !important; }
 html[data-theme="dark"] .btn-prompt { color: #1E1815; }
+
+/* ---------- Tilt cards with cursor spotlight (components/TiltSpotlight) ---------- */
+/* transform + opacity only; spring 260/24 sampled into linear() */
+[data-tilt] {
+  --tilt-light: rgb(207 112 74 / 0.14);
+  --rx: 0deg; --ry: 0deg; --sx: 50%; --sy: 50%;
+  --tilt-spring: linear(0, 0.005, 0.152, 0.386, 0.61, 0.784, 0.903, 0.973, 1.009, 1.023, 1.024, 1.02, 1.014, 1.009, 1.005, 1.002, 1, 1, 0.999, 0.999, 1, 1, 1, 1);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 700ms var(--tilt-spring);
+}
+[data-tilt][data-tilting] { transition-duration: 160ms; transition-timing-function: linear; }
+[data-tilt]::after {
+  content: "";
+  position: absolute;
+  left: 0; top: 0;
+  width: 420px; height: 420px;
+  margin: -210px 0 0 -210px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(circle, var(--tilt-light, rgb(255 255 255 / 0.22)), transparent 62%);
+  transform: translate3d(var(--sx), var(--sy), 0);
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+[data-tilt][data-tilting]::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  [data-tilt] { transform: none !important; transition: none !important; }
+  [data-tilt]::after { display: none; }
+}
+/* text cards: keep the spotlight under the content */
+.bground-card[data-tilt]::after { z-index: -1; }
