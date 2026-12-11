@@ -150,12 +150,12 @@ export function Navbar({ user: initialUser }: { user: NavUser | null }) {
                     : "border-[#4B423C] bg-[#221D19] text-[#E6DFD5] hover:border-[#A95A38]/60 hover:bg-[#2C2520] hover:text-white"
                 }`}
               >
-                <LogIn className="h-3.5 w-3.5 text-[#84492E] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-white" />
+                <LogIn className="h-3.5 w-3.5 text-[#DF9479] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-white" />
                 <span>Sign in</span>
               </ViewTransitionLink>
               <ViewTransitionLink
                 href="/auth?mode=signup"
-                className="rounded-xl bg-[#A95A38] px-4 py-1.5 text-sm font-medium text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#84492E] hover:shadow-md"
+                className="rounded-xl border border-[#CF704A] px-4 py-1.5 text-sm font-medium text-[#F4ECE7] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#CF704A]/15"
               >
                 Create account
               </ViewTransitionLink>
