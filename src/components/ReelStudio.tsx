@@ -167,7 +167,7 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
     const elapsed = Math.max(0, video.currentTime - startSec);
     const activeFilter = FILTERS.find((f) => f.id === filter)?.css || "none";
 
-    ctx.fillStyle = "#1F1B18";
+    ctx.fillStyle = "#1E1815";
     ctx.fillRect(0, 0, W, H);
 
     // Compute transition transforms
@@ -205,7 +205,7 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
 
     if (transition === "curtain" && tNorm < 1) {
       const curtainW = ((1 - tNorm) * W) / 2;
-      ctx.fillStyle = "#F7F4EE";
+      ctx.fillStyle = "#FDF5F0";
       ctx.fillRect(0, 0, curtainW, H);
       ctx.fillRect(W - curtainW, 0, curtainW, H);
     }
@@ -222,7 +222,7 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
       const tag = priceTag.trim().slice(0, 24);
       ctx.font = "600 22px system-ui, sans-serif";
       const tw = ctx.measureText(tag).width + 36;
-      ctx.fillStyle = "#B85D3B";
+      ctx.fillStyle = "#A95A38";
       ctx.beginPath();
       ctx.roundRect(42, H - 185, tw, 44, 22);
       ctx.fill();
@@ -233,7 +233,7 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
 
     if (headline.trim()) {
       ctx.font = "600 34px system-ui, sans-serif";
-      ctx.fillStyle = "#F7F4EE";
+      ctx.fillStyle = "#FDF5F0";
       ctx.textBaseline = "bottom";
       ctx.fillText(headline.trim().slice(0, 36), 42, H - 82);
     }
@@ -340,18 +340,18 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
     <div className="grid gap-6 lg:grid-cols-12">
       {/* Controls */}
       <div className="space-y-5 lg:col-span-5">
-        <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5">
+        <div className="rounded-2xl border border-[#E3DBD5] bg-white p-5">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#1F1B18]">1. Upload 1–30s Reel Clip</h2>
-            <span className="rounded-full bg-[#B85D3B]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#8F3E20]">
+            <h2 className="text-sm font-semibold text-[#1E1815]">1. Upload 1–30s Reel Clip</h2>
+            <span className="rounded-full bg-[#A95A38]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#84492E]">
               9:16 Social Reel
             </span>
           </div>
 
-          <label className="mt-3 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#CFC6B8] bg-[#FAF8F4] px-4 py-5 text-center transition hover:border-[#B85D3B]">
-            <Upload className="h-5 w-5 text-[#B85D3B]" />
-            <span className="mt-2 text-xs font-medium text-[#1F1B18]">Upload MP4, WEBM, or MOV</span>
-            <span className="mt-0.5 text-[11px] text-[#8C8277]">Max 60 MB · Trimmed 1–30s</span>
+          <label className="mt-3 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#CFC6B8] bg-[#FAF1EC] px-4 py-5 text-center transition hover:border-[#A95A38]">
+            <Upload className="h-5 w-5 text-[#84492E]" />
+            <span className="mt-2 text-xs font-medium text-[#1E1815]">Upload MP4, WEBM, or MOV</span>
+            <span className="mt-0.5 text-[11px] text-[#625952]">Max 60 MB · Trimmed 1–30s</span>
             <input
               type="file"
               accept="video/mp4,video/webm,video/quicktime"
@@ -364,7 +364,7 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
           </label>
 
           <div className="mt-3 space-y-2">
-            <p className="text-[11px] font-medium text-[#8C8277]">
+            <p className="text-[11px] font-medium text-[#625952]">
               Studio Sample Reels (Silent · Ready to Remix)
             </p>
             <div className="grid grid-cols-3 gap-2">
@@ -379,8 +379,8 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
                   onClick={() => loadSampleVideo(item.src)}
                   className={`flex flex-col items-center gap-1 rounded-xl border p-2 text-[11px] font-medium transition-all duration-200 hover:-translate-y-0.5 ${
                     videoUrl === item.src
-                      ? "border-[#B85D3B] bg-[#B85D3B]/10 text-[#1F1B18]"
-                      : "border-[#E2DBD0] bg-[#FAF8F4] text-[#5E564E] hover:border-[#B85D3B]/50 hover:text-[#1F1B18]"
+                      ? "border-[#A95A38] bg-[#A95A38]/10 text-[#1E1815]"
+                      : "border-[#E3DBD5] bg-[#FAF1EC] text-[#625952] hover:border-[#A95A38]/50 hover:text-[#1E1815]"
                   }`}
                 >
                   <video
@@ -398,16 +398,16 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
           </div>
 
           {error && (
-            <div className="mt-3 rounded-xl border border-[#B85D3B]/40 bg-[#B85D3B]/10 px-3 py-2 text-xs text-[#8F3E20]">
+            <div className="mt-3 rounded-xl border border-[#A95A38]/40 bg-[#A95A38]/10 px-3 py-2 text-xs text-[#84492E]">
               {error}
             </div>
           )}
         </div>
 
-        <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5 space-y-3">
+        <div className="rounded-2xl border border-[#E3DBD5] bg-white p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#1F1B18]">2. 1-Click Reel Templates</h2>
-            <span className="text-[11px] text-[#8C8277]">Saves editing time</span>
+            <h2 className="text-sm font-semibold text-[#1E1815]">2. 1-Click Reel Templates</h2>
+            <span className="text-[11px] text-[#625952]">Saves editing time</span>
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {REEL_TEMPLATES.map((tpl) => (
@@ -417,24 +417,24 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
                 onClick={() => applyTemplate(tpl)}
                 className={`rounded-xl border px-3 py-2 text-left transition-all duration-200 hover:-translate-y-0.5 ${
                   activeTemplate === tpl.id
-                    ? "border-[#B85D3B] bg-[#B85D3B]/10 text-[#1F1B18] shadow-xs"
-                    : "border-[#E2DBD0] bg-[#FAF8F4] text-[#5E564E] hover:border-[#B85D3B]/50 hover:text-[#1F1B18]"
+                    ? "border-[#A95A38] bg-[#A95A38]/10 text-[#1E1815] shadow-xs"
+                    : "border-[#E3DBD5] bg-[#FAF1EC] text-[#625952] hover:border-[#A95A38]/50 hover:text-[#1E1815]"
                 }`}
               >
-                <span className="block text-xs font-semibold text-[#1F1B18]">{tpl.name}</span>
-                <span className="block text-[10px] text-[#8C8277]">{tpl.tag}</span>
+                <span className="block text-xs font-semibold text-[#1E1815]">{tpl.name}</span>
+                <span className="block text-[10px] text-[#625952]">{tpl.tag}</span>
               </button>
             ))}
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5 space-y-4">
-          <h2 className="text-sm font-semibold text-[#1F1B18]">3. Trim (1–30s) &amp; Transitions</h2>
+        <div className="rounded-2xl border border-[#E3DBD5] bg-white p-5 space-y-4">
+          <h2 className="text-sm font-semibold text-[#1E1815]">3. Trim (1–30s) &amp; Transitions</h2>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
               <div className="flex justify-between text-xs">
-                <span className="text-[#5E564E]">Start Offset</span>
+                <span className="text-[#625952]">Start Offset</span>
                 <span className="font-medium">{startSec}s</span>
               </div>
               <input
@@ -443,13 +443,13 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
                 max={Math.max(0, Math.floor(videoDuration - 1))}
                 value={startSec}
                 onChange={(e) => setStartSec(Number(e.target.value))}
-                className="mt-1 w-full accent-[#B85D3B]"
+                className="mt-1 w-full accent-[#A95A38]"
               />
             </div>
 
             <div>
               <div className="flex justify-between text-xs">
-                <span className="text-[#5E564E]">Reel Length</span>
+                <span className="text-[#625952]">Reel Length</span>
                 <span className="font-medium">{clipLength}s</span>
               </div>
               <input
@@ -458,13 +458,13 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
                 max={Math.min(30, Math.max(1, Math.floor(videoDuration)))}
                 value={clipLength}
                 onChange={(e) => setClipLength(Number(e.target.value))}
-                className="mt-1 w-full accent-[#B85D3B]"
+                className="mt-1 w-full accent-[#A95A38]"
               />
             </div>
           </div>
 
           <div>
-            <p className="text-xs font-medium text-[#5E564E]">Canva-Style Transition</p>
+            <p className="text-xs font-medium text-[#625952]">Canva-Style Transition</p>
             <div className="mt-2 grid grid-cols-2 gap-2">
               {TRANSITIONS.map((t) => (
                 <button
@@ -473,8 +473,8 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
                   onClick={() => setTransition(t.id)}
                   className={`rounded-xl border px-3 py-2 text-left text-xs transition ${
                     transition === t.id
-                      ? "border-[#1F1B18] bg-[#1F1B18] text-[#F7F4EE]"
-                      : "border-[#E2DBD0] bg-[#FAF8F4] text-[#1F1B18] hover:bg-[#EFEAE0]"
+                      ? "border-[#1E1815] bg-[#1E1815] text-[#FDF5F0]"
+                      : "border-[#E3DBD5] bg-[#FAF1EC] text-[#1E1815] hover:bg-[#F4ECE7]"
                   }`}
                 >
                   <span className="block font-semibold">{t.label}</span>
@@ -485,7 +485,7 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
           </div>
 
           <div>
-            <p className="text-xs font-medium text-[#5E564E]">Studio Color Grade</p>
+            <p className="text-xs font-medium text-[#625952]">Studio Color Grade</p>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {FILTERS.map((f) => (
                 <button
@@ -494,8 +494,8 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
                   onClick={() => setFilter(f.id)}
                   className={`rounded-full border px-3 py-1 text-xs font-medium transition ${
                     filter === f.id
-                      ? "border-[#B85D3B] bg-[#B85D3B] text-white"
-                      : "border-[#E2DBD0] bg-white text-[#5E564E] hover:bg-[#EFEAE0]"
+                      ? "border-[#A95A38] bg-[#A95A38] text-white"
+                      : "border-[#E3DBD5] bg-white text-[#625952] hover:bg-[#F4ECE7]"
                   }`}
                 >
                   {f.label}
@@ -506,23 +506,23 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-medium text-[#5E564E]">Headline Overlay</label>
+              <label className="block text-xs font-medium text-[#625952]">Headline Overlay</label>
               <input
                 type="text"
                 maxLength={36}
                 value={headline}
                 onChange={(e) => setHeadline(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3 py-2 text-xs outline-none focus:border-[#B85D3B]"
+                className="mt-1 w-full rounded-xl border border-[#E3DBD5] bg-[#FAF1EC] px-3 py-2 text-xs outline-none focus:border-[#A95A38]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#5E564E]">Badge Pill</label>
+              <label className="block text-xs font-medium text-[#625952]">Badge Pill</label>
               <input
                 type="text"
                 maxLength={24}
                 value={priceTag}
                 onChange={(e) => setPriceTag(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3 py-2 text-xs outline-none focus:border-[#B85D3B]"
+                className="mt-1 w-full rounded-xl border border-[#E3DBD5] bg-[#FAF1EC] px-3 py-2 text-xs outline-none focus:border-[#A95A38]"
               />
             </div>
           </div>
@@ -531,10 +531,10 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
 
       {/* Preview Column */}
       <div className="lg:col-span-7">
-        <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E2DBD0] bg-white p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEAE0] pb-4">
+        <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E3DBD5] bg-white p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F4ECE7] pb-4">
             <div>
-              <p className="text-sm font-semibold text-[#1F1B18]">9:16 Reel Preview ({clipLength}s)</p>
+              <p className="text-sm font-semibold text-[#1E1815]">9:16 Reel Preview ({clipLength}s)</p>
               <p className="text-xs text-[#6B6259]">
                 Rendered locally in your browser with transitions &amp; overlays.
               </p>
@@ -545,7 +545,7 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
                   type="button"
                   onClick={isPlaying ? stopPreview : startPreviewLoop}
                   disabled={isExporting}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2 text-xs font-medium text-[#1F1B18] hover:bg-[#EFEAE0]"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#E3DBD5] bg-[#FAF1EC] px-3.5 py-2 text-xs font-medium text-[#1E1815] hover:bg-[#F4ECE7]"
                 >
                   {isPlaying ? <Square className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
                   {isPlaying ? "Stop" : "Preview Reel"}
@@ -555,7 +555,7 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
                 type="button"
                 onClick={() => void handleExportReel()}
                 disabled={!videoUrl || isExporting}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#B85D3B] px-4 py-2 text-xs font-medium text-white shadow-xs transition hover:bg-[#9E4C2E] disabled:opacity-40"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#A95A38] px-4 py-2 text-xs font-medium text-white shadow-xs transition hover:bg-[#84492E] disabled:opacity-40"
               >
                 {isExporting ? (
                   <>
@@ -590,13 +590,13 @@ export function ReelStudio({ initialSample }: { initialSample?: string | null })
             {videoUrl ? (
               <canvas
                 ref={canvasRef}
-                className="max-h-[520px] rounded-2xl border border-[#E2DBD0] bg-[#1F1B18] shadow-md"
+                className="max-h-[520px] rounded-2xl border border-[#E3DBD5] bg-[#1E1815] shadow-md"
                 style={{ aspectRatio: "9 / 16" }}
               />
             ) : (
               <div className="py-20 text-center">
-                <Film className="mx-auto h-8 w-8 text-[#B85D3B]" />
-                <p className="mt-3 text-sm font-medium text-[#1F1B18]">
+                <Film className="mx-auto h-8 w-8 text-[#84492E]" />
+                <p className="mt-3 text-sm font-medium text-[#1E1815]">
                   1–30s Social Reel Studio
                 </p>
                 <p className="mt-1 text-xs text-[#6B6259]">

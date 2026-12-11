@@ -244,12 +244,12 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
           const pillX = outW * 0.06;
           const pillY = outH - pillH - outH * 0.06;
 
-          ctx.fillStyle = "#1F1B18";
+          ctx.fillStyle = "#1E1815";
           ctx.beginPath();
           ctx.roundRect(pillX, pillY, pillW, pillH, pillH / 2);
           ctx.fill();
 
-          ctx.fillStyle = "#F7F4EE";
+          ctx.fillStyle = "#FDF5F0";
           ctx.textBaseline = "middle";
           ctx.fillText(text, pillX + pillPadX, pillY + pillH / 2 + 1);
         }
@@ -271,16 +271,16 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
         ctx.beginPath();
         ctx.rect(0, 0, splitX, outH);
         ctx.clip();
-        ctx.fillStyle = "#FAF8F4";
+        ctx.fillStyle = "#FAF1EC";
         ctx.fillRect(0, 0, outW, outH);
         ctx.drawImage(srcImg, drawX, drawY, drawW, drawH);
         ctx.restore();
 
         // Crisp divider line
-        ctx.fillStyle = "#B85D3B";
+        ctx.fillStyle = "#A95A38";
         ctx.fillRect(Math.max(0, splitX - 2), 0, 4, outH);
       } else if (viewMode === "original" && srcImg) {
-        ctx.fillStyle = "#FAF8F4";
+        ctx.fillStyle = "#FAF1EC";
         ctx.fillRect(0, 0, outW, outH);
         ctx.drawImage(srcImg, drawX, drawY, drawW, drawH);
       } else {
@@ -571,9 +571,9 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
       <div className="grid items-start gap-6 lg:grid-cols-12">
         {/* Sticky Canvas Preview + View Tabs + Unified Glitch-Free Before/After Slider */}
         <div className="lg:col-span-7 lg:sticky lg:top-20">
-          <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#EFEAE0] pb-4">
-              <div className="inline-flex rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] p-1">
+          <div className="rounded-2xl border border-[#E3DBD5] bg-white p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F4ECE7] pb-4">
+              <div className="inline-flex rounded-xl border border-[#E3DBD5] bg-[#FAF1EC] p-1">
                 {[
                   { id: "styled", label: "Styled Canvas" },
                   { id: "compare", label: "Before / After" },
@@ -585,8 +585,8 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                     onClick={() => setCanvasView(tab.id as "styled" | "compare" | "original")}
                     className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                       canvasView === tab.id
-                        ? "bg-white text-[#1F1B18] shadow-xs"
-                        : "text-[#5E564E] hover:text-[#1F1B18]"
+                        ? "bg-white text-[#1E1815] shadow-xs"
+                        : "text-[#625952] hover:text-[#1E1815]"
                     }`}
                   >
                     {tab.label}
@@ -609,8 +609,8 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                 />
               ) : (
                 <div className="py-20 text-center">
-                  <Sparkles className="mx-auto h-8 w-8 text-[#B85D3B]" />
-                  <p className="mt-3 text-sm font-medium text-[#1F1B18]">
+                  <Sparkles className="mx-auto h-8 w-8 text-[#84492E]" />
+                  <p className="mt-3 text-sm font-medium text-[#1E1815]">
                     Sticky Studio Canvas Ready
                   </p>
                   <p className="mt-1 text-xs text-[#6B6259]">
@@ -621,8 +621,8 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
             </div>
 
             {sourceUrl && cutoutUrl && canvasView === "compare" && (
-              <div className="mt-4 flex items-center gap-3 rounded-xl border border-[#EAE4D9] bg-[#FAF8F4] px-4 py-2.5">
-                <span className="text-[11px] font-semibold text-[#5E564E]">Before</span>
+              <div className="mt-4 flex items-center gap-3 rounded-xl border border-[#EAE4D9] bg-[#FAF1EC] px-4 py-2.5">
+                <span className="text-[11px] font-semibold text-[#625952]">Before</span>
                 <input
                   type="range"
                   min={0}
@@ -630,7 +630,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                   value={splitPct}
                   onChange={(e) => setSplitPct(Number(e.target.value))}
                   aria-label="Before and After comparison slider"
-                  className="flex-1 cursor-pointer accent-[#B85D3B]"
+                  className="flex-1 cursor-pointer accent-[#A95A38]"
                 />
                 <span className="text-[11px] font-semibold text-[#4A6B5D]">After Cutout</span>
               </div>
@@ -641,9 +641,9 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
         {/* 3-Step Linear Controls Column */}
         <div className="space-y-4 lg:col-span-5">
           {/* 01 Upload */}
-          <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5">
+          <div className="rounded-2xl border border-[#E3DBD5] bg-white p-5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#B85D3B]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#84492E]">
                 01 Upload
               </span>
               <span className="rounded-full bg-[#4A6B5D]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#345044]">
@@ -651,9 +651,9 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
               </span>
             </div>
 
-            <label className="mt-3 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#CFC6B8] bg-[#FAF8F4] px-4 py-4 text-center transition hover:border-[#B85D3B]">
-              <Upload className="h-5 w-5 text-[#B85D3B]" />
-              <span className="mt-1.5 text-xs font-medium text-[#1F1B18]">
+            <label className="mt-3 flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#CFC6B8] bg-[#FAF1EC] px-4 py-4 text-center transition hover:border-[#A95A38]">
+              <Upload className="h-5 w-5 text-[#84492E]" />
+              <span className="mt-1.5 text-xs font-medium text-[#1E1815]">
                 Drop up to 5 photos, browse, or press Ctrl+V
               </span>
               <input
@@ -666,9 +666,9 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
             </label>
 
             {batchFiles.length > 1 && (
-              <div className="mt-2.5 rounded-xl border border-[#EAE4D9] bg-[#FAF8F4] p-2.5 space-y-2">
+              <div className="mt-2.5 rounded-xl border border-[#EAE4D9] bg-[#FAF1EC] p-2.5 space-y-2">
                 <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-semibold text-[#1F1B18]">
+                  <span className="font-semibold text-[#1E1815]">
                     Batch Queue ({activeBatchIdx + 1}/{batchFiles.length})
                   </span>
                   <button
@@ -679,7 +679,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                       setActiveBatchIdx(next);
                       void processFile(batchFiles[next]);
                     }}
-                    className="font-semibold text-[#B85D3B] hover:underline disabled:opacity-50"
+                    className="font-semibold text-[#84492E] hover:underline disabled:opacity-50"
                   >
                     Next Photo →
                   </button>
@@ -696,8 +696,8 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                       }}
                       className={`max-w-[115px] truncate rounded-lg border px-2 py-1 text-[10px] font-medium transition ${
                         idx === activeBatchIdx
-                          ? "border-[#1F1B18] bg-[#1F1B18] text-[#F7F4EE]"
-                          : "border-[#E2DBD0] bg-white text-[#5E564E] hover:border-[#B85D3B]"
+                          ? "border-[#1E1815] bg-[#1E1815] text-[#FDF5F0]"
+                          : "border-[#E3DBD5] bg-white text-[#625952] hover:border-[#A95A38]"
                       }`}
                     >
                       {idx + 1}. {f.name}
@@ -714,7 +714,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                   type="button"
                   onClick={() => void loadSampleImage(sample.id)}
                   disabled={isRemoving}
-                  className="flex items-center justify-center gap-1 rounded-xl border border-[#E2DBD0] bg-white px-2 py-2 text-[11px] font-medium text-[#5E564E] transition hover:border-[#B85D3B] hover:bg-[#EFEAE0] hover:text-[#1F1B18] disabled:opacity-50"
+                  className="flex items-center justify-center gap-1 rounded-xl border border-[#E3DBD5] bg-white px-2 py-2 text-[11px] font-medium text-[#625952] transition hover:border-[#A95A38] hover:bg-[#F4ECE7] hover:text-[#1E1815] disabled:opacity-50"
                 >
                   <ImageIcon className="h-3 w-3 shrink-0" />
                   <span className="truncate">{sample.label}</span>
@@ -723,19 +723,19 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
             </div>
 
             {isRemoving && (
-              <div className="mt-3 flex items-center gap-2 rounded-xl bg-[#EFEAE0] px-3 py-2 text-xs text-[#1F1B18]">
-                <Loader2 className="h-4 w-4 animate-spin text-[#B85D3B]" />
+              <div className="mt-3 flex items-center gap-2 rounded-xl bg-[#F4ECE7] px-3 py-2 text-xs text-[#1E1815]">
+                <Loader2 className="h-4 w-4 animate-spin text-[#84492E]" />
                 <span>{progressText || "Removing background..."}</span>
               </div>
             )}
 
             {sourceUrl && (
-              <div className="mt-3 rounded-xl border border-[#EAE4D9] bg-[#FAF8F4] p-3 space-y-2.5">
+              <div className="mt-3 rounded-xl border border-[#EAE4D9] bg-[#FAF1EC] p-3 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11px] font-semibold text-[#1F1B18]">
+                  <span className="text-[11px] font-semibold text-[#1E1815]">
                     Cutout Mode {activeEngine ? `(${activeEngine === "ai" ? "AI Subject" : "Smart Edge"})` : ""}
                   </span>
-                  <div className="inline-flex rounded-lg border border-[#E2DBD0] bg-white p-0.5">
+                  <div className="inline-flex rounded-lg border border-[#E3DBD5] bg-white p-0.5">
                     {[
                       { id: "auto", label: "Auto AI" },
                       { id: "smart_edge", label: "Smart Edge" },
@@ -753,8 +753,8 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                         }}
                         className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition ${
                           cutoutMode === m.id
-                            ? "bg-[#1F1B18] text-[#F7F4EE]"
-                            : "text-[#5E564E] hover:text-[#1F1B18]"
+                            ? "bg-[#1E1815] text-[#FDF5F0]"
+                            : "text-[#625952] hover:text-[#1E1815]"
                         }`}
                       >
                         {m.label}
@@ -765,8 +765,9 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
 
                 {cutoutMode === "smart_edge" && (
                   <div className="flex items-center gap-3">
-                    <span className="text-[11px] text-[#5E564E]">Edge Sensitivity</span>
+                    <span className="text-[11px] text-[#625952]">Edge Sensitivity</span>
                     <input
+                      aria-label="Edge sensitivity"
                       type="range"
                       min={15}
                       max={85}
@@ -782,7 +783,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                           void runLocalBgRemoval(sourceFileRef.current, "smart_edge", sensitivity);
                         }
                       }}
-                      className="flex-1 cursor-pointer accent-[#B85D3B]"
+                      className="flex-1 cursor-pointer accent-[#A95A38]"
                     />
                     <span className="w-7 text-right text-[11px] font-medium">{sensitivity}</span>
                   </div>
@@ -791,16 +792,16 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
             )}
 
             {error && (
-              <div className="mt-3 rounded-xl border border-[#B85D3B]/40 bg-[#B85D3B]/10 px-3 py-2 text-xs text-[#8F3E20]">
+              <div className="mt-3 rounded-xl border border-[#A95A38]/40 bg-[#A95A38]/10 px-3 py-2 text-xs text-[#84492E]">
                 {error}
               </div>
             )}
           </div>
 
           {/* 02 Refine & Format */}
-          <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5 space-y-4">
+          <div className="rounded-2xl border border-[#E3DBD5] bg-white p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#B85D3B]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#84492E]">
                 02 Refine &amp; Format
               </span>
               <div className="flex items-center gap-2">
@@ -810,7 +811,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                   className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold transition ${
                     autoCenter
                       ? "border-[#4A6B5D] bg-[#4A6B5D]/15 text-[#345044]"
-                      : "border-[#E2DBD0] bg-white text-[#6B6259]"
+                      : "border-[#E3DBD5] bg-white text-[#6B6259]"
                   }`}
                   title="Automatically crops transparent margins and centers your product"
                 >
@@ -819,7 +820,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                 <button
                   type="button"
                   onClick={resetAdjustments}
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-[#6B6259] hover:text-[#1F1B18]"
+                  className="inline-flex items-center gap-1 text-[11px] font-medium text-[#6B6259] hover:text-[#1E1815]"
                 >
                   <RotateCcw className="h-3 w-3" />
                   Reset
@@ -829,13 +830,13 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
 
             {learnedStyle && (
               <div className="flex items-center justify-between gap-2 rounded-xl border border-[#4A6B5D]/35 bg-[#4A6B5D]/10 px-3 py-2 text-[11px]">
-                <span className="text-[#1F1B18]">
+                <span className="text-[#1E1815]">
                   <strong>Saved Store Preset</strong> (from your last export)
                 </span>
                 <button
                   type="button"
                   onClick={applyLearnedRlStyle}
-                  className="rounded-lg bg-[#1F1B18] px-2.5 py-1 text-[10px] font-semibold text-[#F7F4EE] hover:opacity-90"
+                  className="rounded-lg bg-[#1E1815] px-2.5 py-1 text-[10px] font-semibold text-[#FDF5F0] hover:opacity-90"
                 >
                   Apply Saved Look
                 </button>
@@ -845,50 +846,53 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-2.5">
               <div>
                 <div className="flex justify-between text-[11px]">
-                  <span className="text-[#5E564E]">Feather</span>
+                  <span className="text-[#625952]">Feather</span>
                   <span className="font-medium">{featherPx}px</span>
                 </div>
                 <input
+                  aria-label="Feather"
                   type="range"
                   min={0}
                   max={6}
                   value={featherPx}
                   onChange={(e) => setFeatherPx(Number(e.target.value))}
-                  className="mt-1 w-full cursor-pointer accent-[#B85D3B]"
+                  className="mt-1 w-full cursor-pointer accent-[#A95A38]"
                 />
               </div>
               <div>
                 <div className="flex justify-between text-[11px]">
-                  <span className="text-[#5E564E]">Padding</span>
+                  <span className="text-[#625952]">Padding</span>
                   <span className="font-medium">{paddingPct}%</span>
                 </div>
                 <input
+                  aria-label="Padding"
                   type="range"
                   min={2}
                   max={28}
                   value={paddingPct}
                   onChange={(e) => setPaddingPct(Number(e.target.value))}
-                  className="mt-1 w-full cursor-pointer accent-[#B85D3B]"
+                  className="mt-1 w-full cursor-pointer accent-[#A95A38]"
                 />
               </div>
               <div>
                 <div className="flex justify-between text-[11px]">
-                  <span className="text-[#5E564E]">Shadow</span>
+                  <span className="text-[#625952]">Shadow</span>
                   <span className="font-medium">{shadowStrength}%</span>
                 </div>
                 <input
+                  aria-label="Shadow strength"
                   type="range"
                   min={0}
                   max={80}
                   value={shadowStrength}
                   onChange={(e) => setShadowStrength(Number(e.target.value))}
-                  className="mt-1 w-full cursor-pointer accent-[#B85D3B]"
+                  className="mt-1 w-full cursor-pointer accent-[#A95A38]"
                 />
               </div>
             </div>
 
             <div>
-              <p className="text-xs font-medium text-[#5E564E]">Backdrop</p>
+              <p className="text-xs font-medium text-[#625952]">Backdrop</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {BACKDROPS.map((b) => (
                   <button
@@ -901,8 +905,8 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                     title={b.label}
                     className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition ${
                       backdrop === b.color
-                        ? "border-[#B85D3B] bg-[#B85D3B]/15 text-[#1F1B18]"
-                        : "border-[#E2DBD0] bg-white text-[#5E564E]"
+                        ? "border-[#A95A38] bg-[#A95A38]/15 text-[#1E1815]"
+                        : "border-[#E3DBD5] bg-white text-[#625952]"
                     }`}
                   >
                     <span
@@ -914,7 +918,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                     {b.label}
                   </button>
                 ))}
-                <label className="flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E2DBD0] bg-white px-2.5 py-1 text-[11px] font-medium text-[#5E564E]">
+                <label className="flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E3DBD5] bg-white px-2.5 py-1 text-[11px] font-medium text-[#625952]">
                   <input
                     type="color"
                     value={customColor}
@@ -931,7 +935,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
             </div>
 
             <div>
-              <p className="text-xs font-medium text-[#5E564E]">Color Grade Filter</p>
+              <p className="text-xs font-medium text-[#625952]">Color Grade Filter</p>
               <div className="mt-2 flex flex-wrap gap-1.5">
                 {COLOR_GRADES.map((g) => (
                   <button
@@ -943,8 +947,8 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                     }}
                     className={`rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
                       colorGrade === g.id
-                        ? "border-[#1F1B18] bg-[#1F1B18] text-[#F7F4EE]"
-                        : "border-[#E2DBD0] bg-[#FAF8F4] text-[#5E564E] hover:bg-[#EFEAE0]"
+                        ? "border-[#1E1815] bg-[#1E1815] text-[#FDF5F0]"
+                        : "border-[#E3DBD5] bg-[#FAF1EC] text-[#625952] hover:bg-[#F4ECE7]"
                     }`}
                   >
                     {g.label}
@@ -954,7 +958,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#5E564E]">
+              <label className="block text-xs font-medium text-[#625952]">
                 Market Badge (optional)
               </label>
               <input
@@ -963,14 +967,14 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                 value={badgeText}
                 onChange={(e) => setBadgeText(e.target.value)}
                 placeholder="Clean Studio · Ready to Ship"
-                className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3 py-2 text-xs text-[#1F1B18] outline-none focus:border-[#B85D3B]"
+                className="mt-1 w-full rounded-xl border border-[#E3DBD5] bg-[#FAF1EC] px-3 py-2 text-xs text-[#1E1815] outline-none focus:border-[#A95A38]"
               />
             </div>
           </div>
 
           {/* 03 Export (Confirms before saving & warns about irreversible flatten) */}
-          <div className="rounded-2xl border border-[#E2DBD0] bg-white p-5 space-y-3">
-            <span className="block text-xs font-semibold uppercase tracking-wider text-[#B85D3B]">
+          <div className="rounded-2xl border border-[#E3DBD5] bg-white p-5 space-y-3">
+            <span className="block text-xs font-semibold uppercase tracking-wider text-[#84492E]">
               03 Export Target Format
             </span>
             <div className="grid grid-cols-2 gap-2">
@@ -986,8 +990,8 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                   onMouseEnter={() => setPreset(p)}
                   className={`flex flex-col items-start rounded-xl border p-3 text-left transition disabled:opacity-45 ${
                     preset.id === p.id
-                      ? "border-[#1F1B18] bg-[#1F1B18] text-[#F7F4EE]"
-                      : "border-[#E2DBD0] bg-[#FAF8F4] text-[#1F1B18] hover:border-[#B85D3B]"
+                      ? "border-[#1E1815] bg-[#1E1815] text-[#FDF5F0]"
+                      : "border-[#E3DBD5] bg-[#FAF1EC] text-[#1E1815] hover:border-[#A95A38]"
                   }`}
                 >
                   <div className="flex w-full items-center justify-between">
@@ -1009,16 +1013,16 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
       {/* Export Confirmation & Warning Modal */}
       {pendingExport && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs">
-          <div className="bground-modal-in w-full max-w-md rounded-2xl border border-[#E2DBD0] bg-white p-6 shadow-xl">
+          <div className="bground-modal-in w-full max-w-md rounded-2xl border border-[#E3DBD5] bg-white p-6 shadow-xl">
             <div className="flex items-start gap-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#B85D3B]/15 text-[#B85D3B]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#A95A38]/15 text-[#84492E]">
                 <AlertTriangle className="h-5 w-5" />
               </span>
               <div>
-                <h3 className="text-base font-semibold text-[#1F1B18]">
+                <h3 className="text-base font-semibold text-[#1E1815]">
                   Confirm Save &amp; Download ({pendingExport.label})
                 </h3>
-                <p className="mt-1 text-xs text-[#5E564E]">
+                <p className="mt-1 text-xs text-[#625952]">
                   Target format: <strong>{pendingExport.ratioLabel}</strong> (
                   {pendingExport.id === "native"
                     ? "Native Resolution"
@@ -1029,7 +1033,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
             </div>
 
             <div className="mt-4">
-              <p className="text-xs font-medium text-[#5E564E]">Choose File Format</p>
+              <p className="text-xs font-medium text-[#625952]">Choose File Format</p>
               <div className="mt-2 grid grid-cols-3 gap-2">
                 {[
                   { id: "png" as ExportFormat, label: "PNG", note: "Transparent / Lossless" },
@@ -1042,8 +1046,8 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
                     onClick={() => setExportFormat(fmt.id)}
                     className={`rounded-xl border p-2.5 text-left transition ${
                       exportFormat === fmt.id
-                        ? "border-[#1F1B18] bg-[#1F1B18] text-[#F7F4EE]"
-                        : "border-[#E2DBD0] bg-[#FAF8F4] text-[#1F1B18] hover:border-[#B85D3B]"
+                        ? "border-[#1E1815] bg-[#1E1815] text-[#FDF5F0]"
+                        : "border-[#E3DBD5] bg-[#FAF1EC] text-[#1E1815] hover:border-[#A95A38]"
                     }`}
                   >
                     <div className="text-xs font-semibold">{fmt.label}</div>
@@ -1053,7 +1057,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
               </div>
             </div>
 
-            <div className="mt-3.5 rounded-xl border border-[#B85D3B]/35 bg-[#B85D3B]/10 p-3 text-xs leading-relaxed text-[#8F3E20]">
+            <div className="mt-3.5 rounded-xl border border-[#A95A38]/35 bg-[#A95A38]/10 p-3 text-xs leading-relaxed text-[#84492E]">
               <strong>Note:</strong> Exported images are flattened with your chosen backdrop and
               shadow. Keep your original file if you want to try other styles later.
             </div>
@@ -1062,14 +1066,14 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
               <button
                 type="button"
                 onClick={() => setPendingExport(null)}
-                className="rounded-xl border border-[#E2DBD0] bg-white px-3.5 py-2 text-xs font-medium text-[#5E564E] hover:bg-[#EFEAE0]"
+                className="rounded-xl border border-[#E3DBD5] bg-white px-3.5 py-2 text-xs font-medium text-[#625952] hover:bg-[#F4ECE7]"
               >
                 Keep Editing
               </button>
               <button
                 type="button"
                 onClick={() => void copyExportToClipboard()}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#1F1B18] bg-white px-3.5 py-2 text-xs font-semibold text-[#1F1B18] hover:bg-[#FAF8F4]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#1E1815] bg-white px-3.5 py-2 text-xs font-semibold text-[#1E1815] hover:bg-[#FAF1EC]"
               >
                 {copiedCanvas ? <Check className="h-3.5 w-3.5 text-[#4A6B5D]" /> : <Copy className="h-3.5 w-3.5" />}
                 {copiedCanvas ? "Copied!" : "Copy Image"}
@@ -1077,7 +1081,7 @@ export function PhotoStudio({ initialSample }: { initialSample?: string | null }
               <button
                 type="button"
                 onClick={confirmAndDownload}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#B85D3B] px-4 py-2 text-xs font-semibold text-white hover:bg-[#9E4C2E]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#A95A38] px-4 py-2 text-xs font-semibold text-white hover:bg-[#84492E]"
               >
                 <Download className="h-3.5 w-3.5" />
                 Download {exportFormat.toUpperCase()}

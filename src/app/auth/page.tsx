@@ -132,30 +132,30 @@ function AuthFormContent() {
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Left editorial panel */}
-        <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-[#E2DBD0] bg-[#FAF8F4] p-7">
+        <div className="lg:col-span-5 flex flex-col justify-between rounded-3xl border border-[#E3DBD5] bg-[#FAF1EC] p-7">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#4A6B5D]/12 px-3 py-1 text-xs font-medium text-[#345044]">
               <ShieldCheck className="h-3.5 w-3.5" />
               Encrypted &amp; CSRF-Protected
             </span>
-            <h1 className="mt-5 text-3xl font-semibold tracking-tight text-[#1F1B18]">
+            <h1 className="mt-5 text-3xl font-semibold tracking-tight text-[#1E1815]">
               {mode === "signup" ? "Create your BGround studio account" : "Welcome back to BGround"}
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#5E564E]">
+            <p className="mt-3 text-sm leading-relaxed text-[#625952]">
               {mode === "signup"
                 ? "Sign up once to unlock zero-credit background removal, Marketplace presets, and the 1–30s Reel Editor. Billing details are stored securely to help us plan upcoming Pro features."
                 : "Sign in to access your local-first background studio, reel editor, and direct founder support."}
             </p>
           </div>
 
-          <div className="mt-8 space-y-3 rounded-2xl border border-[#E2DBD0] bg-white p-4 text-xs text-[#5E564E]">
-            <div className="flex items-center gap-2 font-semibold text-[#1F1B18]">
-              <Lock className="h-4 w-4 text-[#B85D3B]" />
+          <div className="mt-8 space-y-3 rounded-2xl border border-[#E3DBD5] bg-white p-4 text-xs text-[#625952]">
+            <div className="flex items-center gap-2 font-semibold text-[#1E1815]">
+              <Lock className="h-4 w-4 text-[#84492E]" />
               Security Guarantee
             </div>
             <p>
-              Passwords are salted and hashed with <code className="text-[#1F1B18]">scrypt</code>.
-              Sessions use signed <code className="text-[#1F1B18]">HttpOnly</code> cookies, and
+              Passwords are salted and hashed with <code className="text-[#1E1815]">scrypt</code>.
+              Sessions use signed <code className="text-[#1E1815]">HttpOnly</code> cookies, and
               your raw studio images are processed locally in your browser.
             </p>
           </div>
@@ -163,7 +163,7 @@ function AuthFormContent() {
 
         {/* Right form panel */}
         <ScrollReveal delayMs={100} className="lg:col-span-7">
-        <div className="bground-card rounded-3xl border border-[#E2DBD0] bg-white p-6 shadow-xs sm:p-8">
+        <div className="bground-card rounded-3xl border border-[#E3DBD5] bg-white p-6 shadow-xs sm:p-8">
           {twoFactorStep ? (
             <form onSubmit={handleVerify2FA} className="bground-modal-in space-y-5">
               <button
@@ -173,7 +173,7 @@ function AuthFormContent() {
                   setTwoFactorCode("");
                   setError(null);
                 }}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5E564E] hover:text-[#1F1B18]"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#625952] hover:text-[#1E1815]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Back to Sign in
@@ -184,20 +184,20 @@ function AuthFormContent() {
                   <KeyRound className="h-5 w-5" />
                 </span>
                 <div>
-                  <h2 className="text-lg font-semibold text-[#1F1B18]">
+                  <h2 className="text-lg font-semibold text-[#1E1815]">
                     2-Step Security Check (2FA)
                   </h2>
-                  <p className="text-xs text-[#5E564E]">
+                  <p className="text-xs text-[#625952]">
                     Enter the 6-digit code to finish unlocking your studio.
                   </p>
                 </div>
               </div>
 
               {twoFactorPreviewCode && (
-                <div className="rounded-2xl border border-[#4A6B5D]/30 bg-[#4A6B5D]/10 p-4 text-xs text-[#1F1B18]">
+                <div className="rounded-2xl border border-[#4A6B5D]/30 bg-[#4A6B5D]/10 p-4 text-xs text-[#1E1815]">
                   <p className="font-semibold text-[#345044]">Your Studio Authenticator Code:</p>
                   <div className="mt-2 flex items-center justify-between gap-3">
-                    <span className="font-mono text-2xl font-bold tracking-[0.25em] text-[#1F1B18]">
+                    <span className="font-mono text-2xl font-bold tracking-[0.25em] text-[#1E1815]">
                       {twoFactorPreviewCode}
                     </span>
                     <button
@@ -212,13 +212,13 @@ function AuthFormContent() {
               )}
 
               {error && (
-                <div className="rounded-xl border border-[#B85D3B]/40 bg-[#B85D3B]/10 px-4 py-3 text-sm text-[#8F3E20]">
+                <div className="rounded-xl border border-[#A95A38]/40 bg-[#A95A38]/10 px-4 py-3 text-sm text-[#84492E]">
                   {error}
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-medium text-[#5E564E]">
+                <label className="block text-xs font-medium text-[#625952]">
                   6-Digit 2FA Code
                 </label>
                 <input
@@ -229,21 +229,21 @@ function AuthFormContent() {
                   value={twoFactorCode}
                   onChange={(e) => setTwoFactorCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                   placeholder="000000"
-                  className="mt-1.5 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-4 py-3 text-center font-mono text-2xl tracking-[0.35em] text-[#1F1B18] outline-none transition focus:border-[#B85D3B] focus:bg-white"
+                  className="mt-1.5 w-full rounded-xl border border-[#E3DBD5] bg-[#FAF1EC] px-4 py-3 text-center font-mono text-2xl tracking-[0.35em] text-[#1E1815] outline-none transition focus:border-[#A95A38] focus:bg-white"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={loading || twoFactorCode.length !== 6}
-                className="w-full rounded-xl bg-[#1F1B18] py-3 text-sm font-medium text-[#F7F4EE] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#332D28] disabled:opacity-50"
+                className="w-full rounded-xl bg-[#1E1815] py-3 text-sm font-medium text-[#FDF5F0] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#332D28] disabled:opacity-50"
               >
                 {loading ? "Verifying 2FA..." : "Verify & Enter Studio"}
               </button>
             </form>
           ) : (
             <>
-          <div className="flex rounded-xl border border-[#E2DBD0] bg-[#F7F4EE] p-1">
+          <div className="flex rounded-xl border border-[#E3DBD5] bg-[#FDF5F0] p-1">
             <button
               type="button"
               onClick={() => {
@@ -252,8 +252,8 @@ function AuthFormContent() {
               }}
               className={`flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium transition ${
                 mode === "signin"
-                  ? "bg-white text-[#1F1B18] shadow-xs"
-                  : "text-[#5E564E] hover:text-[#1F1B18]"
+                  ? "bg-white text-[#1E1815] shadow-xs"
+                  : "text-[#625952] hover:text-[#1E1815]"
               }`}
             >
               <LogIn className="h-4 w-4" />
@@ -267,8 +267,8 @@ function AuthFormContent() {
               }}
               className={`flex flex-1 items-center justify-center gap-2 rounded-lg py-2 text-sm font-medium transition ${
                 mode === "signup"
-                  ? "bg-white text-[#1F1B18] shadow-xs"
-                  : "text-[#5E564E] hover:text-[#1F1B18]"
+                  ? "bg-white text-[#1E1815] shadow-xs"
+                  : "text-[#625952] hover:text-[#1E1815]"
               }`}
             >
               <UserPlus className="h-4 w-4" />
@@ -277,7 +277,7 @@ function AuthFormContent() {
           </div>
 
           {error && (
-            <div className="mt-4 rounded-xl border border-[#B85D3B]/40 bg-[#B85D3B]/10 px-4 py-3 text-sm text-[#8F3E20]">
+            <div className="mt-4 rounded-xl border border-[#A95A38]/40 bg-[#A95A38]/10 px-4 py-3 text-sm text-[#84492E]">
               {error}
             </div>
           )}
@@ -287,18 +287,18 @@ function AuthFormContent() {
               <>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-medium text-[#5E564E]">Full Name</label>
+                    <label className="block text-xs font-medium text-[#625952]">Full Name</label>
                     <input
                       type="text"
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Alex Rivera"
-                      className="mt-1.5 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#1F1B18] outline-none transition focus:border-[#B85D3B] focus:bg-white"
+                      className="mt-1.5 w-full rounded-xl border border-[#E3DBD5] bg-[#FAF1EC] px-3.5 py-2.5 text-sm text-[#1E1815] outline-none transition focus:border-[#A95A38] focus:bg-white"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#5E564E]">
+                    <label className="block text-xs font-medium text-[#625952]">
                       Contact Number
                     </label>
                     <input
@@ -307,7 +307,7 @@ function AuthFormContent() {
                       value={contactNumber}
                       onChange={(e) => setContactNumber(e.target.value)}
                       placeholder="+63 917 555 0142"
-                      className="mt-1.5 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#1F1B18] outline-none transition focus:border-[#B85D3B] focus:bg-white"
+                      className="mt-1.5 w-full rounded-xl border border-[#E3DBD5] bg-[#FAF1EC] px-3.5 py-2.5 text-sm text-[#1E1815] outline-none transition focus:border-[#A95A38] focus:bg-white"
                     />
                   </div>
                 </div>
@@ -315,71 +315,71 @@ function AuthFormContent() {
             )}
 
             <div>
-              <label className="block text-xs font-medium text-[#5E564E]">Email Address</label>
+              <label className="block text-xs font-medium text-[#625952]">Email Address</label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@studio.com"
-                className="mt-1.5 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#1F1B18] outline-none transition focus:border-[#B85D3B] focus:bg-white"
+                className="mt-1.5 w-full rounded-xl border border-[#E3DBD5] bg-[#FAF1EC] px-3.5 py-2.5 text-sm text-[#1E1815] outline-none transition focus:border-[#A95A38] focus:bg-white"
               />
             </div>
 
             {mode === "signup" && (
-              <div className="space-y-3 rounded-2xl border border-[#EAE4D9] bg-[#FAF8F4] p-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#8C8277]">
+              <div className="space-y-3 rounded-2xl border border-[#EAE4D9] bg-[#FAF1EC] p-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#625952]">
                   Billing Information / Address (For Future Subscriptions)
                 </p>
                 <div>
-                  <label className="block text-xs font-medium text-[#5E564E]">Street Address</label>
+                  <label className="block text-xs font-medium text-[#625952]">Street Address</label>
                   <input
                     type="text"
                     required
                     value={street}
                     onChange={(e) => setStreet(e.target.value)}
                     placeholder="124 Studio Lane, Suite 4B"
-                    className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-white px-3.5 py-2 text-sm text-[#1F1B18] outline-none focus:border-[#B85D3B]"
+                    className="mt-1 w-full rounded-xl border border-[#E3DBD5] bg-white px-3.5 py-2 text-sm text-[#1E1815] outline-none focus:border-[#A95A38]"
                   />
                 </div>
                 <div className="grid gap-3 sm:grid-cols-3">
                   <div>
-                    <label className="block text-xs font-medium text-[#5E564E]">City</label>
+                    <label className="block text-xs font-medium text-[#625952]">City</label>
                     <input
                       type="text"
                       required
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
                       placeholder="Makati"
-                      className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-white px-3.5 py-2 text-sm text-[#1F1B18] outline-none focus:border-[#B85D3B]"
+                      className="mt-1 w-full rounded-xl border border-[#E3DBD5] bg-white px-3.5 py-2 text-sm text-[#1E1815] outline-none focus:border-[#A95A38]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#5E564E]">Postal Code</label>
+                    <label className="block text-xs font-medium text-[#625952]">Postal Code</label>
                     <input
                       type="text"
                       required
                       value={postalCode}
                       onChange={(e) => setPostalCode(e.target.value)}
                       placeholder="1200"
-                      className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-white px-3.5 py-2 text-sm text-[#1F1B18] outline-none focus:border-[#B85D3B]"
+                      className="mt-1 w-full rounded-xl border border-[#E3DBD5] bg-white px-3.5 py-2 text-sm text-[#1E1815] outline-none focus:border-[#A95A38]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#5E564E]">Country</label>
+                    <label className="block text-xs font-medium text-[#625952]">Country</label>
                     <input
                       type="text"
                       required
                       value={country}
                       onChange={(e) => setCountry(e.target.value)}
                       placeholder="Philippines"
-                      className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-white px-3.5 py-2 text-sm text-[#1F1B18] outline-none focus:border-[#B85D3B]"
+                      className="mt-1 w-full rounded-xl border border-[#E3DBD5] bg-white px-3.5 py-2 text-sm text-[#1E1815] outline-none focus:border-[#A95A38]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#5E564E]">
+                  <label className="block text-xs font-medium text-[#625952]">
                     Plan Preference
                   </label>
                   <div className="mt-1.5 grid grid-cols-2 gap-2">
@@ -388,8 +388,8 @@ function AuthFormContent() {
                       onClick={() => setPlanInterest("free")}
                       className={`rounded-xl border px-3 py-2 text-left text-xs transition ${
                         planInterest === "free"
-                          ? "border-[#4A6B5D] bg-[#4A6B5D]/10 text-[#1F1B18]"
-                          : "border-[#E2DBD0] bg-white text-[#5E564E]"
+                          ? "border-[#4A6B5D] bg-[#4A6B5D]/10 text-[#1E1815]"
+                          : "border-[#E3DBD5] bg-white text-[#625952]"
                       }`}
                     >
                       <span className="block font-semibold">Free Starter</span>
@@ -400,8 +400,8 @@ function AuthFormContent() {
                       onClick={() => setPlanInterest("pro_waitlist")}
                       className={`rounded-xl border px-3 py-2 text-left text-xs transition ${
                         planInterest === "pro_waitlist"
-                          ? "border-[#B85D3B] bg-[#B85D3B]/10 text-[#1F1B18]"
-                          : "border-[#E2DBD0] bg-white text-[#5E564E]"
+                          ? "border-[#A95A38] bg-[#A95A38]/10 text-[#1E1815]"
+                          : "border-[#E3DBD5] bg-white text-[#625952]"
                       }`}
                     >
                       <span className="block font-semibold">Pro Waitlist</span>
@@ -413,14 +413,14 @@ function AuthFormContent() {
             )}
 
             <div>
-              <label className="block text-xs font-medium text-[#5E564E]">Password</label>
+              <label className="block text-xs font-medium text-[#625952]">Password</label>
               <input
                 type="password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="mt-1.5 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3.5 py-2.5 text-sm text-[#1F1B18] outline-none transition focus:border-[#B85D3B] focus:bg-white"
+                className="mt-1.5 w-full rounded-xl border border-[#E3DBD5] bg-[#FAF1EC] px-3.5 py-2.5 text-sm text-[#1E1815] outline-none transition focus:border-[#A95A38] focus:bg-white"
               />
               {mode === "signup" && (
                 <div className="mt-2 flex flex-wrap gap-2 text-[11px]">
@@ -435,7 +435,7 @@ function AuthFormContent() {
                       className={`rounded-full px-2.5 py-0.5 ${
                         c.ok
                           ? "bg-[#4A6B5D]/15 text-[#345044]"
-                          : "bg-[#EFEAE0] text-[#8C8277]"
+                          : "bg-[#F4ECE7] text-[#625952]"
                       }`}
                     >
                       {c.label}
@@ -446,9 +446,9 @@ function AuthFormContent() {
             </div>
 
             {mode === "signin" && (
-              <div className="rounded-2xl border border-[#E2DBD0] bg-[#FAF8F4] p-3.5 transition-all duration-300">
+              <div className="rounded-2xl border border-[#E3DBD5] bg-[#FAF1EC] p-3.5 transition-all duration-300">
                 <div className="flex items-center justify-between text-xs">
-                  <span className="font-medium text-[#1F1B18]">
+                  <span className="font-medium text-[#1E1815]">
                     Quick Human Check (Slide to unlock)
                   </span>
                   {isLegitVerified ? (
@@ -457,7 +457,7 @@ function AuthFormContent() {
                       Verified
                     </span>
                   ) : (
-                    <span className="text-[#8C8277]">{legitSlider}%</span>
+                    <span className="text-[#625952]">{legitSlider}%</span>
                   )}
                 </div>
                 <input
@@ -467,7 +467,7 @@ function AuthFormContent() {
                   value={legitSlider}
                   onChange={(e) => setLegitSlider(Number(e.target.value))}
                   aria-label="Slide to verify you are a real user"
-                  className="mt-2.5 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#E2DBD0] accent-[#B85D3B]"
+                  className="mt-2.5 h-2 w-full cursor-pointer appearance-none rounded-lg bg-[#E3DBD5] accent-[#A95A38]"
                 />
               </div>
             )}
@@ -475,7 +475,7 @@ function AuthFormContent() {
             <button
               type="submit"
               disabled={loading || (mode === "signin" && !isLegitVerified)}
-              className="mt-2 w-full rounded-xl bg-[#1F1B18] py-3 text-sm font-medium text-[#F7F4EE] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#332D28] disabled:opacity-50"
+              className="mt-2 w-full rounded-xl bg-[#1E1815] py-3 text-sm font-medium text-[#FDF5F0] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#332D28] disabled:opacity-50"
             >
               {loading
                 ? "Securing session..."
@@ -495,9 +495,9 @@ function AuthFormContent() {
 
 export default function AuthPage() {
   return (
-    <div className="min-h-screen bg-[#F7F4EE]">
+    <div className="min-h-screen bg-[#FDF5F0]">
       <Navbar user={null} />
-      <Suspense fallback={<div className="p-12 text-center text-sm text-[#5E564E]">Loading...</div>}>
+      <Suspense fallback={<div className="p-12 text-center text-sm text-[#625952]">Loading...</div>}>
         <AuthFormContent />
       </Suspense>
     </div>

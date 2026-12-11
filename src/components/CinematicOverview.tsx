@@ -86,21 +86,21 @@ export function CinematicOverview() {
   return (
     <>
       {/* Interactive Feature Walkthrough & Highlight Video Section */}
-      <section className="border-t border-[#E2DBD0] bg-[#FAF8F4] py-16">
+      <section className="border-t border-[#E3DBD5] bg-[#FAF1EC] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-widest text-[#B85D3B]">
+                <p className="text-xs font-semibold uppercase tracking-widest text-[#84492E]">
                   Cinematic Studio Walkthrough
                 </p>
-                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#1F1B18] sm:text-3xl">
+                <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#1E1815] sm:text-3xl">
                   See how every tool helps your items sell faster.
                 </h2>
               </div>
               <ViewTransitionLink
                 href="/studio?sample=shirt"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#1F1B18] px-4 py-2.5 text-xs font-semibold text-[#F7F4EE] transition hover:opacity-90"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#1E1815] px-4 py-2.5 text-xs font-semibold text-[#FDF5F0] transition hover:opacity-90"
               >
                 <span>Try Interactive Studio</span>
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -120,12 +120,12 @@ export function CinematicOverview() {
                     onClick={() => setActiveIdx(idx)}
                     className={`bground-card w-full rounded-2xl border p-5 text-left transition ${
                       isActive
-                        ? "border-[#B85D3B] bg-white shadow-sm"
-                        : "border-[#E2DBD0] bg-white/70 hover:bg-white"
+                        ? "border-[#A95A38] bg-white shadow-sm"
+                        : "border-[#E3DBD5] bg-white/70 hover:bg-white"
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold tracking-wider text-[#B85D3B]">
+                      <span className="text-xs font-bold tracking-wider text-[#84492E]">
                         STEP {item.step}
                       </span>
                       {isActive && (
@@ -134,15 +134,15 @@ export function CinematicOverview() {
                         </span>
                       )}
                     </div>
-                    <h3 className="mt-1.5 text-sm font-semibold text-[#1F1B18]">{item.title}</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[#5E564E]">{item.subtitle}</p>
+                    <h3 className="mt-1.5 text-sm font-semibold text-[#1E1815]">{item.title}</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#625952]">{item.subtitle}</p>
                   </button>
                 );
               })}
             </div>
 
             {/* Live Stage + Highlight Video */}
-            <div className="lg:col-span-7 rounded-3xl border border-[#E2DBD0] bg-white p-5 sm:p-6">
+            <div className="lg:col-span-7 rounded-3xl border border-[#E3DBD5] bg-white p-5 sm:p-6">
               <div className="grid gap-5 sm:grid-cols-2 items-center">
                 <div className="overflow-hidden rounded-2xl border border-[#EAE4D9] bg-[#F6F4EF] p-3">
                   {current.id === "reel" ? (
@@ -172,27 +172,27 @@ export function CinematicOverview() {
 
                 <div className="space-y-4">
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8C8277]">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#625952]">
                       How to Use It
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#1F1B18]">{current.howTo}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#1E1815]">{current.howTo}</p>
                   </div>
 
                   <div>
                     <p className="text-[11px] font-semibold uppercase tracking-wider text-[#4A6B5D]">
                       Why It Wins Purchases
                     </p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#5E564E]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#625952]">
                       {current.salesImpact}
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] p-3 text-xs text-[#1F1B18]">
-                    <div className="flex items-center gap-1.5 font-semibold text-[#B85D3B]">
+                  <div className="rounded-xl border border-[#E3DBD5] bg-[#FAF1EC] p-3 text-xs text-[#1E1815]">
+                    <div className="flex items-center gap-1.5 font-semibold text-[#84492E]">
                       <Lightbulb className="h-3.5 w-3.5" />
                       <span>Creator Tip</span>
                     </div>
-                    <p className="mt-1 text-[11px] text-[#5E564E]">{current.tip}</p>
+                    <p className="mt-1 text-[11px] text-[#625952]">{current.tip}</p>
                   </div>
                 </div>
               </div>
@@ -200,12 +200,12 @@ export function CinematicOverview() {
           </ScrollReveal>
           {/* Voice-Over Explainer Reel + Pros & Benefits */}
           <ScrollReveal delayMs={120} className="mt-10 grid gap-6 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-5 rounded-3xl border border-[#E2DBD0] bg-white p-4">
+            <div className="lg:col-span-5 rounded-3xl border border-[#E3DBD5] bg-white p-4">
               <div className="mb-2.5 flex items-center justify-between px-1">
-                <span className="text-xs font-semibold text-[#1F1B18]">
+                <span className="text-xs font-semibold text-[#1E1815]">
                   What BGround Does (Voice-Over Reel)
                 </span>
-                <span className="rounded-full bg-[#B85D3B]/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#B85D3B]">
+                <span className="rounded-full bg-[#A95A38]/15 px-2.5 py-0.5 text-[10px] font-semibold text-[#84492E]">
                   15s Overview
                 </span>
               </div>
@@ -223,7 +223,7 @@ export function CinematicOverview() {
                 <p className="text-xs font-semibold uppercase tracking-widest text-[#4A6B5D]">
                   Pros &amp; Benefits
                 </p>
-                <h3 className="mt-1 text-xl font-semibold text-[#1F1B18]">
+                <h3 className="mt-1 text-xl font-semibold text-[#1E1815]">
                   Why creators, editors, and sellers switch to BGround
                 </h3>
               </div>
@@ -232,10 +232,10 @@ export function CinematicOverview() {
                 {PROS_AND_BENEFITS.map((item) => (
                   <div
                     key={item.title}
-                    className="bground-card rounded-2xl border border-[#E2DBD0] bg-white p-4"
+                    className="bground-card rounded-2xl border border-[#E3DBD5] bg-white p-4"
                   >
-                    <p className="text-sm font-semibold text-[#1F1B18]">{item.title}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-[#5E564E]">{item.body}</p>
+                    <p className="text-sm font-semibold text-[#1E1815]">{item.title}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#625952]">{item.body}</p>
                   </div>
                 ))}
               </div>
@@ -245,14 +245,14 @@ export function CinematicOverview() {
       </section>
 
       {/* Scroll-Triggered Tips & Tricks Storytelling */}
-      <section className="border-t border-[#E2DBD0] py-16">
+      <section className="border-t border-[#E3DBD5] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="max-w-2xl">
               <p className="text-xs font-semibold uppercase tracking-widest text-[#4A6B5D]">
                 Tips &amp; Tricks for Higher Conversions
               </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#1F1B18] sm:text-3xl">
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#1E1815] sm:text-3xl">
                 Built to turn casual scrollers into confident buyers.
               </h2>
             </div>
@@ -261,8 +261,8 @@ export function CinematicOverview() {
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {SELLER_TIPS.map((tip, idx) => (
               <ScrollReveal key={tip.title} delayMs={idx * 70}>
-                <div className="bground-card h-full rounded-2xl border border-[#E2DBD0] bg-white p-5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#B85D3B]/12 text-[#B85D3B]">
+                <div className="bground-card h-full rounded-2xl border border-[#E3DBD5] bg-white p-5">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#A95A38]/12 text-[#84492E]">
                     {idx % 2 === 0 ? (
                       <Layers className="h-4 w-4" />
                     ) : idx === 1 ? (
@@ -271,8 +271,8 @@ export function CinematicOverview() {
                       <Film className="h-4 w-4" />
                     )}
                   </div>
-                  <h3 className="mt-3 text-sm font-semibold text-[#1F1B18]">{tip.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#5E564E]">{tip.body}</p>
+                  <h3 className="mt-3 text-sm font-semibold text-[#1E1815]">{tip.title}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#625952]">{tip.body}</p>
                 </div>
               </ScrollReveal>
             ))}

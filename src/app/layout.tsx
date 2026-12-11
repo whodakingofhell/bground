@@ -1,14 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AiAssistantWidget } from "@/components/AiAssistantWidget";
+import { StairWipe } from "@/components/studio/StairWipe";
+import { Shortcuts } from "@/components/studio/Shortcuts";
+import { TiltSpotlight } from "@/components/studio/TiltSpotlight";
+import { bootScript } from "@/components/studio/boot";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7F4EE" },
-    { media: "(prefers-color-scheme: dark)", color: "#14110F" },
+    { media: "(prefers-color-scheme: light)", color: "#FDF5F0" },
+    { media: "(prefers-color-scheme: dark)", color: "#140E09" },
   ],
 };
 
@@ -101,9 +105,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className="min-h-screen bg-[#F7F4EE] text-[#1F1B18] antialiased">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+      </head>
+      <body className="min-h-screen bg-[#FDF5F0] text-[#1E1815] antialiased">
+        <StairWipe />
         {children}
+        <Shortcuts />
+        <TiltSpotlight />
         <AiAssistantWidget />
       </body>
     </html>

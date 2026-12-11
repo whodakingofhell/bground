@@ -58,7 +58,7 @@ export function HeroDropzone() {
   }, [handleImageFile]);
 
   return (
-    <div className="mt-6 rounded-2xl border border-[#E2DBD0] bg-white p-4 shadow-xs">
+    <div className="mt-6 rounded-2xl border border-[#E3DBD5] bg-white p-4 shadow-xs">
       <label
         onDragOver={(e) => {
           e.preventDefault();
@@ -73,12 +73,12 @@ export function HeroDropzone() {
         }}
         className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-4 py-5 text-center transition ${
           dragging
-            ? "border-[#B85D3B] bg-[#B85D3B]/8"
-            : "border-[#CFC6B8] bg-[#FAF8F4] hover:border-[#B85D3B] hover:bg-[#F5EFE6]"
+            ? "border-[#A95A38] bg-[#A95A38]/8"
+            : "border-[#CFC6B8] bg-[#FAF1EC] hover:border-[#A95A38] hover:bg-[#F5EFE6]"
         }`}
       >
-        <Upload className="h-5 w-5 text-[#B85D3B]" />
-        <p className="mt-2 text-xs font-semibold text-[#1F1B18]">
+        <Upload className="h-5 w-5 text-[#84492E]" />
+        <p className="mt-2 text-xs font-semibold text-[#1E1815]">
           Drop a product photo here, or click to browse
         </p>
         <p className="mt-0.5 text-[11px] text-[#6B6259]">
@@ -96,25 +96,25 @@ export function HeroDropzone() {
       </label>
 
       {uploadError && (
-        <div className="mt-3 rounded-xl border border-[#B85D3B]/40 bg-[#B85D3B]/10 px-3 py-2 text-xs text-[#8F3E20]">
+        <div className="mt-3 rounded-xl border border-[#A95A38]/40 bg-[#A95A38]/10 px-3 py-2 text-xs text-[#84492E]">
           {uploadError}
         </div>
       )}
 
       <div className="mt-3 flex flex-wrap items-center gap-2">
-        <span className="text-[11px] font-medium text-[#8C8277]">1-click sample:</span>
+        <span className="text-[11px] font-medium text-[#625952]">1-click sample:</span>
         <button
           type="button"
           onClick={() => router.push("/studio?sample=shirt")}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#E2DBD0] bg-[#FAF8F4] px-3 py-1 text-[11px] font-medium text-[#1F1B18] transition hover:border-[#B85D3B] hover:bg-[#EFEAE0]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#E3DBD5] bg-[#FAF1EC] px-3 py-1 text-[11px] font-medium text-[#1E1815] transition hover:border-[#A95A38] hover:bg-[#F4ECE7]"
         >
-          <ImageIcon className="h-3 w-3 text-[#B85D3B]" />
+          <ImageIcon className="h-3 w-3 text-[#84492E]" />
           Studio Shirt Photo
         </button>
         <button
           type="button"
           onClick={() => router.push("/studio?tab=reel&sample=reel")}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#E2DBD0] bg-[#FAF8F4] px-3 py-1 text-[11px] font-medium text-[#1F1B18] transition hover:border-[#4A6B5D] hover:bg-[#EFEAE0]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#E3DBD5] bg-[#FAF1EC] px-3 py-1 text-[11px] font-medium text-[#1E1815] transition hover:border-[#4A6B5D] hover:bg-[#F4ECE7]"
         >
           <Film className="h-3 w-3 text-[#4A6B5D]" />
           1–30s Unboxing Reel

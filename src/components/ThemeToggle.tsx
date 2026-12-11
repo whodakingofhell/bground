@@ -37,7 +37,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       title={theme === "dark" ? "Switch to warm light theme" : "Switch to cozy dark theme"}
       aria-label={theme === "dark" ? "Switch to warm light theme" : "Switch to cozy dark theme"}
-      className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#352E28] bg-[#221D19] text-[#E6DFD5] transition hover:border-[#B85D3B]/60 hover:bg-[#2C2520] hover:text-white"
+      data-theme-toggle className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#4B423C] bg-[#221D19] text-[#E6DFD5] transition hover:border-[#A95A38]/60 hover:bg-[#2C2520] hover:text-white"
     >
       {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </button>
