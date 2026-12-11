@@ -232,7 +232,7 @@ export default function AdminPage() {
           </ScrollReveal>
         </div>
 
-        {/* Security, 2FA, Malware Guard & DDoS Backup Plan */}
+        {/* Security, Malware Guard & DDoS Backup Plan */}
         <ScrollReveal delayMs={120}>
           <section className="bground-card rounded-2xl border border-[#E3DBD5] bg-white p-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -245,7 +245,7 @@ export default function AdminPage() {
                     Security Shield, Malware Guard &amp; DDoS Backup Plan
                   </h2>
                   <p className="text-xs text-[#625952]">
-                    2FA login verification, binary magic-byte file scanning, and traffic flood protection.
+                    login checks, binary magic-byte file scanning, and traffic flood protection.
                   </p>
                 </div>
               </div>
@@ -267,9 +267,9 @@ export default function AdminPage() {
 
             <div className="mt-4 grid gap-3 sm:grid-cols-3 text-xs">
               <div className="rounded-xl border border-[#F4ECE7] bg-[#FAF1EC] p-3.5">
-                <p className="font-semibold text-[#1E1815]">1. 2FA + Human Gate</p>
+                <p className="font-semibold text-[#1E1815]">1. Human Gate</p>
                 <p className="mt-1 text-[#625952]">
-                  Every sign-in requires the interactive human slider plus a 6-digit 2FA security code.
+                  Every sign-in requires the interactive human slider before the password is checked.
                 </p>
               </div>
               <div className="rounded-xl border border-[#F4ECE7] bg-[#FAF1EC] p-3.5">

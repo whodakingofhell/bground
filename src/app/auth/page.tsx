@@ -2,7 +2,7 @@
 
 import { FormEvent, Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Lock, ShieldCheck, UserPlus, LogIn, KeyRound, CheckCircle2, ArrowLeft } from "lucide-react";
+import { Lock, ShieldCheck, UserPlus, LogIn, CheckCircle2 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
@@ -18,13 +18,9 @@ function AuthFormContent() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  // Legit-user check & 2FA state
+  // Legit-user check
   const [legitSlider, setLegitSlider] = useState(0);
   const isLegitVerified = legitSlider >= 95;
-  const [twoFactorStep, setTwoFactorStep] = useState(false);
-  const [challengeToken, setChallengeToken] = useState("");
-  const [twoFactorPreviewCode, setTwoFactorPreviewCode] = useState("");
-  const [twoFactorCode, setTwoFactorCode] = useState("");
 
   // Signup state
   const [name, setName] = useState("");
@@ -80,14 +76,6 @@ function AuthFormContent() {
         return;
       }
 
-      if (data.requiresTwoFactor) {
-        setChallengeToken(data.challengeToken);
-        setTwoFactorPreviewCode(data.twoFactorPreviewCode || "");
-        setTwoFactorStep(true);
-        setLoading(false);
-        return;
-      }
-
       if (data.user?.role === "admin") {
         router.push("/admin");
       } else {
@@ -96,34 +84,6 @@ function AuthFormContent() {
       router.refresh();
     } catch {
       setError("Network error. Please try again.");
-      setLoading(false);
-    }
-  }
-
-  async function handleVerify2FA(e: FormEvent) {
-    e.preventDefault();
-    setError(null);
-    setLoading(true);
-    try {
-      const res = await fetch("/api/auth/verify-2fa", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ challengeToken, code: twoFactorCode.trim() }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setError(data.error || "Invalid 2FA code.");
-        setLoading(false);
-        return;
-      }
-      if (data.user?.role === "admin") {
-        router.push("/admin");
-      } else {
-        router.push("/studio");
-      }
-      router.refresh();
-    } catch {
-      setError("Network error verifying 2FA.");
       setLoading(false);
     }
   }
@@ -164,85 +124,7 @@ function AuthFormContent() {
         {/* Right form panel */}
         <ScrollReveal delayMs={100} className="lg:col-span-7">
         <div className="bground-card rounded-3xl border border-[#E3DBD5] bg-white p-6 shadow-xs sm:p-8">
-          {twoFactorStep ? (
-            <form onSubmit={handleVerify2FA} className="bground-modal-in space-y-5">
-              <button
-                type="button"
-                onClick={() => {
-                  setTwoFactorStep(false);
-                  setTwoFactorCode("");
-                  setError(null);
-                }}
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#625952] hover:text-[#1E1815]"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                Back to Sign in
-              </button>
-
-              <div className="flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#4A6B5D]/15 text-[#4A6B5D]">
-                  <KeyRound className="h-5 w-5" />
-                </span>
-                <div>
-                  <h2 className="text-lg font-semibold text-[#1E1815]">
-                    2-Step Security Check (2FA)
-                  </h2>
-                  <p className="text-xs text-[#625952]">
-                    Enter the 6-digit code to finish unlocking your studio.
-                  </p>
-                </div>
-              </div>
-
-              {twoFactorPreviewCode && (
-                <div className="rounded-2xl border border-[#4A6B5D]/30 bg-[#4A6B5D]/10 p-4 text-xs text-[#1E1815]">
-                  <p className="font-semibold text-[#345044]">Your Studio Authenticator Code:</p>
-                  <div className="mt-2 flex items-center justify-between gap-3">
-                    <span className="font-mono text-2xl font-bold tracking-[0.25em] text-[#1E1815]">
-                      {twoFactorPreviewCode}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setTwoFactorCode(twoFactorPreviewCode)}
-                      className="rounded-xl bg-[#4A6B5D] px-3 py-1.5 text-xs font-medium text-white transition hover:opacity-90"
-                    >
-                      Auto-fill code
-                    </button>
-                  </div>
-                </div>
-              )}
-
-              {error && (
-                <div className="rounded-xl border border-[#A95A38]/40 bg-[#A95A38]/10 px-4 py-3 text-sm text-[#84492E]">
-                  {error}
-                </div>
-              )}
-
-              <div>
-                <label className="block text-xs font-medium text-[#625952]">
-                  6-Digit 2FA Code
-                </label>
-                <input
-                  type="text"
-                  inputMode="numeric"
-                  maxLength={6}
-                  required
-                  value={twoFactorCode}
-                  onChange={(e) => setTwoFactorCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                  placeholder="000000"
-                  className="mt-1.5 w-full rounded-xl border border-[#E3DBD5] bg-[#FAF1EC] px-4 py-3 text-center font-mono text-2xl tracking-[0.35em] text-[#1E1815] outline-none transition focus:border-[#A95A38] focus:bg-white"
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={loading || twoFactorCode.length !== 6}
-                className="w-full rounded-xl bg-[#1E1815] py-3 text-sm font-medium text-[#FDF5F0] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#332D28] disabled:opacity-50"
-              >
-                {loading ? "Verifying 2FA..." : "Verify & Enter Studio"}
-              </button>
-            </form>
-          ) : (
-            <>
+          <>
           <div className="flex rounded-xl border border-[#E3DBD5] bg-[#FDF5F0] p-1">
             <button
               type="button"
@@ -481,11 +363,10 @@ function AuthFormContent() {
                 ? "Securing session..."
                 : mode === "signup"
                   ? "Create account & enter Studio"
-                  : "Continue to 2FA Check"}
+                  : "Sign in"}
             </button>
           </form>
-            </>
-          )}
+          </>
         </div>
         </ScrollReveal>
       </div>
