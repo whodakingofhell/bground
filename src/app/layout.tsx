@@ -10,8 +10,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F7F4EE" },
-    { media: "(prefers-color-scheme: dark)", color: "#14110F" },
+    { media: "(prefers-color-scheme: light)", color: "#FDF5F0" },
+    { media: "(prefers-color-scheme: dark)", color: "#140E09" },
   ],
 };
 
@@ -108,7 +108,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body className="min-h-screen bg-[#F7F4EE] text-[#1F1B18] antialiased">
+      <body className="min-h-screen bg-[#FDF5F0] text-[#1E1815] antialiased">
         <StairWipe />
         {children}
         <Shortcuts />

@@ -92,7 +92,7 @@ export default function SupportPage() {
   }
 
   return (
-    <div className="relative min-h-screen bg-[#F7F4EE]">
+    <div className="relative min-h-screen bg-[#FDF5F0]">
       <AmbientReelBackdrop />
       <div className="relative z-10">
       <Navbar user={user} />
@@ -100,10 +100,10 @@ export default function SupportPage() {
       <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
         <ScrollReveal>
         <div className="mb-6">
-          <h1 className="text-2xl font-semibold tracking-tight text-[#1F1B18]">
+          <h1 className="text-2xl font-semibold tracking-tight text-[#1E1815]">
             Support &amp; AI Triage Desk
           </h1>
-          <p className="text-sm text-[#5E564E]">
+          <p className="text-sm text-[#625952]">
             Get instant guidance from BGround Assistant, with direct follow-up from the founder.
           </p>
         </div>
@@ -112,40 +112,40 @@ export default function SupportPage() {
         <div className="grid gap-6 lg:grid-cols-12">
           <form
             onSubmit={handleCreateTicket}
-            className="lg:col-span-5 h-fit rounded-2xl border border-[#E2DBD0] bg-white p-5 space-y-4"
+            className="lg:col-span-5 h-fit rounded-2xl border border-[#E3DBD5] bg-white p-5 space-y-4"
           >
-            <h2 className="text-sm font-semibold text-[#1F1B18]">Start a Support Thread</h2>
+            <h2 className="text-sm font-semibold text-[#1E1815]">Start a Support Thread</h2>
             {error && (
-              <div className="rounded-xl bg-[#B85D3B]/10 px-3 py-2 text-xs text-[#8F3E20]">
+              <div className="rounded-xl bg-[#A95A38]/10 px-3 py-2 text-xs text-[#84492E]">
                 {error}
               </div>
             )}
             <div>
-              <label className="block text-xs font-medium text-[#5E564E]">Topic / Subject</label>
+              <label className="block text-xs font-medium text-[#625952]">Topic / Subject</label>
               <input
                 type="text"
                 required
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
                 placeholder="e.g. Exporting 4:5 carousel cutout"
-                className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3 py-2 text-sm outline-none focus:border-[#A4502F]"
+                className="mt-1 w-full rounded-xl border border-[#E3DBD5] bg-[#FAF1EC] px-3 py-2 text-sm outline-none focus:border-[#A95A38]"
               />
             </div>
             <div>
-              <label className="block text-xs font-medium text-[#5E564E]">How can we help?</label>
+              <label className="block text-xs font-medium text-[#625952]">How can we help?</label>
               <textarea
                 rows={4}
                 required
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Describe what you're working on or any issue..."
-                className="mt-1 w-full rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3 py-2 text-sm outline-none focus:border-[#A4502F]"
+                className="mt-1 w-full rounded-xl border border-[#E3DBD5] bg-[#FAF1EC] px-3 py-2 text-sm outline-none focus:border-[#A95A38]"
               />
             </div>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1F1B18] py-2.5 text-sm font-medium text-[#F7F4EE] hover:bg-[#332D28] disabled:opacity-50"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#1E1815] py-2.5 text-sm font-medium text-[#FDF5F0] hover:bg-[#332D28] disabled:opacity-50"
             >
               <Send className="h-4 w-4" />
               {submitting ? "Sending..." : "Send Message"}
@@ -154,16 +154,16 @@ export default function SupportPage() {
 
           <div className="lg:col-span-7 space-y-4">
             {tickets.length === 0 ? (
-              <div className="rounded-2xl border border-[#E2DBD0] bg-white p-8 text-center text-sm text-[#6B6259]">
+              <div className="rounded-2xl border border-[#E3DBD5] bg-white p-8 text-center text-sm text-[#6B6259]">
                 No support threads yet. Start one on the left anytime.
               </div>
             ) : (
               tickets.map((t) => (
-                <div key={t.id} className="rounded-2xl border border-[#E2DBD0] bg-white p-5">
-                  <div className="flex items-center justify-between border-b border-[#EFEAE0] pb-3">
+                <div key={t.id} className="rounded-2xl border border-[#E3DBD5] bg-white p-5">
+                  <div className="flex items-center justify-between border-b border-[#F4ECE7] pb-3">
                     <div>
-                      <h3 className="text-sm font-semibold text-[#1F1B18]">{t.subject}</h3>
-                      <p className="text-[11px] text-[#6F665C]">
+                      <h3 className="text-sm font-semibold text-[#1E1815]">{t.subject}</h3>
+                      <p className="text-[11px] text-[#625952]">
                         {new Date(t.createdAt).toLocaleString()}
                       </p>
                     </div>
@@ -173,7 +173,7 @@ export default function SupportPage() {
                           ? "bg-[#4A6B5D]/15 text-[#345044]"
                           : t.status === "answered"
                             ? "bg-[#C68B3C]/15 text-[#8A5A19]"
-                            : "bg-[#B85D3B]/15 text-[#8F3E20]"
+                            : "bg-[#A95A38]/15 text-[#84492E]"
                       }`}
                     >
                       {t.status}
@@ -186,17 +186,17 @@ export default function SupportPage() {
                         key={m.id}
                         className={`rounded-xl p-3 text-xs leading-relaxed ${
                           m.senderRole === "admin"
-                            ? "border border-[#4A6B5D]/30 bg-[#4A6B5D]/10 text-[#1F1B18]"
+                            ? "border border-[#4A6B5D]/30 bg-[#4A6B5D]/10 text-[#1E1815]"
                             : m.senderRole === "ai"
-                              ? "border border-[#E2DBD0] bg-[#FAF8F4] text-[#5E564E]"
-                              : "bg-[#EFEAE0] text-[#1F1B18]"
+                              ? "border border-[#E3DBD5] bg-[#FAF1EC] text-[#625952]"
+                              : "bg-[#F4ECE7] text-[#1E1815]"
                         }`}
                       >
                         <div className="mb-1 flex items-center gap-1.5 font-semibold">
                           {m.senderRole === "admin" ? (
                             <ShieldCheck className="h-3.5 w-3.5 text-[#4A6B5D]" />
                           ) : m.senderRole === "ai" ? (
-                            <Bot className="h-3.5 w-3.5 text-[#A4502F]" />
+                            <Bot className="h-3.5 w-3.5 text-[#84492E]" />
                           ) : (
                             <User className="h-3.5 w-3.5" />
                           )}
@@ -215,12 +215,12 @@ export default function SupportPage() {
                         setReplyText((prev) => ({ ...prev, [t.id]: e.target.value }))
                       }
                       placeholder="Write a follow-up..."
-                      className="flex-1 rounded-xl border border-[#E2DBD0] bg-[#FAF8F4] px-3 py-2 text-xs outline-none focus:border-[#A4502F]"
+                      className="flex-1 rounded-xl border border-[#E3DBD5] bg-[#FAF1EC] px-3 py-2 text-xs outline-none focus:border-[#A95A38]"
                     />
                     <button
                       type="button"
                       onClick={() => void handleReply(t.id)}
-                      className="rounded-xl bg-[#1F1B18] px-4 py-2 text-xs font-medium text-[#F7F4EE] hover:bg-[#332D28]"
+                      className="rounded-xl bg-[#1E1815] px-4 py-2 text-xs font-medium text-[#FDF5F0] hover:bg-[#332D28]"
                     >
                       Reply
                     </button>

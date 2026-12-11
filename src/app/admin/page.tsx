@@ -156,14 +156,14 @@ export default function AdminPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F7F4EE] flex items-center justify-center text-sm text-[#5E564E]">
+      <div className="min-h-screen bg-[#FDF5F0] flex items-center justify-center text-sm text-[#625952]">
         Loading founder admin console...
       </div>
     );
   }
 
   return (
-    <div className="relative min-h-screen bg-[#F7F4EE]">
+    <div className="relative min-h-screen bg-[#FDF5F0]">
       <AmbientReelBackdrop />
       <div className="relative z-10">
       <Navbar user={user} />
@@ -177,7 +177,7 @@ export default function AdminPage() {
               <ShieldCheck className="h-3.5 w-3.5" />
               Founder &amp; Developer Console · Live
             </span>
-            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#1F1B18]">
+            <h1 className="mt-2 text-2xl font-semibold tracking-tight text-[#1E1815]">
               BGround Operations &amp; Audience Readiness
             </h1>
           </div>
@@ -187,42 +187,42 @@ export default function AdminPage() {
         {/* Animated Metrics */}
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <ScrollReveal delayMs={0}>
-            <div className="bground-card rounded-2xl border border-[#E2DBD0] bg-white p-5">
+            <div className="bground-card rounded-2xl border border-[#E3DBD5] bg-white p-5">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-medium text-[#6F665C]">Registered Creators</p>
-                <Users className="h-4 w-4 text-[#A4502F]" />
+                <p className="text-xs font-medium text-[#625952]">Registered Creators</p>
+                <Users className="h-4 w-4 text-[#84492E]" />
               </div>
-              <p className="mt-2 text-3xl font-semibold text-[#1F1B18]">
+              <p className="mt-2 text-3xl font-semibold text-[#1E1815]">
                 <AnimatedCounter value={stats.totalUsers} />
               </p>
             </div>
           </ScrollReveal>
           <ScrollReveal delayMs={70}>
-            <div className="bground-card rounded-2xl border border-[#E2DBD0] bg-white p-5">
+            <div className="bground-card rounded-2xl border border-[#E3DBD5] bg-white p-5">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-medium text-[#6F665C]">Pro Subscription Waitlist</p>
-                <Activity className="h-4 w-4 text-[#A4502F]" />
+                <p className="text-xs font-medium text-[#625952]">Pro Subscription Waitlist</p>
+                <Activity className="h-4 w-4 text-[#84492E]" />
               </div>
-              <p className="mt-2 text-3xl font-semibold text-[#A4502F]">
+              <p className="mt-2 text-3xl font-semibold text-[#84492E]">
                 <AnimatedCounter value={stats.proWaitlistCount} />
               </p>
             </div>
           </ScrollReveal>
           <ScrollReveal delayMs={140}>
-            <div className="bground-card rounded-2xl border border-[#E2DBD0] bg-white p-5">
+            <div className="bground-card rounded-2xl border border-[#E3DBD5] bg-white p-5">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-medium text-[#6F665C]">Open Support Threads</p>
-                <MessageSquare className="h-4 w-4 text-[#1F1B18]" />
+                <p className="text-xs font-medium text-[#625952]">Open Support Threads</p>
+                <MessageSquare className="h-4 w-4 text-[#1E1815]" />
               </div>
-              <p className="mt-2 text-3xl font-semibold text-[#1F1B18]">
+              <p className="mt-2 text-3xl font-semibold text-[#1E1815]">
                 <AnimatedCounter value={stats.openTickets} />
               </p>
             </div>
           </ScrollReveal>
           <ScrollReveal delayMs={210}>
-            <div className="bground-card rounded-2xl border border-[#E2DBD0] bg-white p-5">
+            <div className="bground-card rounded-2xl border border-[#E3DBD5] bg-white p-5">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-medium text-[#6F665C]">Total Security Events</p>
+                <p className="text-xs font-medium text-[#625952]">Total Security Events</p>
                 <ShieldCheck className="h-4 w-4 text-[#4A6B5D]" />
               </div>
               <p className="mt-2 text-3xl font-semibold text-[#4A6B5D]">
@@ -234,17 +234,17 @@ export default function AdminPage() {
 
         {/* Security, 2FA, Malware Guard & DDoS Backup Plan */}
         <ScrollReveal delayMs={120}>
-          <section className="bground-card rounded-2xl border border-[#E2DBD0] bg-white p-5">
+          <section className="bground-card rounded-2xl border border-[#E3DBD5] bg-white p-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-2.5">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#4A6B5D]/15 text-[#4A6B5D]">
                   <Shield className="h-5 w-5" />
                 </span>
                 <div>
-                  <h2 className="text-sm font-semibold text-[#1F1B18]">
+                  <h2 className="text-sm font-semibold text-[#1E1815]">
                     Security Shield, Malware Guard &amp; DDoS Backup Plan
                   </h2>
-                  <p className="text-xs text-[#5E564E]">
+                  <p className="text-xs text-[#625952]">
                     2FA login verification, binary magic-byte file scanning, and traffic flood protection.
                   </p>
                 </div>
@@ -256,8 +256,8 @@ export default function AdminPage() {
                 onClick={toggleDdosShield}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold transition-all duration-300 ${
                   shieldMode
-                    ? "bg-[#A4502F] text-white shadow-sm hover:bg-[#9E4C2E]"
-                    : "border border-[#E2DBD0] bg-[#FAF8F4] text-[#1F1B18] hover:border-[#A4502F]"
+                    ? "bg-[#A95A38] text-white shadow-sm hover:bg-[#84492E]"
+                    : "border border-[#E3DBD5] bg-[#FAF1EC] text-[#1E1815] hover:border-[#A95A38]"
                 }`}
               >
                 <Lock className="h-3.5 w-3.5" />
@@ -266,21 +266,21 @@ export default function AdminPage() {
             </div>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-3 text-xs">
-              <div className="rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] p-3.5">
-                <p className="font-semibold text-[#1F1B18]">1. 2FA + Human Gate</p>
-                <p className="mt-1 text-[#5E564E]">
+              <div className="rounded-xl border border-[#F4ECE7] bg-[#FAF1EC] p-3.5">
+                <p className="font-semibold text-[#1E1815]">1. 2FA + Human Gate</p>
+                <p className="mt-1 text-[#625952]">
                   Every sign-in requires the interactive human slider plus a 6-digit 2FA security code.
                 </p>
               </div>
-              <div className="rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] p-3.5">
-                <p className="font-semibold text-[#1F1B18]">2. Malware &amp; File Guard</p>
-                <p className="mt-1 text-[#5E564E]">
+              <div className="rounded-xl border border-[#F4ECE7] bg-[#FAF1EC] p-3.5">
+                <p className="font-semibold text-[#1E1815]">2. Malware &amp; File Guard</p>
+                <p className="mt-1 text-[#625952]">
                   Scans real binary bytes of uploaded photos/videos and blocks spoofed scripts, SVGs, or executables.
                 </p>
               </div>
-              <div className="rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] p-3.5">
-                <p className="font-semibold text-[#1F1B18]">3. DDoS Backup &amp; Failover</p>
-                <p className="mt-1 text-[#5E564E]">
+              <div className="rounded-xl border border-[#F4ECE7] bg-[#FAF1EC] p-3.5">
+                <p className="font-semibold text-[#1E1815]">3. DDoS Backup &amp; Failover</p>
+                <p className="mt-1 text-[#625952]">
                   Local-first Studio keeps working offline during API spikes; pair with Cloudflare Under-Attack Mode &amp; Vercel Edge Challenge.
                 </p>
               </div>
@@ -289,17 +289,17 @@ export default function AdminPage() {
         </ScrollReveal>
 
         {/* Users Table */}
-        <section className="rounded-2xl border border-[#E2DBD0] bg-white p-5">
+        <section className="rounded-2xl border border-[#E3DBD5] bg-white p-5">
           <div className="mb-4 flex items-center gap-2">
-            <Users className="h-4 w-4 text-[#A4502F]" />
-            <h2 className="text-sm font-semibold text-[#1F1B18]">
+            <Users className="h-4 w-4 text-[#84492E]" />
+            <h2 className="text-sm font-semibold text-[#1E1815]">
               Signed-Up Audience &amp; Billing Directory
             </h2>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#EFEAE0] text-[#6F665C]">
+                <tr className="border-b border-[#F4ECE7] text-[#625952]">
                   <th className="py-2.5 pr-4 font-medium">Name</th>
                   <th className="py-2.5 pr-4 font-medium">Email</th>
                   <th className="py-2.5 pr-4 font-medium">Contact</th>
@@ -308,15 +308,15 @@ export default function AdminPage() {
                   <th className="py-2.5 font-medium">Joined</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#EFEAE0]">
+              <tbody className="divide-y divide-[#F4ECE7]">
                 {users.map((u) => (
                   <tr key={u.id}>
-                    <td className="py-3 pr-4 font-medium text-[#1F1B18]">
+                    <td className="py-3 pr-4 font-medium text-[#1E1815]">
                       {u.name} {u.role === "admin" ? "(Admin)" : ""}
                     </td>
-                    <td className="py-3 pr-4 text-[#5E564E]">{u.email}</td>
-                    <td className="py-3 pr-4 text-[#5E564E]">{u.contactNumber}</td>
-                    <td className="py-3 pr-4 text-[#5E564E]">
+                    <td className="py-3 pr-4 text-[#625952]">{u.email}</td>
+                    <td className="py-3 pr-4 text-[#625952]">{u.contactNumber}</td>
+                    <td className="py-3 pr-4 text-[#625952]">
                       {u.billingAddress.street}, {u.billingAddress.city} {u.billingAddress.postalCode},{" "}
                       {u.billingAddress.country}
                     </td>
@@ -324,14 +324,14 @@ export default function AdminPage() {
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium ${
                           u.planInterest === "pro_waitlist"
-                            ? "bg-[#B85D3B]/15 text-[#8F3E20]"
-                            : "bg-[#EFEAE0] text-[#5E564E]"
+                            ? "bg-[#A95A38]/15 text-[#84492E]"
+                            : "bg-[#F4ECE7] text-[#625952]"
                         }`}
                       >
                         {u.planInterest === "pro_waitlist" ? "Pro Waitlist" : "Free"}
                       </span>
                     </td>
-                    <td className="py-3 text-[#6F665C]">
+                    <td className="py-3 text-[#625952]">
                       {new Date(u.createdAt).toLocaleDateString()}
                     </td>
                   </tr>
@@ -343,10 +343,10 @@ export default function AdminPage() {
 
         {/* Support Inbox + Audit Logs */}
         <div className="grid gap-6 lg:grid-cols-12">
-          <section className="lg:col-span-7 rounded-2xl border border-[#E2DBD0] bg-white p-5">
+          <section className="lg:col-span-7 rounded-2xl border border-[#E3DBD5] bg-white p-5">
             <div className="mb-4 flex items-center gap-2">
-              <MessageSquare className="h-4 w-4 text-[#A4502F]" />
-              <h2 className="text-sm font-semibold text-[#1F1B18]">User Support Inbox</h2>
+              <MessageSquare className="h-4 w-4 text-[#84492E]" />
+              <h2 className="text-sm font-semibold text-[#1E1815]">User Support Inbox</h2>
             </div>
 
             {tickets.length === 0 ? (
@@ -354,15 +354,15 @@ export default function AdminPage() {
             ) : (
               <div className="space-y-4">
                 {tickets.map((t) => (
-                  <div key={t.id} className="rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] p-4">
+                  <div key={t.id} className="rounded-xl border border-[#F4ECE7] bg-[#FAF1EC] p-4">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="text-xs font-semibold text-[#1F1B18]">{t.subject}</p>
+                        <p className="text-xs font-semibold text-[#1E1815]">{t.subject}</p>
                         <p className="text-[11px] text-[#6B6259]">
                           {t.userName} ({t.userEmail})
                         </p>
                       </div>
-                      <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#5E564E]">
+                      <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-medium text-[#625952]">
                         {t.status}
                       </span>
                     </div>
@@ -370,8 +370,8 @@ export default function AdminPage() {
                     <div className="mt-3 space-y-2">
                       {t.messages.map((m) => (
                         <div key={m.id} className="rounded-lg bg-white p-2.5 text-xs">
-                          <span className="font-semibold text-[#1F1B18]">{m.senderName}: </span>
-                          <span className="text-[#5E564E]">{m.body}</span>
+                          <span className="font-semibold text-[#1E1815]">{m.senderName}: </span>
+                          <span className="text-[#625952]">{m.body}</span>
                         </div>
                       ))}
                     </div>
@@ -384,12 +384,12 @@ export default function AdminPage() {
                           setReplyDrafts((prev) => ({ ...prev, [t.id]: e.target.value }))
                         }
                         placeholder="Reply as Founder / Admin..."
-                        className="flex-1 rounded-lg border border-[#E2DBD0] bg-white px-3 py-1.5 text-xs outline-none focus:border-[#A4502F]"
+                        className="flex-1 rounded-lg border border-[#E3DBD5] bg-white px-3 py-1.5 text-xs outline-none focus:border-[#A95A38]"
                       />
                       <button
                         type="button"
                         onClick={() => void sendAdminReply(t.id, "answered")}
-                        className="rounded-lg bg-[#1F1B18] px-3 py-1.5 text-xs font-medium text-white"
+                        className="rounded-lg bg-[#1E1815] px-3 py-1.5 text-xs font-medium text-white"
                       >
                         Reply
                       </button>
@@ -407,25 +407,25 @@ export default function AdminPage() {
             )}
           </section>
 
-          <section className="lg:col-span-5 rounded-2xl border border-[#E2DBD0] bg-white p-5">
+          <section className="lg:col-span-5 rounded-2xl border border-[#E3DBD5] bg-white p-5">
             <div className="mb-4 flex items-center gap-2">
               <ShieldAlert className="h-4 w-4 text-[#4A6B5D]" />
-              <h2 className="text-sm font-semibold text-[#1F1B18]">Security Audit Trail</h2>
+              <h2 className="text-sm font-semibold text-[#1E1815]">Security Audit Trail</h2>
             </div>
             <div className="max-h-[420px] space-y-2 overflow-y-auto pr-1">
               {auditLogs.map((log) => (
                 <div
                   key={log.id}
-                  className="rounded-xl border border-[#EFEAE0] bg-[#FAF8F4] px-3 py-2 text-[11px]"
+                  className="rounded-xl border border-[#F4ECE7] bg-[#FAF1EC] px-3 py-2 text-[11px]"
                 >
-                  <div className="flex items-center justify-between font-semibold text-[#1F1B18]">
+                  <div className="flex items-center justify-between font-semibold text-[#1E1815]">
                     <span>{log.event}</span>
-                    <span className="font-normal text-[#6F665C]">
+                    <span className="font-normal text-[#625952]">
                       {new Date(log.createdAt).toLocaleTimeString()}
                     </span>
                   </div>
-                  <p className="mt-0.5 text-[#5E564E]">{log.detail}</p>
-                  <p className="mt-0.5 text-[10px] text-[#6F665C]">
+                  <p className="mt-0.5 text-[#625952]">{log.detail}</p>
+                  <p className="mt-0.5 text-[10px] text-[#625952]">
                     {log.actorEmail} · {log.ip}
                   </p>
                 </div>

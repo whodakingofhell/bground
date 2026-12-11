@@ -58,7 +58,7 @@ export function Shortcuts() {
           ))}
         </ul>
         <label className="mt-4 flex min-h-[44px] cursor-pointer items-center gap-3 text-sm">
-          <input type="checkbox" className="h-5 w-5 accent-[#B85D3B]" checked={on} onChange={toggleKeys} />
+          <input type="checkbox" className="h-5 w-5 accent-[#A95A38]" checked={on} onChange={toggleKeys} />
           Single-key shortcuts on
         </label>
         <button type="button" className="keys-close mt-3 w-full" onClick={() => setOpen(false)}>Close</button>
