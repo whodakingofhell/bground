@@ -72,7 +72,10 @@ function getDbFilePath(): string {
 
 function seedAdminIfMissing(db: DatabaseSchema): boolean {
   const adminEmail = (process.env.ADMIN_EMAIL || "admin@bground.studio").toLowerCase().trim();
-  const adminPassword = process.env.ADMIN_PASSWORD || "BGroundAdmin#2026!";
+  // No built-in default password: the old one is public in this repo. Without a
+  // strong ADMIN_PASSWORD there is simply no admin account to sign in to.
+  const adminPassword = process.env.ADMIN_PASSWORD || "";
+  if (adminPassword.length < 12) return false;
   const existingAdmin = db.users.find((u) => u.role === "admin" || u.email === adminEmail);
   if (existingAdmin) return false;
 
