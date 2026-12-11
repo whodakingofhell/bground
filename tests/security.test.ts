@@ -1,51 +1,57 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import crypto from 'crypto';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 
-// Mock the security module functions
-// These tests verify the security hygiene fixes required by aribase:
-// - No hash-based SESSION_SECRET fallback
-// - Constant-time comparison
-// - Secure session configuration
+// Security hygiene checks against the real helpers in src/lib/security.ts.
+async function load() {
+  vi.resetModules();
+  return import('../src/lib/security');
+}
 
 describe('Security Hygiene', () => {
   beforeEach(() => {
-    // Reset module registry between tests
-    vi.resetModules();
+    delete process.env.SESSION_SECRET;
   });
 
-  it('should reject hash-based SESSION_SECRET fallback', () => {
-    // SESSION_SECRET must never fall back to a derivable hash
-    const secret = process.env.SESSION_SECRET;
-    expect(secret).toBeDefined();
-    expect(secret).not.toMatch(/^[a-f0-9]{64}$/); // Not a SHA-256 hex hash
-    expect(secret.length).toBeGreaterThanOrEqual(32);
+  it('round-trips a session token and rejects a tampered one', async () => {
+    const { signSessionToken, verifySessionToken } = await load();
+    const token = signSessionToken({ userId: 'u1', email: 'a@b.c', role: 'user', name: 'A' });
+    expect(verifySessionToken(token)?.userId).toBe('u1');
+
+    const [body, sig] = token.split('.');
+    const forgedBody = Buffer.from(
+      JSON.stringify({ ...JSON.parse(Buffer.from(body, 'base64url').toString()), role: 'admin' })
+    ).toString('base64url');
+    expect(verifySessionToken(`${forgedBody}.${sig}`)).toBeNull();
   });
 
-  it('should enforce constant-time comparison for session verification', () => {
-    // timingSafeEqual must be used, never == or === for secrets
-    const { timingSafeEqual } = require('crypto');
-    expect(typeof timingSafeEqual).toBe('function');
+  it('rejects tokens signed with the old derivable hash fallback', async () => {
+    process.env.VERCEL_PROJECT_ID = 'prj_public_id';
+    const { verifySessionToken } = await load();
+    const oldSecret = crypto.createHash('sha256').update('bground::prj_public_id').digest('hex');
+    const now = Math.floor(Date.now() / 1000);
+    const body = Buffer.from(
+      JSON.stringify({ userId: 'x', email: 'x@x', role: 'admin', name: 'x', iat: now, exp: now + 60 })
+    ).toString('base64url');
+    const sig = crypto.createHmac('sha256', oldSecret).update(body).digest('base64url');
+    expect(verifySessionToken(`${body}.${sig}`)).toBeNull();
+    delete process.env.VERCEL_PROJECT_ID;
   });
 
-  it('should use scryptSync with unique salt for password hashing', () => {
-    const { scryptSync, randomBytes } = require('crypto');
-    expect(typeof scryptSync).toBe('function');
-    expect(typeof randomBytes).toBe('function');
-
-    const salt = randomBytes(16);
-    expect(salt.length).toBe(16);
-
-    const derivedKey = scryptSync('test-password', salt, 64);
-    expect(derivedKey.length).toBe(64);
+  it('uses SESSION_SECRET when it is long enough', async () => {
+    process.env.SESSION_SECRET = 'x'.repeat(40);
+    const a = await load();
+    const token = a.signSessionToken({ userId: 'u2', email: 'a@b.c', role: 'user', name: 'A' });
+    const b = await load(); // fresh module, same env secret
+    expect(b.verifySessionToken(token)?.userId).toBe('u2');
   });
 
-  it('should configure secure session cookies', () => {
-    // Session cookies must be HttpOnly, SameSite=Lax, Secure (production)
-    const sessionConfig = {
-      httpOnly: true,
-      sameSite: 'lax',
-      secure: process.env.NODE_ENV === 'production',
-    };
-    expect(sessionConfig.httpOnly).toBe(true);
-    expect(sessionConfig.sameSite).toBe('lax');
+  it('hashes passwords with a unique salt and verifies them', async () => {
+    const { hashPassword, verifyPassword } = await load();
+    const h1 = hashPassword('correct horse');
+    const h2 = hashPassword('correct horse');
+    expect(h1).not.toBe(h2);
+    expect(verifyPassword('correct horse', h1)).toBe(true);
+    expect(verifyPassword('wrong', h1)).toBe(false);
+    expect(verifyPassword('x', 'garbage')).toBe(false);
   });
 });

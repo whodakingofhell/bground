@@ -4,14 +4,17 @@ import { NextRequest } from "next/server";
 export const SESSION_COOKIE_NAME = "bground_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
+// Used only when SESSION_SECRET is missing. It is random per server process, so
+// tokens can't be forged from anything public (the old fallback hashed the
+// Vercel project id). Sessions then last only as long as that process.
+const processSecret = crypto.randomBytes(48).toString("hex");
+
 function getSessionSecret(): string {
   const envSecret = process.env.SESSION_SECRET;
   if (envSecret && envSecret.length >= 32) {
     return envSecret;
   }
-  // Fallback for local/preview zero-config boot; production should set SESSION_SECRET in Vercel
-  const seed = process.env.VERCEL_PROJECT_ID || process.env.HOSTNAME || "bground-local-studio-key-v1";
-  return crypto.createHash("sha256").update(`bground::${seed}`).digest("hex");
+  return processSecret;
 }
 
 export function hashPassword(password: string): string {
