@@ -1,14 +1,13 @@
 import crypto from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { readDb, writeDb } from "@/lib/db";
+import { publicUserView, readDb, writeDb } from "@/lib/db";
 import {
+  SESSION_COOKIE_NAME,
   checkDdosShield,
   checkRateLimit,
-  generateTwoFactorCode,
   getClientIp,
-  hashTwoFactorCode,
-  signTwoFactorChallenge,
+  signSessionToken,
   verifyPassword,
   verifySameOrigin,
 } from "@/lib/security";
@@ -69,34 +68,33 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
     }
 
-    // Issue 6-digit 2FA challenge
-    const code = generateTwoFactorCode();
-    const challengeToken = signTwoFactorChallenge({
-      userId: user.id,
-      email: user.email,
-      role: user.role,
-      name: user.name,
-      codeHash: hashTwoFactorCode(code),
-    });
-
+    user.lastLoginAt = new Date().toISOString();
     db.auditLogs.unshift({
       id: `aud_${crypto.randomUUID().slice(0, 8)}`,
-      event: "2FA_CHALLENGE_ISSUED",
-      actorEmail: email,
+      event: user.role === "admin" ? "ADMIN_LOGIN" : "USER_LOGIN",
+      actorEmail: user.email,
       ip,
-      detail: `Legit-user check passed; 2FA code issued (${user.role}).`,
+      detail: `Signed in (${user.role}).`,
       createdAt: new Date().toISOString(),
     });
     db.auditLogs = db.auditLogs.slice(0, 200);
     writeDb(db);
 
-    return NextResponse.json({
-      requiresTwoFactor: true,
-      challengeToken,
-      // Displayed inside the 2FA Studio Authenticator helper for seamless verification
-      twoFactorPreviewCode: code,
+    const token = signSessionToken({
+      userId: user.id,
       email: user.email,
+      role: user.role,
+      name: user.name,
     });
+
+    const res = NextResponse.json({ user: publicUserView(user) });
+    res.cookies.set(SESSION_COOKIE_NAME, token, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+    });
+    return res;
   } catch {
     return NextResponse.json({ error: "Unable to sign in." }, { status: 500 });
   }
