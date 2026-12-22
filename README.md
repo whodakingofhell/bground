@@ -63,3 +63,7 @@ Open `http://localhost:3000`.
 ```bash
 vercel --prod
 ```
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
